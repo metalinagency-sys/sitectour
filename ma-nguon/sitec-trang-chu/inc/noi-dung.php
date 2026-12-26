@@ -36,6 +36,9 @@ class STC_Noi_Dung {
 		$cu=['mo_dau'=>['tieu_de'=>['Chở khách Tây một vòng Sài Gòn, nói tiếng Anh từ câu đầu tiên','Chở Anh Tây một vòng Sài Gòn, kể mấy câu chuyện thường ngày bằng tiếng Anh từ câu đầu tiên']],
 			'nguoi_day'=>['tieu_de'=>['Ai đứng lớp, *ai đi cùng bạn*'],'mo_ta'=>['Người thật, việc thật. Đây là những người sẽ sửa từng câu cho bạn.']]];
 		foreach($cu as $k=>$o) foreach($o as $n=>$ds) if(isset($d[$k][$n])&&in_array(trim((string)$d[$k][$n]),$ds,true)) $d[$k][$n]=$g[$k][$n];
+		// Từ khi có trang Tuyển dụng nhân sự nội bộ, câu "không tuyển dụng" gây hiểu nhầm nên đổi đúng cụm chữ đó.
+		if(isset($d['noi_truoc']['khong_y'])&&is_array($d['noi_truoc']['khong_y'])) $d['noi_truoc']['khong_y']=str_replace('Không tuyển dụng, không hứa việc làm','Không hứa việc làm sau khoá học',$d['noi_truoc']['khong_y']);
+		if(isset($d['hoi_dap']['ds'])&&is_array($d['hoi_dap']['ds'])) foreach($d['hoi_dap']['ds'] as $i=>$x) if(isset($x['dap'])) $d['hoi_dap']['ds'][$i]['dap']=str_replace('không tuyển dụng và không cấp bằng','không hứa việc làm và không cấp bằng',$x['dap']);
 		return $d;
 	}
 	private static function xep($d,$cu=false){

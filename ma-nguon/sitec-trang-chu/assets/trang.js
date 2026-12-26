@@ -112,7 +112,20 @@ await nghi();
 
 await nghi();
 /* ---------- Tường ảnh tour ---------- */
-{const a=window.SITEC.tuong,n=Math.max(4,Math.ceil(a.length/5));$('wall').innerHTML=a.length?Array.from({length:5},(_,c)=>{const h=Array.from({length:n},(_,k)=>a[(c*n+k)%a.length]).map(x=>`<figure><img src="${esc(x.anh)}" width="4" height="3" alt="" loading="lazy">${x.nhan?`<b>${esc(x.nhan)}</b>`:''}</figure>`).join('');return `<div>${h+h}</div>`}).join(''):''}
+{const w=$('wall'),a=window.SITEC.tuong,H=3;if(a.length){
+ /* ba hàng ảnh: kéo tới thì ảnh bung ra từ sau tấm thẻ, xong thì chạy từ trái sang phải */
+ const o=x=>`<figure><img src="${esc(x.anh)}" width="4" height="3" alt="" loading="lazy">${x.nhan?`<b>${esc(x.nhan)}</b>`:''}</figure>`,k=Math.max(3,Math.ceil(a.length/H)),lap=Math.ceil((innerWidth/(innerWidth>900?300:140)+1)/k);
+ w.innerHTML=Array.from({length:H},(_,r)=>{const h=Array.from({length:k*lap},(_,i)=>o(a[(r*k+i%k)%a.length])).join('');return `<div>${h+h}</div>`}).join('');
+ const hang=[...w.children];let xong=calm,vis=false,e=0,q=0,L=null,rong=0;
+ const chay=()=>w.classList.toggle('chay',xong&&vis&&!calm);
+ const do_=()=>{rong=innerWidth;hang.forEach(d=>[...d.children].forEach(f=>{f.style.transform='';f.style.opacity=''}));const b=w.getBoundingClientRect(),t=innerWidth>900?w.parentNode.querySelector('.tc').getBoundingClientRect():b,cx=t.left+t.width/2,cy=t.top+t.height/2;L=[];
+  hang.forEach((d,r)=>[...d.children].forEach((f,i)=>{const c=f.getBoundingClientRect(),hien=c.right>-40&&c.left<innerWidth+40;if(hien)L.push({f,x:cx-c.left-c.width/2,y:cy-c.top-c.height/2,g:((i*37+r*53)%41)-20,t:Math.min(.35,Math.abs(cx-c.left-c.width/2)/innerWidth*.45)})}))};
+ const ve=()=>{for(const m of L){const u=Math.max(0,Math.min(1,(e-m.t)/(1-.35))),z=1-Math.pow(1-u,3),v=1-z;m.f.style.transform=v?`translate(${m.x*v}px,${m.y*v}px) rotate(${m.g*v}deg) scale(${1-.45*v})`:'';m.f.style.opacity=Math.min(1,u*5)}};
+ const buoc=()=>{q=0;if(xong)return;if(!L||rong!==innerWidth)do_();const b=w.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.8-b.top)/(innerHeight*.55)));e+=(p-e)*.11;if(p===1&&e>.985){e=1;xong=true;for(const m of L){m.f.style.transform='';m.f.style.opacity=''}w.classList.add('bung');chay();return}ve();if(vis||Math.abs(p-e)>.002)q=requestAnimationFrame(buoc)};
+ if(calm)w.classList.add('bung');
+ new IntersectionObserver(x=>{vis=x[0].isIntersecting;chay();if(vis&&!xong&&!q)q=requestAnimationFrame(buoc)},{rootMargin:'120px'}).observe(w)}}
+/* thẻ thành viên cũng xoè ra từ trái sang phải; điện thoại đã có dải chạy ngang */
+{const t=document.querySelector('.tv');if(t&&!calm&&innerWidth>900){const c=[...t.children].slice(0,8);G.from(c,{x:(i,e)=>-e.offsetLeft*.92,rotation:i=>i%2?5:-5,opacity:0,duration:.9,ease:'power3.out',stagger:.09,clearProps:'transform,opacity',scrollTrigger:{trigger:t,start:'top 78%',once:true}})}}
 
 await nghi();
 /* ---------- Lộ trình từ số 0: xe chạy qua từng ngày theo tay kéo ---------- */

@@ -861,7 +861,7 @@
   "khong_chu": "Sitec nói thẳng từ đầu",
   "khong_y": [
    "Không cấp bằng hay chứng chỉ",
-   "Không tuyển dụng, không hứa việc làm",
+   "Không hứa việc làm sau khoá học",
    "Không cam kết đầu ra",
    "Không xếp người mất gốc đi tour ngay"
   ]
@@ -888,7 +888,7 @@
    },
    {
     "hoi": "Sitec có cam kết đầu ra hay việc làm không?",
-    "dap": "Không. Sitec là nơi đào tạo giao tiếp, không tuyển dụng và không cấp bằng hay chứng chỉ. Kết quả phụ thuộc nhiều vào việc bạn đi học và đi tour có đều không."
+    "dap": "Không. Sitec là nơi đào tạo giao tiếp, không hứa việc làm và không cấp bằng hay chứng chỉ. Kết quả phụ thuộc nhiều vào việc bạn đi học và đi tour có đều không."
    },
    {
     "hoi": "Test đầu vào gồm những gì?",
@@ -1051,7 +1051,7 @@
  },
  "tuyen_dung": {
   "tieu_de": "Về đội *cùng Sitec*",
-  "mo_ta": "Các vị trí Sitec đang tìm người.",
+  "mo_ta": "Tuyển nhân sự làm việc trực tiếp tại Sitec. Đây không phải mục giới thiệu việc làm cho học viên.",
   "ds": [],
   "trong": "Hiện Sitec chưa mở vị trí nào. Bạn vẫn có thể nhắn để giới thiệu mình.",
   "nut": "Ứng tuyển qua Zalo"
