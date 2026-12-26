@@ -1015,5 +1015,51 @@
    }
   ],
   "nut": "Để lại thông tin"
+ },
+ "ve_sitec": {
+  "tieu_de": "Về Sitec, *lớp học nằm ngoài phố*",
+  "mo_ta": "Sitec đào tạo tiếng Anh dẫn tour ở Sài Gòn: học trên lớp, ra phố gặp khách nước ngoài, rồi ngồi lại sửa từng câu.",
+  "tam_nhin": "",
+  "anh": "nhom-hoc-vien-tieng-anh-sitec.webp",
+  "mo_ta_anh": "Nhóm học viên Sitec",
+  "lich_su": [],
+  "triet_ly": [
+   {
+    "ten": "Gặp tình huống trước, sửa câu ngay sau",
+    "chu": "Khách hỏi thật, bạn đáp thật. Leader góp ý liền nên câu nào sai là nhớ câu đó."
+   },
+   {
+    "ten": "Nhóm nhỏ để ai cũng phải nói",
+    "chu": "Không có chỗ trốn, nhưng luôn có người đỡ khi bí từ."
+   },
+   {
+    "ten": "Lớp học nằm ngoài phố",
+    "chu": "Chợ, bưu điện, con hẻm, quán ốc đều là chỗ luyện nói."
+   },
+   {
+    "ten": "Nói thẳng, không hứa suông",
+    "chu": "Không cấp bằng, không hứa việc làm. Chưa đủ nền thì Sitec khuyên luyện thêm rồi hãy đi tour."
+   }
+  ]
+ },
+ "khai_giang": {
+  "tieu_de": "Lịch *khai giảng*",
+  "mo_ta": "Các lớp sắp mở tại Sitec. Chọn ngày hợp với bạn rồi để lại thông tin.",
+  "ds": [],
+  "trong": "Đợt mới đang được xếp lịch. Nhắn Sitec để hỏi ngày gần nhất nha.",
+  "ghi_chu": "Bạn cần test đầu vào trước khi xếp lớp. Test miễn phí, khoảng 25 phút."
+ },
+ "tuyen_dung": {
+  "tieu_de": "Về đội *cùng Sitec*",
+  "mo_ta": "Các vị trí Sitec đang tìm người.",
+  "ds": [],
+  "trong": "Hiện Sitec chưa mở vị trí nào. Bạn vẫn có thể nhắn để giới thiệu mình.",
+  "nut": "Ứng tuyển qua Zalo"
+ },
+ "lien_he": {
+  "tieu_de": "Ghé Sitec *hoặc nhắn một câu*",
+  "mo_ta": "Hỏi về lớp học, lịch test hay hợp tác, bạn cứ gọi hoặc nhắn Zalo.",
+  "anh": "lop-tieng-anh-sitec-59-cao-thang.webp",
+  "mo_ta_anh": "Lớp học tại Sitec, 59 Cao Thắng"
  }
 }

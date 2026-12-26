@@ -13,7 +13,7 @@ class STC_Bai {
 		$p=(int)get_option('page_for_posts'); $u=$p?get_permalink($p):(get_option('permalink_structure')?home_url('/'.self::DUONG.'/'):add_query_arg('stc_bai',1,home_url('/')));
 		return $n<2?$u:(get_option('permalink_structure')?trailingslashit($u).user_trailingslashit('page/'.$n):add_query_arg('paged',$n,$u));
 	}
-	public static function la_ds(){ return get_query_var('stc_bai')||(is_home()&&!is_front_page()); }
+	public static function la_ds(){ return !get_query_var('stc_con')&&(get_query_var('stc_bai')||(is_home()&&!is_front_page())); }
 	public static function la_bai(){ return is_singular('post')&&!isset($_GET['sitec_page']); }
 	/** Bài "Hello world!" WordPress tự tạo thì không đưa ra cho khách. */
 	private static function bo(){ static $i; if($i===null){ $h=get_page_by_path('hello-world',OBJECT,'post'); $i=$h?[(int)$h->ID]:[]; } return $i; }
@@ -52,15 +52,16 @@ class STC_Bai {
 			$co[$id]=1; $ml[]=[$id,$t]; return '<h2'.$m[1].'>'.$m[2].'</h2>'; },$h);
 		return [$h,$ml];
 	}
-	public static function dau_trang($f,$b=null){
+	public static function dau_trang($f,$b=null,$con=''){
+		$tc=$con?STC_Con::thong_tin($f,$con):null;
 		echo STC_Hien_Thi::css();
 		if(!STC_Hien_Thi::co_plugin_seo()){
-			$t=$b?get_the_title($b).' | Sitec':'Bài viết tiếng Anh dẫn tour | Sitec'; $m=$b?self::tom_tat($b,28):$f->d['bai_viet']['mo_ta'];
+			$t=$tc?$tc['tua']:($b?get_the_title($b).' | Sitec':'Bài viết tiếng Anh dẫn tour | Sitec'); $m=$tc?$tc['mo_ta']:($b?self::tom_tat($b,28):$f->d['bai_viet']['mo_ta']);
 			echo '<title>'.esc_html($t).'</title><meta name="description" content="'.esc_attr($m).'"><meta property="og:type" content="'.($b?'article':'website').'"><meta property="og:title" content="'.esc_attr($t).'"><meta property="og:description" content="'.esc_attr($m).'"><meta property="og:image" content="'.esc_url($b?self::url_anh($b):STC_Hien_Thi::goc_anh().'chia-se-sitec.jpg').'">'."\n";
-			if(!$b) echo '<link rel="canonical" href="'.esc_url(self::link(max(1,(int)get_query_var('paged')))).'">'."\n";
+			if(!$b) echo '<link rel="canonical" href="'.esc_url($tc?$tc['link']:self::link(max(1,(int)get_query_var('paged')))).'">'."\n";
 		}
 		$u=home_url('/'); $o=['@type'=>'EducationalOrganization','@id'=>$u.'#sitec','name'=>'Sitec Tiếng Anh Dẫn Tour','url'=>$u,'logo'=>['@type'=>'ImageObject','url'=>has_site_icon()?get_site_icon_url(512):STC_Hien_Thi::goc_anh().'logo-sitec.svg']];
-		$ds=[['Trang chủ',$u],['Bài viết',self::link()]]; if($b) $ds[]=[get_the_title($b),get_permalink($b)];
+		$ds=[['Trang chủ',$u],$tc?[$tc['ten'],$tc['link']]:['Bài viết',self::link()]]; if($b) $ds[]=[get_the_title($b),get_permalink($b)];
 		$g=[['@type'=>'BreadcrumbList','itemListElement'=>array_map(function($x,$i){ return ['@type'=>'ListItem','position'=>$i+1,'name'=>$x[0],'item'=>$x[1]]; },$ds,array_keys($ds))]];
 		if($b){ $a=self::tac_gia($b);
 			$g[]=['@type'=>'BlogPosting','@id'=>get_permalink($b).'#bai','headline'=>get_the_title($b),'description'=>self::tom_tat($b,28),'image'=>self::url_anh($b),'datePublished'=>get_the_date('c',$b),'dateModified'=>get_the_modified_date('c',$b),'inLanguage'=>'vi','mainEntityOfPage'=>get_permalink($b),'author'=>$a['nguoi']?array_filter(['@type'=>'Person','name'=>$a['ten'],'description'=>$a['gioi_thieu'],'worksFor'=>['@id'=>$u.'#sitec']]):$o,'publisher'=>$o]; }
@@ -81,7 +82,7 @@ add_filter('request',function($v){
 	return $v;
 });
 add_action('pre_get_posts',function($q){
-	if(is_admin()||!$q->is_main_query()||!($q->get('stc_bai')||($q->is_home()&&!$q->is_front_page()))) return;
+	if(is_admin()||!$q->is_main_query()||$q->get('stc_con')||!($q->get('stc_bai')||($q->is_home()&&!$q->is_front_page()))) return;
 	if($q->get('stc_bai')){ $q->is_home=true; $q->is_404=false; $q->is_page=false; $q->is_singular=false; $q->set('page_id',0); }
 	$q->set('post_type','post'); $q->set('posts_per_page',STC_Bai::MOI_TRANG); $q->set('ignore_sticky_posts',true);
 	if($h=get_page_by_path('hello-world',OBJECT,'post')) $q->set('post__not_in',[(int)$h->ID]);

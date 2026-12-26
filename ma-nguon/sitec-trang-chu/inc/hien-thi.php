@@ -111,6 +111,7 @@ class STC_Hien_Thi {
 		ob_start(); require STC_THU_MUC.'inc/khung-trang.php'; $h=ob_get_clean();
 		// Phần bị ẩn: giấu cả mục lẫn các liên kết trong menu trỏ tới mục đó.
 		foreach($d['an'] as $k){
+			if(!empty(STC_Noi_Dung::muc()[$k]['trang'])) continue; // trang riêng, không nằm trong trang chủ
 			$neo=STC_Noi_Dung::muc()[$k]['neo'];
 			$h=preg_replace('/ id="'.preg_quote($neo,'/').'"/','$0 hidden',$h,1);
 			$h=preg_replace('/<a href="#'.preg_quote($neo,'/').'">[^<]*<\/a>/','',$h);
@@ -131,7 +132,7 @@ class STC_Hien_Thi {
 	public static function xem_truoc(){ return isset($_GET['stc_xem_truoc'])&&current_user_can('edit_pages'); }
 
 	/** Trang hiện tại có dùng mẫu này không. Địa chỉ ?sitec_page=… (đăng nhập học viên) luôn để nguyên cho hệ thống cũ. */
-	public static function cua_minh(){ return self::la_trang()||STC_Bai::la_bai()||STC_Bai::la_ds(); }
+	public static function cua_minh(){ return self::la_trang()||STC_Con::dang()!==''||STC_Bai::la_bai()||STC_Bai::la_ds(); }
 	public static function la_trang(){
 		return is_page()&&!isset($_GET['sitec_page'])&&!post_password_required()&&get_page_template_slug(get_queried_object_id())===STC_MAU;
 	}
