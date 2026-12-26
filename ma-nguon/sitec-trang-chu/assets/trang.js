@@ -279,7 +279,9 @@ if(!calm&&window.ScrollTrigger){G.registerPlugin(ScrollTrigger);
  mm.add('(max-width:900px)',()=>{[['.lx.l',1],['.lx.r',-1]].forEach(([q,k])=>G.from(q,{x:()=>k*innerWidth*.24,y:-90,scale:.7,rotation:k*5,ease:'power1.out',scrollTrigger:{trigger:'.lo figure',start:'bottom 92%',end:'bottom 52%',scrub:.4,invalidateOnRefresh:true}}))});
  document.querySelectorAll('.num b[data-n]').forEach(b=>{const o={v:0},n=+b.dataset.n;G.to(o,{v:n,duration:1.1,ease:'power2.out',onUpdate:()=>b.firstChild.data=Math.round(o.v),scrollTrigger:{trigger:b,start:'top 88%'}})});
  G.from('#jr',{x:()=>-innerWidth*1.05,duration:1.9,ease:'power3.out',scrollTrigger:{trigger:'#bay',start:'top 45%',end:'bottom top',toggleActions:'restart none none reset',invalidateOnRefresh:true}});
- G.to('#jp',{x:()=>innerWidth*1.1,ease:'power2.in',scrollTrigger:{trigger:'#bay',start:'top 4%',end:'bottom 18%',scrub:.5,invalidateOnRefresh:true}});
+ G.to('#jp',{x:()=>innerWidth*1.1,ease:'power2.in',scrollTrigger:{trigger:'#bay',start:()=>innerWidth>900?'top 4%':'bottom 44%',end:()=>innerWidth>900?'bottom 18%':'bottom 2%',scrub:.5,invalidateOnRefresh:true}});
+ /* trang dài ra hay ngắn lại (slide, ảnh, chữ vừa tải) thì tính lại chỗ bắt đầu của mọi hiệu ứng, kẻo chạy sớm */
+ if(window.ResizeObserver){let H=0,h=0;new ResizeObserver(()=>{const n=document.documentElement.scrollHeight;if(Math.abs(n-H)<4)return;H=n;clearTimeout(h);h=setTimeout(()=>ScrollTrigger.refresh(true),120)}).observe(document.body)}
  G.to(bike,{y:-1.500,duration:.12,repeat:9,yoyo:true})}
 }
 
