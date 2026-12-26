@@ -279,7 +279,10 @@ if(!calm&&window.ScrollTrigger){G.registerPlugin(ScrollTrigger);
  mm.add('(max-width:900px)',()=>{[['.lx.l',1],['.lx.r',-1]].forEach(([q,k])=>G.from(q,{x:()=>k*innerWidth*.24,y:-90,scale:.7,rotation:k*5,ease:'power1.out',scrollTrigger:{trigger:'.lo figure',start:'bottom 92%',end:'bottom 52%',scrub:.4,invalidateOnRefresh:true}}))});
  document.querySelectorAll('.num b[data-n]').forEach(b=>{const o={v:0},n=+b.dataset.n;G.to(o,{v:n,duration:1.1,ease:'power2.out',onUpdate:()=>b.firstChild.data=Math.round(o.v),scrollTrigger:{trigger:b,start:'top 88%'}})});
  G.from('#jr',{x:()=>-innerWidth*1.05,duration:1.9,ease:'power3.out',scrollTrigger:{trigger:'#bay',start:'top 45%',end:'bottom top',toggleActions:'restart none none reset',invalidateOnRefresh:true}});
- G.to('#jp',{x:()=>innerWidth*1.1,ease:'power2.in',scrollTrigger:{trigger:'#bay',start:()=>innerWidth>900?'top 4%':'bottom 44%',end:()=>innerWidth>900?'bottom 18%':'bottom 2%',scrub:.5,invalidateOnRefresh:true}});
+ /* xe rời đi: tính theo chỗ đứng thật của phần trên màn hình, nên trang dài ra hay vào thẳng giữa trang vẫn đúng */
+ {const J=$('jp'),Y=$('bay');let k=0,v=0;const dich=()=>{const b=Y.getBoundingClientRect(),h=innerHeight,p=innerWidth>900?(h*.04-b.top)/(b.height-h*.14):(h*.44-b.bottom)/(h*.42);return Math.max(0,Math.min(1,p))},
+  ve=()=>{k=0;const t=dich();v+=(t-v)*.16;if(Math.abs(t-v)<.002)v=t;J.style.transform=v?`translateX(${innerWidth*1.1*v*v}px)`:'';if(v!==t)k=requestAnimationFrame(ve)};
+  const goi=()=>{if(!k&&dich()!==v)k=requestAnimationFrame(ve)};addEventListener('scroll',goi,{passive:true});addEventListener('resize',goi);goi()}
  /* trang dài ra hay ngắn lại (slide, ảnh, chữ vừa tải) thì tính lại chỗ bắt đầu của mọi hiệu ứng, kẻo chạy sớm */
  if(window.ResizeObserver){let H=0,h=0;new ResizeObserver(()=>{const n=document.documentElement.scrollHeight;if(Math.abs(n-H)<4)return;H=n;clearTimeout(h);h=setTimeout(()=>ScrollTrigger.refresh(true),120)}).observe(document.body)}
  G.to(bike,{y:-1.500,duration:.12,repeat:9,yoyo:true})}

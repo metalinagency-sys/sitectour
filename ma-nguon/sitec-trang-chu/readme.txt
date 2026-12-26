@@ -1,7 +1,7 @@
 === Sitec Trang Chủ ===
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.6.4
+Stable tag: 1.6.5
 License: GPL-2.0-or-later
 
 CÀI ĐẶT
