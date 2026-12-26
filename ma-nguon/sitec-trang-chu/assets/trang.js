@@ -13,7 +13,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(
 const S=window.SITEC.diem.map((d,i)=>({x:[625,1515,2504,3500,4500][i],k:[0,1,1,2,3][i],h:d.gio,n:d.ten,q:d.hoi,vi:d.nghia,o:d.dap.map((o,k)=>[o.cau,o.gop_y,k+1==d.dung?1:0])})),B=window.SITEC.goc,KH=window.SITEC.khoa;
 let cur=0,ans=Array(5).fill(null),end=false,cam={x:S[0].x},mode=0,course='';
 const scene=$('scene'),world=$('world'),far=$('far'),bike=$('bike'),say=$('say');
-{const w=[...world.children],all=()=>w.forEach(e=>e.loading='eager'),h=scene.parentNode;['pointerover','touchstart','focusin'].forEach(t=>h.addEventListener(t,all,{once:true,passive:true}));addEventListener('load',()=>setTimeout(all,5000))}
+{const w=[...world.querySelectorAll('img')],all=()=>w.forEach(e=>e.loading='eager'),h=scene.parentNode;['pointerover','touchstart','focusin'].forEach(t=>h.addEventListener(t,all,{once:true,passive:true}));addEventListener('load',()=>setTimeout(all,5000))}
 const place=()=>{const cw=scene.clientWidth,wide=innerWidth>980,h=wide?scene.clientHeight:400,s=h/720,fx=wide?(cw-Math.min(440,cw*.4)-cw*.05)*.66:cw*.56;
  const tx=Math.min(0,Math.max(cw-6000*s,fx-cam.x*s));
 world.style.transform=`translate3d(${tx}px,0,0)`;
