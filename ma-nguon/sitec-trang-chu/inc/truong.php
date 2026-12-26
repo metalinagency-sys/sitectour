@@ -56,6 +56,8 @@ return [
 'doi_ngu'=>['ten'=>'Đội ngũ','an'=>1,'neo'=>'doi-ngu','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,
 	'vai'=>['ds','Các vai trong nhóm','nhan'=>'ten','o'=>['ten'=>['chu','Ai'],'chu'=>['chu','Làm gì']]],
 	'tuong'=>['ds','Tường ảnh phía sau','Nên để từ 20 ảnh, chia đều năm cột.','nhan'=>'nhan','o'=>['anh'=>['anh','Ảnh'],'nhan'=>['chu','Nhãn vàng','Để trống nếu không cần.']]]]],
+'nguoi_day'=>['ten'=>'Người dạy','an'=>1,'neo'=>'nguoi-day','ghi'=>'Google coi trọng việc trang nói rõ ai là người dạy. Mục này chỉ hiện trên trang khi có ít nhất một người. Chỉ ghi thông tin thật.','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,
+	'ds'=>['ds','Danh sách','nhan'=>'ten','o'=>['ten'=>['chu','Họ tên'],'vai'=>['chu','Vai trò','Ví dụ: Giáo viên phát âm.'],'anh'=>['anh','Ảnh vuông'],'gioi_thieu'=>['doan','Kinh nghiệm, bằng cấp','Vài câu ngắn: dạy bao lâu, dẫn tour bao lâu, chứng chỉ gì.'],'link'=>['link','Link hồ sơ','Facebook hoặc LinkedIn, có thể để trống.']]]]],
 'lich'=>['ten'=>'Tính lịch học','an'=>1,'neo'=>'lich','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,'so_buoi'=>['so','Tổng số buổi tour','Máy tính trên trang chia theo số này. Nhớ sửa cả câu giới thiệu và ghi chú.','tu'=>1,'den'=>60],'ghi_chu'=>['doan','Ghi chú']]],
 'danh_gia'=>['ten'=>'Đánh giá Google','an'=>1,'neo'=>'danh-gia','ghi'=>'Trang không tự lấy số từ Google. Khi số đổi, vào đây cập nhật.','o'=>['tieu_de'=>$td,
 	'diem'=>['chu','Điểm trung bình'],'tong'=>['chu','Tổng số đánh giá'],'nam_sao'=>['chu','Số đánh giá 5 sao'],'ngay'=>['chu','Ngày lấy số liệu'],
@@ -75,5 +77,8 @@ return [
 	'dang_nhap'=>['chu','Nút đăng nhập hệ thống'],'danh_gia'=>['chu','Nút đánh giá Google'],'hoi_zalo'=>['chu','Nút hỏi qua Zalo'],'dat_lich'=>['chu','Nút đặt lịch'],
 	'nhan_zalo'=>['chu','Nút nhắn Zalo'],'test_online'=>['chu','Nút test online'],'chi_duong'=>['chu','Nút chỉ đường']]],
 'chan_trang'=>['ten'=>'Chân trang','neo'=>'dang-ky','o'=>['mo_ta'=>['doan','Câu giới thiệu']]],
+'phap_ly'=>['ten'=>'Thông tin minh bạch','neo'=>'dang-ky','ghi'=>'Hiện dưới chân trang và gửi cho Google. Ô nào để trống thì không hiện.','o'=>[
+	'ten_day_du'=>['chu','Tên pháp lý','Đúng như trên giấy đăng ký kinh doanh.'],'ma_so_thue'=>['chu','Mã số thuế'],'giay_phep'=>['chu','Giấy phép hoạt động','Số giấy phép, nơi cấp.'],
+	'dai_dien'=>['chu','Người chịu trách nhiệm'],'nam'=>['chu','Năm thành lập'],'email'=>['chu','Email liên hệ'],'gio'=>['chu','Giờ làm việc'],'bao_mat'=>['link','Link chính sách bảo mật']]],
 'seo'=>['ten'=>'Google và chia sẻ','neo'=>'thu','ghi'=>'Nếu web đang dùng Yoast, Rank Math hoặc AIOSEO thì sửa tiêu đề và mô tả trong plugin đó, hai ô này sẽ tự nhường.','o'=>['tieu_de'=>['chu','Tiêu đề trên Google','Nên dưới 60 ký tự.'],'mo_ta'=>['doan','Mô tả trên Google','Nên dưới 155 ký tự.']]],
 ];

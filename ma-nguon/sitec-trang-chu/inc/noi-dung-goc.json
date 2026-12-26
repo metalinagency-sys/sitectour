@@ -926,5 +926,20 @@
   "nhan_zalo": "Nhắn Zalo",
   "test_online": "Làm test online ngay",
   "chi_duong": "Chỉ đường tới lớp"
+ },
+ "nguoi_day": {
+  "tieu_de": "Ai đứng lớp, *ai đi cùng bạn*",
+  "mo_ta": "Người thật, việc thật. Đây là những người sẽ sửa từng câu cho bạn.",
+  "ds": []
+ },
+ "phap_ly": {
+  "ten_day_du": "",
+  "ma_so_thue": "",
+  "giay_phep": "",
+  "dai_dien": "",
+  "nam": "",
+  "email": "",
+  "gio": "",
+  "bao_mat": ""
  }
 }
