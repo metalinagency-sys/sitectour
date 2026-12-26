@@ -55,6 +55,6 @@ add_action('wp_ajax_stc_xem',function(){
 });
 add_action('wp_ajax_stc_ban_cu',function(){
 	stc_kiem(); $i=$_POST['i']??''; $ls=get_option(STC_Noi_Dung::LS,[]);
-	if($i==='goc') $d=STC_Noi_Dung::loc([]); elseif(isset($ls[(int)$i])) $d=STC_Noi_Dung::loc($ls[(int)$i]['d']); else wp_send_json_error('Không tìm thấy bản này.',404);
+	if($i==='goc') $d=STC_Noi_Dung::loc([]); elseif(isset($ls[(int)$i])) $d=STC_Noi_Dung::loc(STC_Noi_Dung::nang($ls[(int)$i])); else wp_send_json_error('Không tìm thấy bản này.',404);
 	wp_send_json_success(['d'=>$d,'anh_nho'=>(object)stc_anh_nho($d)]);
 });

@@ -294,50 +294,6 @@
     ]
    },
    {
-    "ten": "Tiếng Anh du lịch *cho tour guide*",
-    "doi_tuong": "Đang làm hoặc muốn vào nghề du lịch",
-    "y": [
-     "Đón khách, nhận phòng, di chuyển",
-     "Xử lý khách trễ giờ, đi lạc, đổi ý",
-     "Trả lời câu hỏi bất ngờ mà không bí"
-    ],
-    "anh": "khoa-tieng-anh-du-lich-cho-tour-guide.webp",
-    "mo_ta_anh": "Học viên áo xanh chụp hình chung với khách, cả hai đội nón bảo hiểm",
-    "khach": "How long is the ride?",
-    "hoc_vien": "Ten minutes. Helmet on, let’s go!",
-    "ten_ngan": "Tiếng Anh du lịch cho tour guide",
-    "ten_menu": "Tiếng Anh cho tour guide",
-    "mo_ta_menu": "Làm hoặc muốn vào nghề",
-    "mo_ta_google": "Cho người đang làm hoặc muốn vào nghề du lịch: đón khách, nhận phòng, di chuyển, xử lý khách trễ giờ, đi lạc, đổi ý.",
-    "slide_tieu_de": "Theo nghề du lịch, *khỏi bỡ ngỡ*",
-    "slide": [
-     {
-      "anh": "khoa2-lop-tieng-anh-du-lich.webp",
-      "mo_ta_anh": "Thầy Sitec đi giữa lớp, học viên giơ tay trả lời",
-      "ten": "Tập tình huống ở lớp trước",
-      "chu": "Khách trễ giờ, đi lạc, đổi ý: nói cho quen miệng rồi mới ra đường."
-     },
-     {
-      "anh": "khoa2-noi-chuyen-voi-khach-o-cho.webp",
-      "mo_ta_anh": "Học viên áo xanh trò chuyện với hai vị khách trước chợ",
-      "ten": "Khách hỏi bất ngờ, vẫn đáp được",
-      "chu": "Bí từ thì biết cách nói vòng cho khách hiểu."
-     },
-     {
-      "anh": "khoa2-dan-khach-xem-chung-cu.webp",
-      "mo_ta_anh": "Học viên cùng hai vị khách nhìn xuống khu chung cư cũ",
-      "ten": "Vừa đi vừa kể chuyện",
-      "chu": "Đón khách, di chuyển, chỉ cho khách xem một góc phố."
-     },
-     {
-      "anh": "khoa2-tour-ngay-mua.webp",
-      "mo_ta_anh": "Học viên Sitec mặc áo mưa nhiều màu, cười và giơ hai ngón tay",
-      "ten": "Trời mưa cũng xoay được",
-      "chu": "Khoác áo mưa vô, đổi kế hoạch, khách vẫn vui."
-     }
-    ]
-   },
-   {
     "ten": "Tiếng Anh *dẫn tour*",
     "doi_tuong": "Có nền khoảng A2+ đến B1",
     "y": [
@@ -378,6 +334,50 @@
       "mo_ta_anh": "Học viên áo xanh nói chuyện với hai vị khách trong hẻm buổi tối",
       "ten": "Sáng, chiều hay tối, tự chọn ca",
       "chu": "Bận đi làm ban ngày thì đi tour buổi tối."
+     }
+    ]
+   },
+   {
+    "ten": "Tiếng Anh du lịch *cho tour guide*",
+    "doi_tuong": "Đang làm hoặc muốn vào nghề du lịch",
+    "y": [
+     "Đón khách, nhận phòng, di chuyển",
+     "Xử lý khách trễ giờ, đi lạc, đổi ý",
+     "Trả lời câu hỏi bất ngờ mà không bí"
+    ],
+    "anh": "khoa-tieng-anh-du-lich-cho-tour-guide.webp",
+    "mo_ta_anh": "Học viên áo xanh chụp hình chung với khách, cả hai đội nón bảo hiểm",
+    "khach": "How long is the ride?",
+    "hoc_vien": "Ten minutes. Helmet on, let’s go!",
+    "ten_ngan": "Tiếng Anh du lịch cho tour guide",
+    "ten_menu": "Tiếng Anh cho tour guide",
+    "mo_ta_menu": "Làm hoặc muốn vào nghề",
+    "mo_ta_google": "Cho người đang làm hoặc muốn vào nghề du lịch: đón khách, nhận phòng, di chuyển, xử lý khách trễ giờ, đi lạc, đổi ý.",
+    "slide_tieu_de": "Theo nghề du lịch, *khỏi bỡ ngỡ*",
+    "slide": [
+     {
+      "anh": "khoa2-lop-tieng-anh-du-lich.webp",
+      "mo_ta_anh": "Thầy Sitec đi giữa lớp, học viên giơ tay trả lời",
+      "ten": "Tập tình huống ở lớp trước",
+      "chu": "Khách trễ giờ, đi lạc, đổi ý: nói cho quen miệng rồi mới ra đường."
+     },
+     {
+      "anh": "khoa2-noi-chuyen-voi-khach-o-cho.webp",
+      "mo_ta_anh": "Học viên áo xanh trò chuyện với hai vị khách trước chợ",
+      "ten": "Khách hỏi bất ngờ, vẫn đáp được",
+      "chu": "Bí từ thì biết cách nói vòng cho khách hiểu."
+     },
+     {
+      "anh": "khoa2-dan-khach-xem-chung-cu.webp",
+      "mo_ta_anh": "Học viên cùng hai vị khách nhìn xuống khu chung cư cũ",
+      "ten": "Vừa đi vừa kể chuyện",
+      "chu": "Đón khách, di chuyển, chỉ cho khách xem một góc phố."
+     },
+     {
+      "anh": "khoa2-tour-ngay-mua.webp",
+      "mo_ta_anh": "Học viên Sitec mặc áo mưa nhiều màu, cười và giơ hai ngón tay",
+      "ten": "Trời mưa cũng xoay được",
+      "chu": "Khoác áo mưa vô, đổi kế hoạch, khách vẫn vui."
      }
     ]
    }
@@ -872,7 +872,7 @@
   "ds": [
    {
     "hoi": "Sitec là trung tâm gì, ở đâu?",
-    "dap": "Sitec là trung tâm tiếng Anh ở 59 Cao Thắng, Phường Bàn Cờ, TP. HCM, dạy giao tiếp bằng cách cho học viên dẫn tour thật với khách nước ngoài. Có ba khoá: tiếng Anh giao tiếp cơ bản, tiếng Anh du lịch cho tour guide và tiếng Anh dẫn tour. Khoá dẫn tour gồm 8 buổi lý thuyết tối và 20 buổi tour."
+    "dap": "Sitec là trung tâm tiếng Anh ở 59 Cao Thắng, Phường Bàn Cờ, TP. HCM, dạy giao tiếp bằng cách cho học viên dẫn tour thật với khách nước ngoài. Có ba khoá: tiếng Anh giao tiếp cơ bản, tiếng Anh dẫn tour và tiếng Anh du lịch cho tour guide. Khoá dẫn tour gồm 8 buổi lý thuyết tối và 20 buổi tour."
    },
    {
     "hoi": "Mất gốc thì đi tour được không?",

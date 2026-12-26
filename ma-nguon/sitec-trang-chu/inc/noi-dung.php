@@ -16,7 +16,13 @@ class STC_Noi_Dung {
 	/** Nội dung đang dùng. Mục nào chưa từng lưu thì lấy nội dung gốc. */
 	public static function doc(){
 		$l=get_option(self::O); 
-		return self::loc(is_array($l)&&isset($l['d'])?$l['d']:[]);
+		return self::loc(self::nang($l));
+	}
+	/** Bản lưu trước 1.4.1 xếp khoá tour guide đứng trước khoá dẫn tour: đổi chỗ khi đọc, chữ và ảnh giữ nguyên. */
+	public static function nang($l){
+		$d=is_array($l)&&isset($l['d'])&&is_array($l['d'])?$l['d']:[];
+		if(empty($l['thu_tu'])&&isset($d['khoa']['ds'][1],$d['khoa']['ds'][2])){ $t=$d['khoa']['ds'][1]; $d['khoa']['ds'][1]=$d['khoa']['ds'][2]; $d['khoa']['ds'][2]=$t; }
+		return $d;
 	}
 	public static function ban(){ $l=get_option(self::O); return is_array($l)?(int)($l['ban']??0):0; }
 	public static function id_trang(){ $id=(int)get_option('stc_trang'); return $id && get_post_status($id) && get_post_status($id)!=='trash' ? $id : 0; }
@@ -69,7 +75,7 @@ class STC_Noi_Dung {
 		$cu=get_option(self::O); $ls=get_option(self::LS,[]);
 		if(is_array($cu)&&isset($cu['d'])) array_unshift($ls,$cu);
 		update_option(self::LS,array_slice($ls,0,self::GIU),false);
-		$moi=['ban'=>self::ban()+1,'luc'=>time(),'ai'=>wp_get_current_user()->display_name,'d'=>self::loc($v)];
+		$moi=['ban'=>self::ban()+1,'thu_tu'=>2,'luc'=>time(),'ai'=>wp_get_current_user()->display_name,'d'=>self::loc($v)];
 		update_option(self::O,$moi,false);
 		self::xoa_cache();
 		return $moi;
