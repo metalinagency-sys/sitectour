@@ -18,14 +18,14 @@ class STC_Noi_Dung {
 		$l=get_option(self::O); 
 		return self::loc(self::doi_chu(self::nang($l)));
 	}
-	const THU_TU=3;
+	const THU_TU=4;
 	/**
 	 * Khoá dẫn tour đứng trước khoá tour guide. Bản lưu cũ (hoặc lưu từ trang sửa mở sẵn trước lúc đổi) còn thứ tự ngược:
 	 * nhìn tên khoá rồi đổi chỗ khi đọc, chữ và ảnh giữ nguyên.
 	 */
 	public static function nang($l){
 		$d=is_array($l)&&isset($l['d'])&&is_array($l['d'])?$l['d']:[];
-		return (int)($l['thu_tu']??0)<self::THU_TU?self::xep($d,empty($l['thu_tu'])):$d;
+		return (int)($l['thu_tu']??0)<self::THU_TU?self::an_moi(self::xep($d,empty($l['thu_tu']))):$d;
 	}
 	/**
 	 * Bản 1.6 đổi câu hook và tên phần Thành viên. Bản lưu cũ còn giữ đúng câu cũ thì thay bằng câu mới đã duyệt;
@@ -47,7 +47,9 @@ class STC_Noi_Dung {
 	/** Dấu để biết trang sửa đang mở theo thứ tự nào. */
 	public static function dau($d){ return $d+['_tt'=>self::THU_TU]; }
 	/** Dữ liệu trang sửa gửi lên. */
-	public static function nhan($v){ return (int)($v['_tt']??0)<self::THU_TU?self::xep($v):$v; }
+	public static function nhan($v){ return (int)($v['_tt']??0)<self::THU_TU?self::an_moi(self::xep($v)):$v; }
+	/** Bản 1.6 ẩn phần Một buổi tour và Sổ tay. Chỉ làm với bản lưu cũ, sau đó bật lại trong trang sửa thì vẫn giữ. */
+	private static function an_moi($d){ $d['an']=array_values(array_unique(array_merge(is_array($d['an']??null)?$d['an']:[],['buoi_tour','so_tay']))); return $d; }
 	public static function ban(){ $l=get_option(self::O); return is_array($l)?(int)($l['ban']??0):0; }
 	public static function id_trang(){ $id=(int)get_option('stc_trang'); return $id && get_post_status($id) && get_post_status($id)!=='trash' ? $id : 0; }
 

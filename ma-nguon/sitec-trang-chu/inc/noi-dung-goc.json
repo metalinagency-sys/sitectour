@@ -968,5 +968,52 @@
   "nut": "Xem tất cả bài viết",
   "goi_tieu_de": "Đọc rồi, giờ *nói thử nha*",
   "goi_mo_ta": "Test nghe nói miễn phí khoảng 25 phút, online hoặc tại lớp. Xong test bạn mới quyết định học hay chưa."
+ },
+ "so_khong": {
+  "tieu_de": "Bắt đầu từ số 0? *Có đường riêng*",
+  "mo_ta": "Trình độ A0, mất gốc hoàn toàn thì khoan vô lớp. Sitec đưa bạn hệ thống ôn tập những kiến thức căn bản nhất để lấy lại nền trước.",
+  "so_ngay": "21",
+  "y": [
+   "Không cần học thêm lý thuyết, chỉ cần luyện",
+   "Đi đúng lộ trình 21 ngày, ngày nào cũng luyện",
+   "Đủ nền rồi thì test để vô lớp phù hợp"
+  ],
+  "loi_keu": "Nói trước là hơi áp lực. Nhưng nếu bạn thực sự quyết tâm luyện tiếng Anh thì nhắn ngay cho Sitec.",
+  "nut": "Nhắn Sitec ngay"
+ },
+ "quy_trinh": {
+  "tieu_de": "Đăng ký lớp, *đi từng chặng*",
+  "mo_ta": "Từ lúc để lại thông tin tới lúc học xong, lúc nào bạn cũng biết mình đang ở đâu.",
+  "buoc": [
+   {
+    "ten": "Để lại thông tin",
+    "chu": "Điền phiếu trên web hoặc nhắn Zalo. Chỉ cần tên và số liên lạc."
+   },
+   {
+    "ten": "Tư vấn sơ lộ trình",
+    "chu": "Sitec hỏi mục tiêu, giờ rảnh và chỗ bạn đang vướng."
+   },
+   {
+    "ten": "Test đầu vào",
+    "chu": "Nghe và nói khoảng 25 phút, miễn phí, online hoặc tại lớp."
+   },
+   {
+    "ten": "Đề xuất lớp phù hợp",
+    "chu": "Dựa trên kết quả test. Chưa đủ nền thì Sitec nói thẳng."
+   },
+   {
+    "ten": "Chốt lịch khai giảng",
+    "chu": "Chọn ca hợp giờ rảnh rồi nhận ngày bắt đầu."
+   },
+   {
+    "ten": "Hỗ trợ khi gặp vấn đề",
+    "chu": "Vướng gì trong lúc học thì nhắn Sitec. Vắng buổi lý thuyết được xếp học bù."
+   },
+   {
+    "ten": "Đánh giá trải nghiệm",
+    "chu": "Học xong, Sitec xin bạn vài lời nhận xét thật để làm tốt hơn."
+   }
+  ],
+  "nut": "Để lại thông tin"
  }
 }

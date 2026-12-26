@@ -29,7 +29,7 @@ return [
 <p>Câu này vừa ấm vừa có ích. Khách biết là mình còn một người quen ở Sài Gòn.</p>
 <h2>Cách tập để tới lúc cần là bật ra</h2>
 <ol><li>Chọn ba câu cho một buổi, đừng ôm cả mười hai.</li><li>Nói to mỗi câu năm lần, vừa nói vừa làm động tác: chỉ tay, đưa món, dắt qua đường.</li><li>Nhờ một người hỏi ngược lại bằng câu bất kỳ, rồi cố kéo về ba câu đó.</li><li>Gặp khách thật thì dùng ít nhất một câu. Dùng một lần ngoài đời nhớ lâu hơn chép mười lần.</li></ol>
-<blockquote><p>Muốn nghe giọng đọc, bạn vào phần Câu mẫu trên trang chủ Sitec rồi bấm hình cái loa.</p></blockquote>
+<blockquote><p>Muốn nghe giọng đọc, bạn vào phần Sách và ngoài phố trên trang chủ Sitec rồi bấm Nghe thử.</p></blockquote>
 H
 ],
 ['duong'=>'gioi-thieu-buu-dien-thanh-pho-bang-tieng-anh','anh'=>'f1.webp','ten'=>'Giới thiệu Bưu điện Thành phố bằng tiếng Anh: đáp sao cho khách nhớ','tom_tat'=>'Cách giới thiệu Bưu điện Trung tâm Sài Gòn bằng tiếng Anh trong vài câu ngắn, kèm mẫu đáp cho các câu khách hay hỏi và một nhầm lẫn về Eiffel nên tránh.','than'=><<<'H'
@@ -55,7 +55,7 @@ H
 <p>Trả lời ngắn: được, nhưng chưa nên đi tour ngay. Ra phố lúc chưa ghép nổi một câu thì dễ nản, mà khách cũng ngại. Nên có một chặng khởi động trước.</p>
 <h2>Vì sao không nên ra phố liền</h2>
 <p>Trong một buổi tour, khách nói tốc độ bình thường, ngoài đường thì ồn. Nếu còn phải dịch từng chữ trong đầu, bạn nghĩ xong thì khách đã qua chuyện khác. Vài lần như vậy là mất tự tin.</p>
-<p>Ở Sitec, người mất gốc học khoá Giao tiếp cơ bản trước. Khi đạt khoảng A2+ thì chuyển qua khoá dẫn tour.</p>
+<p>Nếu bạn đang ở số 0, Sitec đưa hệ thống ôn tập kiến thức căn bản để luyện theo lộ trình 21 ngày. Có nền rồi thì học khoá Giao tiếp cơ bản trước. Khi đạt khoảng A2+ thì chuyển qua khoá dẫn tour.</p>
 <h2>A2+ là nói được tới đâu</h2>
 <p>Bạn không cần nhớ tên gọi. Thử tự làm ba việc này bằng tiếng Anh, không nhìn giấy:</p>
 <ul><li>Giới thiệu mình trong bốn, năm câu.</li><li>Gọi món và hỏi giá ở một quán nước.</li><li>Kể hôm qua bạn làm gì.</li></ul>

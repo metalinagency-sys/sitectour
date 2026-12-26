@@ -115,6 +115,12 @@ await nghi();
 {const a=window.SITEC.tuong,n=Math.max(4,Math.ceil(a.length/5));$('wall').innerHTML=a.length?Array.from({length:5},(_,c)=>{const h=Array.from({length:n},(_,k)=>a[(c*n+k)%a.length]).map(x=>`<figure><img src="${esc(x.anh)}" width="4" height="3" alt="" loading="lazy">${x.nhan?`<b>${esc(x.nhan)}</b>`:''}</figure>`).join('');return `<div>${h+h}</div>`}).join(''):''}
 
 await nghi();
+/* ---------- Lộ trình từ số 0: xe chạy qua từng ngày theo tay kéo ---------- */
+{const o=$('sd0'),p=o.querySelector('.r'),gg=o.querySelector('g'),im=o.querySelector('img'),n=+o.dataset.n,L=p.getTotalLength();
+ gg.innerHTML=Array.from({length:n},(_,i)=>{const q=p.getPointAtLength(L*(i+.5)/n);return `<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${n>30?8:12}"/>`}).join('');
+ const c=[...gg.children],di=t=>{const q=p.getPointAtLength(L*t);im.style.left=q.x/6+'%';im.style.top=q.y/4.3+'%';im.style.scale=q.y>75&&q.y<275&&t>.3&&t<.72?'-1 1':'1 1';c.forEach((e,i)=>e.classList.toggle('on',(i+.5)/n<=t+.01))};
+ if(calm)di(1);else{let k=0;const f=()=>{k=0;const b=o.getBoundingClientRect();if(b.bottom<-50||b.top>innerHeight+50)return;di(Math.max(.02,Math.min(1,(innerHeight*.85-b.top)/(innerHeight*.6))))};addEventListener('scroll',()=>{if(!k)k=requestAnimationFrame(f)},{passive:true});di(.02);f()}}
+await nghi();
 /* ---------- Xem trước video ---------- */
 {const box=$('vp'),btn=$('vb');let n=0,t=0,seen=false,want=!calm;
  const load=()=>{if(seen)return;seen=true;for(const u of window.SITEC.khung.slice(1)){const m=new Image(506,724);m.src=u;m.alt='';box.insertBefore(m,box.querySelector('a'))}};
@@ -128,7 +134,7 @@ await nghi();
 /* ---------- Cuộn: luyện nói, đánh giá, thanh hành trình ---------- */
 {const clamp=v=>Math.max(0,Math.min(1,v)),prog=e=>{const b=e.getBoundingClientRect();return clamp((64-b.top)/(b.height-innerHeight+64))};
  const sk=$('sk'),li=[...sk.querySelectorAll('li')],rs=$('rs'),rv=[...$('rv').children],rail=$('rail'),fill=rail.querySelector('i'),bk=rail.querySelector('div'),lab=rail.querySelector('em'),zl=$('zl'),tb=$('tb');
- const T=[['thu','Khởi hành'],['vi-sao-nan','Vì sao nản'],['cung','Lớp học'],['buoi-tour','Buổi tour'],['khoa','Khoá học'],['video','Video'],['tu-hoc','Luyện nói AI'],['thanh-vien','Thành viên'],['danh-gia','Đánh giá'],['doi-tac','Đối tác'],['bai-viet','Bài viết'],['hoi','Hỏi đáp'],['dang-ky','Đăng ký']].filter(t=>$(t[0])&&!$(t[0]).hidden),Z=T.length-1,el=T.map(t=>$(t[0]));
+ const T=[['thu','Khởi hành'],['vi-sao-nan','Vì sao nản'],['cung','Lớp học'],['buoi-tour','Buổi tour'],['khoa','Khoá học'],['tu-so-0','Từ số 0'],['quy-trinh','Quy trình'],['video','Video'],['tu-hoc','Luyện nói AI'],['thanh-vien','Thành viên'],['danh-gia','Đánh giá'],['doi-tac','Đối tác'],['bai-viet','Bài viết'],['hoi','Hỏi đáp'],['dang-ky','Đăng ký']].filter(t=>$(t[0])&&!$(t[0]).hidden),Z=T.length-1,el=T.map(t=>$(t[0]));
  T.forEach((t,i)=>rail.insertAdjacentHTML('beforeend',`<a href="#${t[0]}" style="top:calc(22px + (100% - 44px)*${i/Z})" aria-label="${t[1]}"><span>${t[1]}</span></a>`));rail.append(bk);
  const dots=[...rail.querySelectorAll('a')];let q=0,off=0,last=-1;
  const upd=()=>{q=0;const wide=innerWidth>900;
@@ -181,7 +187,7 @@ await nghi();
 await nghi();
 /* ---------- Điện thoại: slide ngang chạy theo tay kéo ---------- */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const L=['.cw','.pile','.fr2','.st4','.tv','.rv'].map(q=>({e:document.querySelector(q),w:null,d:0}));let ow=0,q=0;
+ const L=['.cw','.pile','.qt','.fr2','.st4','.tv','.rv'].map(q=>({e:document.querySelector(q),w:null,d:0}));let ow=0,q=0;
  const top=o=>parseFloat(getComputedStyle(o.e).top)||70;
  const run=()=>{q=0;for(const o of L)if(o.w){const t=top(o),b=o.w.getBoundingClientRect(),x=Math.max(0,Math.min(o.d,t-b.top-20));if(b.top<innerHeight*2&&b.bottom>-innerHeight){o.e.scrollLeft=x;o.b.style.setProperty('--p',Math.max(.08,x/o.d));o.h.classList.toggle('on',b.top<=t+1&&b.bottom>t+o.e.offsetHeight-1);o.c.textContent=1+Math.round(x/o.d*(o.n-1))+'/'+o.n;
    /* phần chữ trôi lên thì mờ dần khi chạm tiêu đề đang đứng */
@@ -195,7 +201,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
    if(d<24||tt+hh+70>innerHeight){if(o.ban)o.t.remove();continue}
    const m=getComputedStyle(o.e).marginTop,w=document.createElement('div');w.className='hz';o.e.before(w);w.style.marginTop=m;
    o.h=document.createElement('div');o.h.className='hzh';o.h.setAttribute('aria-hidden','true');o.h.innerHTML='<i></i>';o.c=o.h.firstChild;o.b=document.createElement('div');o.b.className='hzb';w.append(o.h,o.e,o.b);o.e.classList.add('hzt');
-   o.n=o.e.querySelectorAll(o.ban?'ul:first-child li':':scope>*').length;o.d=o.e.scrollWidth-o.e.clientWidth;const h=o.e.offsetHeight;w.style.height=h+o.d+60+'px';o.w=w;
+   o.n=o.e.querySelectorAll(o.ban?'ul:first-child li':':scope>*:not(.qe)').length;o.d=o.e.scrollWidth-o.e.clientWidth;const h=o.e.offsetHeight;w.style.height=h+o.d+60+'px';o.w=w;
    /* tiêu đề đứng yên và rời đi đúng lúc với slide */
    let c=o.t.parentNode;while(getComputedStyle(c).display==='contents')c=c.parentNode;
    for(const x of [w,o.t]){x.style.setProperty('--hh',h+'px');x.style.setProperty('--tt',tt+'px')}

@@ -45,6 +45,8 @@ return [
 		'slide_tieu_de'=>['tieu_de','Tựa đề dải slide','Đứng yên khi slide chạy ngang. Bọc *sao* cụm cần tô màu.'],
 		'slide'=>['ds','Slide điểm nhấn của khoá','Chạy ngang khi khách kéo trang. Nên để 3 đến 5 slide.','nhan'=>'ten','it_nhat'=>1,'o'=>['anh'=>['anh','Ảnh vuông'],'mo_ta_anh'=>$ma,'ten'=>['chu','Điểm nhấn'],'chu'=>['doan','Một câu mô tả']]]]],
 	'chu_thich'=>['chu','Chú thích ảnh khoá đầu']]],
+'so_khong'=>['ten'=>'Bắt đầu từ số 0','an'=>1,'neo'=>'tu-so-0','ghi'=>'Dành cho người mất gốc. Số chấm trên đường chạy theo ô Số ngày.','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,'so_ngay'=>['so','Số ngày của lộ trình','','tu'=>7,'den'=>60],'y'=>['dong','Các ý chính','Mỗi dòng một ý.'],'loi_keu'=>['doan','Lời nhắn cạnh nút'],'nut'=>['chu','Chữ trên nút','Bấm vào mở Zalo.']]],
+'quy_trinh'=>['ten'=>'Quy trình đăng ký lớp','an'=>1,'neo'=>'quy-trinh','ghi'=>'Trên điện thoại các bước chạy ngang.','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,'buoc'=>['ds','Các bước','it_nhat'=>1,'nhan'=>'ten','o'=>['ten'=>['chu','Tên bước'],'chu'=>['doan','Nói rõ hơn']]],'nut'=>['chu','Chữ trên nút cuối']]],
 'ra_pho'=>['ten'=>'Ra phố (ảnh xoè)','an'=>1,'neo'=>'loi','o'=>['chu'=>['doan','Ba dòng chữ lớn','Mỗi dòng hiện thành một dòng trên ảnh.'],
 	'anh_giua'=>['anh','Ảnh chính'],'mo_ta_giua'=>$ma,'anh_trai'=>['anh','Ảnh xoè bên trái'],'mo_ta_trai'=>$ma,'anh_phai'=>['anh','Ảnh xoè bên phải'],'mo_ta_phai'=>$ma]],
 'tang_ga'=>['ten'=>'Tăng ga (xe chạy)','an'=>1,'neo'=>'bay','o'=>['cau'=>['tieu_de','Câu khẩu hiệu','Mỗi dòng là một dòng trên trang. Bọc *sao* nguyên dòng cần tô màu.']]],
