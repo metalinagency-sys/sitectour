@@ -66,7 +66,7 @@ return [
 	'khong_ten'=>['chu','Vé phải: tên'],'khong_chu'=>['chu','Vé phải: dòng nhỏ'],'khong_y'=>['dong','Vé phải: các ý','Mỗi dòng một ý.']]],
 'hoi_dap'=>['ten'=>'Hỏi đáp','an'=>1,'neo'=>'hoi','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,
 	'ds'=>['ds','Câu hỏi','Câu đầu tiên mở sẵn. Phần này cũng tự gửi cho Google dưới dạng dữ liệu cấu trúc.','nhan'=>'hoi','it_nhat'=>1,'o'=>['hoi'=>['chu','Câu hỏi'],'dap'=>['doan','Trả lời']]]]],
-'goi'=>['ten'=>'Gọi ngay','an'=>1,'neo'=>'goi','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,'anh'=>['anh','Ảnh nhóm (tách nền)'],'mo_ta_anh'=>$ma]],
+'goi'=>['ten'=>'Gọi ngay','an'=>1,'neo'=>'goi','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,'bien_so'=>['chu','Dòng chữ trên bảng số xe (nằm trên số điện thoại)'],'anh'=>['anh','Ảnh nhóm (tách nền)'],'mo_ta_anh'=>$ma]],
 'dang_ky'=>['ten'=>'Đăng ký test','neo'=>'dang-ky','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,'mo_ta_khach'=>['doan','Đoạn giới thiệu cho khách nước ngoài (tiếng Anh)'],'ghi_chu'=>['chu','Ghi chú dưới địa chỉ'],'anh'=>['anh','Ảnh nhóm (tách nền)'],'mo_ta_anh'=>$ma]],
 'nut'=>['ten'=>'Chữ trên nút','neo'=>'thu','o'=>[
 	'test'=>['chu','Nút vàng trên đầu trang'],'test_menu'=>['chu','Nút trong menu điện thoại'],'chon_khoa'=>['chu','Nút chọn khoá'],'xem_video'=>['chu','Nút xem video'],
