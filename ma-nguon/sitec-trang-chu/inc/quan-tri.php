@@ -28,7 +28,7 @@ add_action('admin_enqueue_scripts',function($h){
 	$d=STC_Noi_Dung::doc(); $id=STC_Noi_Dung::id_trang();
 	wp_add_inline_script('stc-qt','window.STC='.wp_json_encode([
 		'muc'=>STC_Noi_Dung::muc(),'d'=>STC_Noi_Dung::dau($d),'ban'=>STC_Noi_Dung::ban(),'goc_anh'=>STC_Hien_Thi::goc_anh(),'anh_nho'=>(object)stc_anh_nho($d),
-		'lich_su'=>stc_lich_su(),'ajax'=>admin_url('admin-ajax.php'),'khoa'=>wp_create_nonce('stc'),'xem'=>$id?get_permalink($id):'','sua_trang'=>$id?get_edit_post_link($id,'raw'):'',
+		'trang'=>array_map(function($k){ return add_query_arg('stc_xem_truoc',1,STC_Con::link($k)); },array_combine(array_keys(STC_Con::TRANG),array_keys(STC_Con::TRANG))),'lich_su'=>stc_lich_su(),'ajax'=>admin_url('admin-ajax.php'),'khoa'=>wp_create_nonce('stc'),'xem'=>$id?get_permalink($id):'','sua_trang'=>$id?get_edit_post_link($id,'raw'):'',
 		'trang_thai'=>$id?get_post_status($id):'','la_trang_chu'=>$id&&get_option('show_on_front')==='page'&&(int)get_option('page_on_front')===$id,
 	],JSON_HEX_TAG|JSON_UNESCAPED_UNICODE),'before');
 });

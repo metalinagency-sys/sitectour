@@ -102,8 +102,7 @@ class STC_Hien_Thi {
 		return '<style id="stc-trang">'.str_replace(['url(anh/','url(chu/'],['url('.esc_url(self::goc_anh()),'url('.esc_url(STC_URL.'assets/chu/')],file_get_contents(STC_THU_MUC.'assets/trang.css'))."</style>\n";
 	}
 	public static function in(){
-		$d=STC_Noi_Dung::doc();
-		if(self::xem_truoc()&&is_array($t=get_transient('stc_xem_'.get_current_user_id()))) $d=STC_Noi_Dung::loc($t);
+		$d=self::doc();
 		$f=self::tao($d); $d=$f->d; $g=esc_url(self::goc_anh());
 		add_action('wp_head',function() use($f){ $f->dau_trang(); },1);
 		add_action('wp_footer',function() use($f){ echo '<script>window.SITEC='.wp_json_encode($f->cho_js(),JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)."</script>\n"; },5);
@@ -129,6 +128,8 @@ class STC_Hien_Thi {
 		echo '<script type="application/ld+json">'.wp_json_encode($this->schema(),JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."</script>\n";
 	}
 	public static function co_plugin_seo(){ return defined('WPSEO_VERSION')||class_exists('RankMath')||defined('AIOSEO_VERSION')||defined('SEOPRESS_VERSION'); }
+	/** Nội dung để hiện: bản đang xem trước nếu có, không thì bản đã lưu. */
+	public static function doc(){ return self::xem_truoc()&&is_array($t=get_transient('stc_xem_'.get_current_user_id()))?STC_Noi_Dung::loc($t):STC_Noi_Dung::doc(); }
 	public static function xem_truoc(){ return isset($_GET['stc_xem_truoc'])&&current_user_can('edit_pages'); }
 
 	/** Trang hiện tại có dùng mẫu này không. Địa chỉ ?sitec_page=… (đăng nhập học viên) luôn để nguyên cho hệ thống cũ. */

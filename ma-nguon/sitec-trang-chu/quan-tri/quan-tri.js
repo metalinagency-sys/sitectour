@@ -56,7 +56,7 @@ const goi=async(viec,them)=>{const f=new FormData();f.set('action',viec);f.set('
 const gui=async()=>{luu.disabled=true;luu.textContent='Đang lưu…';const truoc=JSON.stringify(d);
  try{const r=await goi('stc_luu',{d:truoc,ban});ban=r.ban;C.lich_su=r.lich_su;Object.assign(C.anh_nho,r.anh_nho);if(JSON.stringify(d)===truoc){d=r.d;sua=false;ve()}veLS();thanh();noi(C.trang_thai==='publish'?'Đã lưu. Khách vào trang sẽ thấy nội dung mới.':'Đã lưu. Trang này còn là bản nháp nên khách chưa thấy.')}
  catch(e){noi(e.message,true)}finally{luu.disabled=false;luu.textContent='Lưu và hiện lên trang'}};
-const xem=async()=>{const w=open('','stc_xem');try{const u=await goi('stc_xem',{d:JSON.stringify(d)});w.location=u+'#'+C.muc[mo].neo}catch(e){w?.close();noi(e.message,true)}};
+const xem=async()=>{const w=open('','stc_xem');try{const u=await goi('stc_xem',{d:JSON.stringify(d)});w.location=C.trang[C.muc[mo].trang]||u+'#'+C.muc[mo].neo}catch(e){w?.close();noi(e.message,true)}};
 const banCu=async s=>{const i=s.value;s.value='';if(!i||(sua&&!confirm('Thay đổi chưa lưu sẽ mất. Vẫn lấy bản cũ ra?')))return;
  try{const r=await goi('stc_ban_cu',{i});d=r.d;Object.assign(C.anh_nho,r.anh_nho);sua=true;veNav();ve();thanh();noi('Đã lấy bản cũ ra đây. Xem thử rồi bấm Lưu thì khách mới thấy.')}catch(e){noi(e.message,true)}};
 goc.replaceChildren(...[h('div',{class:'stc-thanh'},h('h1',{},'Trang chủ Sitec'),tt,lsu,h('button',{type:'button',class:'button button-hero',onclick:xem},'Xem trước'),luu),bao,
