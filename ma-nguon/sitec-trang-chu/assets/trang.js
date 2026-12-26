@@ -93,7 +93,8 @@ await nghi();
 /* ---------- Bầu trời liền ---------- */
 {const t=$('troi'),m=t.parentNode,C=[['t1',-12,64],['t3',58,58],['t2',30,72],['t1',52,66],['t3',-18,60]];let H=0;
  const lay=()=>{const h=m.offsetHeight;if(Math.abs(h-H)<300)return;H=h;const w=innerWidth,st=w>800?1050:760,n=Math.floor((h-700)/st);t.innerHTML=Array.from({length:n},(_,i)=>{const c=C[i%5],k=w>800?1:1.7;return `<img src="${B}nho/${c[0]}.webp"${w>800?` srcset="${B}nho/${c[0]}.webp 900w,${B+c[0]}.webp 1500w" sizes="${c[2]}vw"`:""} alt="" loading="lazy" style="top:${500+i*st}px;left:${c[1]*(k>1?1.25:1)}%;width:${c[2]*k}%;animation-duration:${46+i%4*9}s;animation-delay:-${i*7}s">`}).join('')};
- lay();addEventListener('load',lay);new ResizeObserver(lay).observe(m)}
+ /* mây và ảnh dưới màn hình đầu chờ trang hiện xong mới tải, để tấm phố đầu tiên lên nhanh */
+ const xong=()=>setTimeout(()=>{t.classList.add('may');lay();new ResizeObserver(lay).observe(m);document.querySelectorAll('#khoa article img[loading=lazy]').forEach(e=>e.loading='eager')},60);document.readyState==='complete'?xong():addEventListener('load',xong,{once:true})}
 await nghi();
 /* ---------- Sổ tay ---------- */
 let place2=0;{const im=[...$('sp').querySelectorAll('img')],ul=[...$('sr').children],cap=$('sp').querySelector('b');
