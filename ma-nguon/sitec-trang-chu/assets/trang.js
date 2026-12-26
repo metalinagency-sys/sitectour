@@ -43,8 +43,7 @@ scene.parentNode.addEventListener('click',e=>{const b=e.target.closest('button')
 await nghi();
 /* ---------- Dải ảnh ---------- */
 const twin=q=>{const u=document.querySelector(q+'>ul'),c=u.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(a=>a.tabIndex=-1);c.querySelectorAll('img').forEach(m=>m.alt='');c.querySelectorAll('.dm').forEach(x=>x.remove());u.after(c)};
-if(innerWidth>900){twin('#mq');twin('#fr2')}else matchMedia('(min-width:901px)').addEventListener('change',()=>{twin('#mq');twin('#fr2')},{once:true});
-$('mp').onclick=()=>{const p=$('mq').classList.toggle('stop');$('mp').textContent=p?'Cho chạy tiếp':'Dừng lại'};
+if(innerWidth>900){twin('#fr2')}else matchMedia('(min-width:901px)').addEventListener('change',()=>{twin('#fr2')},{once:true});
 
 await nghi();
 /* ---------- Nền sổ tay du lịch ---------- */
@@ -115,26 +114,28 @@ await nghi();
 {const a=window.SITEC.tuong,n=Math.max(4,Math.ceil(a.length/5));$('wall').innerHTML=a.length?Array.from({length:5},(_,c)=>{const h=Array.from({length:n},(_,k)=>a[(c*n+k)%a.length]).map(x=>`<figure><img src="${esc(x.anh)}" width="4" height="3" alt="" loading="lazy">${x.nhan?`<b>${esc(x.nhan)}</b>`:''}</figure>`).join('');return `<div>${h+h}</div>`}).join(''):''}
 
 await nghi();
-/* ---------- Thành viên: kéo tới thì thẻ bung ra từ một xấp, xong chạy từ trái sang phải; vuốt hoặc kéo được ---------- */
-{const v=document.querySelector('.tv'),the=v?[...v.children]:[],n=the.length;if(n>2&&!calm){
- const t=document.createElement('div'),nut=$('tvn');t.className='tvr';t.append(...the);v.append(t);
- for(const x of the){const c=x.cloneNode(true);c.setAttribute('aria-hidden','true');c.inert=true;t.append(c)}
- v.classList.add('dai');nut.hidden=false;
- let W=0,x=0,e=0,xong=false,vis=false,dung=false,giu=false,re=false,q=0,cu=0,rg=0;
- const do_=()=>{rg=innerWidth;const g=innerWidth>900?28:18,w=innerWidth>900?Math.min(400,Math.max(286,v.clientWidth/n)):Math.min(270,v.clientWidth*.7);t.style.setProperty('--w',w+'px');W=n*(w+g);x=((x%W)+W)%W;dat()};
- const dat=()=>{t.style.transform=`translate3d(${x-W}px,0,0)`};
- const bung=()=>{const b=v.clientWidth/2,c=[...t.children],w=W/n;c.forEach((f,i)=>{const o=i*w-W+w/2,d=b-o,u=Math.max(0,Math.min(1,(e-Math.min(.35,Math.max(0,o)/v.clientWidth*.35))/.65)),k=1-(1-u)**3,r=1-k;f.style.transform=r?`translateX(${d*r}px) rotate(${((i*37)%23-11)*r}deg) scale(${1-.25*r})`:'';f.style.opacity=o<-w||o>v.clientWidth+w?0:Math.min(1,u*5)})};
- const buoc=T=>{q=0;const dt=Math.min(50,T-(cu||T));cu=T;if(rg!==innerWidth)do_();
-  if(!xong){const p=Math.max(0,Math.min(1,(innerHeight*.86-v.getBoundingClientRect().top)/(innerHeight*.45)));e+=(p-e)*(1-Math.exp(-dt/140));if(p===1&&e>.985){xong=true;for(const f of t.children){f.style.transform='';f.style.opacity=''}}else bung()}
-  else if(!dung&&!giu&&!re){x=(x+dt*.042)%W;dat()}
-  if(vis)q=requestAnimationFrame(buoc);else cu=0};
- do_();bung();new IntersectionObserver(a=>{vis=a[0].isIntersecting;if(vis&&!q){cu=0;q=requestAnimationFrame(buoc)}},{rootMargin:'100px'}).observe(v);
- nut.onclick=()=>{dung=!dung;nut.textContent=dung?'Cho chạy tiếp':'Dừng lại'};
- v.addEventListener('pointerenter',a=>{if(a.pointerType==='mouse')re=true});v.addEventListener('pointerleave',()=>re=false);
- v.addEventListener('focusin',a=>{if(!a.target.matches(':focus-visible'))return;giu=true;const f=a.target.closest('article');v.scrollLeft=0;if(f){x=W-[...t.children].indexOf(f)*W/n+16;dat()}});v.addEventListener('focusout',()=>giu=false);
- let px=0,keo=0;v.addEventListener('pointerdown',a=>{if(a.button)return;px=a.clientX;keo=0;giu=xong});
- v.addEventListener('pointermove',a=>{if(!giu||!px)return;const d=a.clientX-px;px=a.clientX;keo+=Math.abs(d);if(keo>6&&!v.hasPointerCapture(a.pointerId))v.setPointerCapture(a.pointerId);x=((x+d)%W+W)%W;dat()});
- for(const k of['pointerup','pointercancel'])v.addEventListener(k,()=>{px=0;giu=false});v.addEventListener('click',a=>{if(keo>6)a.preventDefault()},true);v.addEventListener('dragstart',a=>a.preventDefault())}}
+/* ---------- Dải ảnh ngang: đứng yên, rê chuột vào thì chạy từ trái sang phải, rời ra thì dừng. Điện thoại: đi theo tay kéo trang, vuốt ngang cũng được ---------- */
+const dai=(v,t,rongThe,coBung)=>{const goc=[...t.children],n=goc.length;let W=0,x=0,e=coBung?0:1,vt=0,vis=false,re=false,giu=false,q=0,cu=0,rg=0,sy=scrollY;
+ const do_=()=>{rg=innerWidth;const[w,g]=rongThe(n);t.style.setProperty('--w',w+'px');W=n*(w+g);const lap=1+Math.ceil(v.clientWidth/W);while(t.children.length<n*lap){const c=goc[t.children.length%n].cloneNode(true);c.setAttribute('aria-hidden','true');c.inert=true;t.append(c)}dat()};
+ const dat=()=>{x=(x%W+W)%W;t.style.transform=`translate3d(${x-W}px,0,0)`};
+ const bung=()=>{const b=v.clientWidth/2,w=W/n;[...t.children].forEach((f,i)=>{const o=i*w-W+w/2,u=Math.max(0,Math.min(1,(e-Math.min(.35,Math.max(0,o)/v.clientWidth*.35))/.65)),r=(1-u)**3;f.style.transform=r?`translateX(${(b-o)*r}px) rotate(${((i*37)%23-11)*r}deg) scale(${1-.25*r})`:'';f.style.opacity=o<-w||o>v.clientWidth+w?0:Math.min(1,u*5)})};
+ const goi=()=>{if(!q&&vis)q=requestAnimationFrame(buoc)};
+ const buoc=T=>{q=0;const dt=Math.min(50,T-(cu||T-16));cu=T;if(rg!==innerWidth)do_();
+  if(e<1){const p=Math.max(0,Math.min(1,(innerHeight*.86-v.getBoundingClientRect().top)/(innerHeight*.45)));e+=(p-e)*(1-Math.exp(-dt/140));if(p===1&&e>.985){e=1;for(const f of t.children){f.style.transform='';f.style.opacity=''}}else bung()}
+  if(!giu){vt+=((re&&e===1?.11:0)-vt)*(1-Math.exp(-dt/260));if(Math.abs(vt)>.002){x+=vt*dt;dat()}else vt=0}
+  if(e<1||re||vt)goi();else cu=0};
+ do_();if(e<1)bung();new IntersectionObserver(a=>{vis=a[0].isIntersecting;cu=0;sy=scrollY;goi()},{rootMargin:'100px'}).observe(v);addEventListener('resize',()=>{if(rg!==innerWidth)do_()});
+ v.addEventListener('pointerenter',a=>{if(a.pointerType!=='touch'){re=true;goi()}});v.addEventListener('pointerleave',()=>re=false);
+ addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(vis&&e===1&&!giu&&innerWidth<=900&&Math.abs(d)<innerHeight){x+=d*.4;dat()}},{passive:true});
+ let px=null,keo=0,lt=0;v.addEventListener('pointerdown',a=>{if(a.button||e<1)return;px=a.clientX;keo=0;lt=a.timeStamp;vt=0;giu=true});
+ v.addEventListener('pointermove',a=>{if(px===null)return;const d=a.clientX-px,h=Math.max(1,a.timeStamp-lt);px=a.clientX;lt=a.timeStamp;keo+=Math.abs(d);if(keo>6&&!v.hasPointerCapture(a.pointerId))v.setPointerCapture(a.pointerId);vt=vt*.6+d/h*.4;x+=d;dat()});
+ for(const k of['pointerup','pointercancel'])v.addEventListener(k,a=>{if(px===null)return;px=null;giu=false;if(a.timeStamp-lt>90)vt=0;vt=Math.max(-2,Math.min(2,vt));cu=0;goi()});
+ v.addEventListener('click',a=>{if(keo>6){a.preventDefault();a.stopPropagation()}},true);v.addEventListener('dragstart',a=>a.preventDefault());
+ v.addEventListener('focusin',a=>{if(!a.target.matches(':focus-visible'))return;const f=[...t.children].findIndex(c=>c.contains(a.target));v.scrollLeft=0;if(f>=0){x=W-f*W/n+16;dat()}})};
+if(!calm){
+ {const v=$('mq'),t=v.firstElementChild;v.classList.add('dai');dai(v,t,()=>[Math.max(240,Math.min(340,innerWidth*.25)),16])}
+ {const v=document.querySelector('.tv');if(v&&v.children.length>2){const t=document.createElement('div');t.className='tvr';t.append(...v.children);v.append(t);v.classList.add('dai');
+  dai(v,t,n=>innerWidth>900?[Math.min(400,Math.max(286,v.clientWidth/n)),28]:[Math.min(270,v.clientWidth*.7),18],true)}}}
 
 await nghi();
 /* ---------- Lộ trình từ số 0: xe chạy qua từng ngày theo tay kéo ---------- */
