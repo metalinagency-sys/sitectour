@@ -18,12 +18,25 @@ class STC_Noi_Dung {
 		$l=get_option(self::O); 
 		return self::loc(self::nang($l));
 	}
-	/** Bản lưu trước 1.4.1 xếp khoá tour guide đứng trước khoá dẫn tour: đổi chỗ khi đọc, chữ và ảnh giữ nguyên. */
+	const THU_TU=3;
+	/**
+	 * Khoá dẫn tour đứng trước khoá tour guide. Bản lưu cũ (hoặc lưu từ trang sửa mở sẵn trước lúc đổi) còn thứ tự ngược:
+	 * nhìn tên khoá rồi đổi chỗ khi đọc, chữ và ảnh giữ nguyên.
+	 */
 	public static function nang($l){
 		$d=is_array($l)&&isset($l['d'])&&is_array($l['d'])?$l['d']:[];
-		if(empty($l['thu_tu'])&&isset($d['khoa']['ds'][1],$d['khoa']['ds'][2])){ $t=$d['khoa']['ds'][1]; $d['khoa']['ds'][1]=$d['khoa']['ds'][2]; $d['khoa']['ds'][2]=$t; }
-		return $d;
+		return (int)($l['thu_tu']??0)<self::THU_TU?self::xep($d,empty($l['thu_tu'])):$d;
 	}
+	private static function xep($d,$cu=false){
+		if(!isset($d['khoa']['ds'][1],$d['khoa']['ds'][2])) return $d;
+		$g=[]; foreach([1,2] as $i){ $k=$d['khoa']['ds'][$i]; $g[$i]=false!==mb_stripos(($k['ten']??'').' '.($k['ten_ngan']??'').' '.($k['ten_menu']??''),'tour guide'); }
+		if($g[1]!==$g[2]?$g[1]:$cu) $d['khoa']['ds']=[1=>$d['khoa']['ds'][2],2=>$d['khoa']['ds'][1]]+$d['khoa']['ds'];
+		ksort($d['khoa']['ds']); return $d;
+	}
+	/** Dấu để biết trang sửa đang mở theo thứ tự nào. */
+	public static function dau($d){ return $d+['_tt'=>self::THU_TU]; }
+	/** Dữ liệu trang sửa gửi lên. */
+	public static function nhan($v){ return (int)($v['_tt']??0)<self::THU_TU?self::xep($v):$v; }
 	public static function ban(){ $l=get_option(self::O); return is_array($l)?(int)($l['ban']??0):0; }
 	public static function id_trang(){ $id=(int)get_option('stc_trang'); return $id && get_post_status($id) && get_post_status($id)!=='trash' ? $id : 0; }
 
@@ -75,7 +88,7 @@ class STC_Noi_Dung {
 		$cu=get_option(self::O); $ls=get_option(self::LS,[]);
 		if(is_array($cu)&&isset($cu['d'])) array_unshift($ls,$cu);
 		update_option(self::LS,array_slice($ls,0,self::GIU),false);
-		$moi=['ban'=>self::ban()+1,'thu_tu'=>2,'luc'=>time(),'ai'=>wp_get_current_user()->display_name,'d'=>self::loc($v)];
+		$moi=['ban'=>self::ban()+1,'thu_tu'=>self::THU_TU,'luc'=>time(),'ai'=>wp_get_current_user()->display_name,'d'=>self::loc($v)];
 		update_option(self::O,$moi,false);
 		self::xoa_cache();
 		return $moi;

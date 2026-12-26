@@ -27,7 +27,7 @@ add_action('admin_enqueue_scripts',function($h){
 	wp_enqueue_script('stc-qt',STC_URL.'quan-tri/quan-tri.js',[],STC_BAN,true);
 	$d=STC_Noi_Dung::doc(); $id=STC_Noi_Dung::id_trang();
 	wp_add_inline_script('stc-qt','window.STC='.wp_json_encode([
-		'muc'=>STC_Noi_Dung::muc(),'d'=>$d,'ban'=>STC_Noi_Dung::ban(),'goc_anh'=>STC_Hien_Thi::goc_anh(),'anh_nho'=>(object)stc_anh_nho($d),
+		'muc'=>STC_Noi_Dung::muc(),'d'=>STC_Noi_Dung::dau($d),'ban'=>STC_Noi_Dung::ban(),'goc_anh'=>STC_Hien_Thi::goc_anh(),'anh_nho'=>(object)stc_anh_nho($d),
 		'lich_su'=>stc_lich_su(),'ajax'=>admin_url('admin-ajax.php'),'khoa'=>wp_create_nonce('stc'),'xem'=>$id?get_permalink($id):'','sua_trang'=>$id?get_edit_post_link($id,'raw'):'',
 		'trang_thai'=>$id?get_post_status($id):'','la_trang_chu'=>$id&&get_option('show_on_front')==='page'&&(int)get_option('page_on_front')===$id,
 	],JSON_HEX_TAG|JSON_UNESCAPED_UNICODE),'before');
@@ -40,13 +40,13 @@ function stc_kiem(){
 function stc_nhan(){
 	$v=json_decode(wp_unslash($_POST['d']??''),true);
 	if(!is_array($v)) wp_send_json_error('Dữ liệu gửi lên bị lỗi, chưa lưu gì cả.',400);
-	return $v;
+	return STC_Noi_Dung::nhan($v);
 }
 add_action('wp_ajax_stc_luu',function(){
 	stc_kiem(); $v=stc_nhan();
 	if((int)($_POST['ban']??0)!==STC_Noi_Dung::ban()) wp_send_json_error('Có người khác vừa lưu bản mới hơn. Tải lại trang này để lấy bản đó rồi sửa tiếp, kẻo đè mất phần của họ.',409);
 	$m=STC_Noi_Dung::luu($v);
-	wp_send_json_success(['ban'=>$m['ban'],'d'=>$m['d'],'anh_nho'=>(object)stc_anh_nho($m['d']),'lich_su'=>stc_lich_su()]);
+	wp_send_json_success(['ban'=>$m['ban'],'d'=>STC_Noi_Dung::dau($m['d']),'anh_nho'=>(object)stc_anh_nho($m['d']),'lich_su'=>stc_lich_su()]);
 });
 add_action('wp_ajax_stc_xem',function(){
 	stc_kiem(); set_transient('stc_xem_'.get_current_user_id(),stc_nhan(),HOUR_IN_SECONDS);
@@ -56,5 +56,5 @@ add_action('wp_ajax_stc_xem',function(){
 add_action('wp_ajax_stc_ban_cu',function(){
 	stc_kiem(); $i=$_POST['i']??''; $ls=get_option(STC_Noi_Dung::LS,[]);
 	if($i==='goc') $d=STC_Noi_Dung::loc([]); elseif(isset($ls[(int)$i])) $d=STC_Noi_Dung::loc(STC_Noi_Dung::nang($ls[(int)$i])); else wp_send_json_error('Không tìm thấy bản này.',404);
-	wp_send_json_success(['d'=>$d,'anh_nho'=>(object)stc_anh_nho($d)]);
+	wp_send_json_success(['d'=>STC_Noi_Dung::dau($d),'anh_nho'=>(object)stc_anh_nho($d)]);
 });
