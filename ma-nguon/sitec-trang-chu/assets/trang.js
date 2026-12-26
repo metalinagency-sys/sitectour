@@ -155,11 +155,27 @@ let place2=0;{const im=[...$('sp').querySelectorAll('img')],ul=[...$('sr').child
 /* ---------- Điện thoại: slide ngang chạy theo tay kéo ---------- */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const L=['.cw','.pile','.fr2','.st4','.rv'].map(q=>({e:document.querySelector(q),w:null,d:0}));let ow=0,q=0;
- const run=()=>{q=0;for(const o of L)if(o.w){const t=parseFloat(getComputedStyle(o.e).top)||70,x=Math.max(0,Math.min(o.d,t-o.w.getBoundingClientRect().top-20));o.e.scrollLeft=x;o.b.style.setProperty('--p',Math.max(.08,x/o.d));const b=o.w.getBoundingClientRect();o.h.classList.toggle('on',(!o.q||o.q.getBoundingClientRect().bottom<84)&&b.top<=t+1&&x<o.d+1&&b.bottom>t+o.e.offsetHeight+30&&t>=128);o.c.textContent=1+Math.round(x/o.d*(o.n-1))+'/'+o.n}};
- const set=()=>{const kk=innerWidth+(innerWidth>innerHeight?'n':'d');if(kk===ow)return;ow=kk;for(const o of L){if(o.w){o.w.replaceWith(o.e);o.w=null;o.e.classList.remove('hzt');o.e.scrollLeft=0}
-   const d=o.e.scrollWidth-o.e.clientWidth;if(innerWidth>900||d<24||o.e.offsetHeight>innerHeight-84)continue;
-   const m=getComputedStyle(o.e).marginTop,w=document.createElement('div');w.className='hz';o.e.before(w);w.style.marginTop=m;w.append(o.e);o.b=document.createElement('div');o.b.className='hzb';w.append(o.b);o.e.classList.add('hzt');o.h=document.createElement('div');o.h.className='hzh';o.h.setAttribute('aria-hidden','true');const hh=o.q=o.e.closest('section').querySelector('h2');o.h.innerHTML='<p><b></b><i></i></p>';o.h.querySelector('b').textContent=o.e.matches('.fr2')?'Video buổi tour':hh?hh.textContent.replace(/\s+/g,' '):'';o.c=o.h.querySelector('i');o.n=o.e.querySelectorAll(o.e.matches('.fr2')?'ul:first-child li':':scope>*').length;w.prepend(o.h);
-   o.d=o.e.scrollWidth-o.e.clientWidth;const h=o.e.offsetHeight;w.style.setProperty('--hh',h+'px');w.style.height=h+o.d+60+'px';o.w=w}run()};
+ const top=o=>parseFloat(getComputedStyle(o.e).top)||70;
+ const run=()=>{q=0;for(const o of L)if(o.w){const t=top(o),b=o.w.getBoundingClientRect(),x=Math.max(0,Math.min(o.d,t-b.top-20));if(b.top<innerHeight*2&&b.bottom>-innerHeight){o.e.scrollLeft=x;o.b.style.setProperty('--p',Math.max(.08,x/o.d));o.h.classList.toggle('on',b.top<=t+1&&b.bottom>t+o.e.offsetHeight-1);o.c.textContent=1+Math.round(x/o.d*(o.n-1))+'/'+o.n;
+   /* phần chữ trôi lên thì mờ dần khi chạm tiêu đề đang đứng */
+   const y=o.t.getBoundingClientRect().bottom;for(const m of o.m)m.style.opacity=Math.max(0,Math.min(1,(m.getBoundingClientRect().top-y+22)/22))}}};
+ const bo=o=>{if(!o.w)return;o.w.replaceWith(o.e);o.w=null;o.e.classList.remove('hzt');o.e.scrollLeft=0;for(const m of o.m)m.style.opacity='';o.k.style.marginTop=o.k0;o.t.style.marginBottom=o.t0;o.t.classList.remove('dau');if(o.ban)o.t.remove()};
+ const set=()=>{const kk=innerWidth+(innerWidth>innerHeight?'n':'d');if(kk===ow)return;ow=kk;L.forEach(bo);for(const o of L){
+   if(innerWidth>900||!o.e.offsetHeight)continue;const h2=o.e.closest('section').querySelector('h2');o.ban=o.e.matches('.fr2');
+   /* dải video nằm xa tiêu đề nên cho tiêu đề hiện lại ngay trên dải */
+   if(o.ban){o.t=document.createElement('div');o.t.className='dau2';o.t.setAttribute('aria-hidden','true');o.t.innerHTML=h2.innerHTML.replace(/<br[^>]*>/g,' ');o.e.before(o.t)}else o.t=h2;
+   o.t.classList.add('dau');const hh=o.e.offsetHeight,d=o.e.scrollWidth-o.e.clientWidth,tt=o.t.offsetHeight;
+   if(d<24||tt+hh+70>innerHeight){o.t.classList.remove('dau');if(o.ban)o.t.remove();continue}
+   const m=getComputedStyle(o.e).marginTop,w=document.createElement('div');w.className='hz';o.e.before(w);w.style.marginTop=m;
+   o.h=document.createElement('div');o.h.className='hzh';o.h.setAttribute('aria-hidden','true');o.h.innerHTML='<i></i>';o.c=o.h.firstChild;o.b=document.createElement('div');o.b.className='hzb';w.append(o.h,o.e,o.b);o.e.classList.add('hzt');
+   o.n=o.e.querySelectorAll(o.ban?'ul:first-child li':':scope>*').length;o.d=o.e.scrollWidth-o.e.clientWidth;const h=o.e.offsetHeight;w.style.height=h+o.d+60+'px';o.w=w;
+   /* tiêu đề đứng yên và rời đi đúng lúc với slide */
+   let c=o.t.parentNode;while(getComputedStyle(c).display==='contents')c=c.parentNode;
+   for(const x of [w,o.t]){x.style.setProperty('--hh',h+'px');x.style.setProperty('--tt',tt+'px')}
+   o.k=o.t.nextElementSibling;o.k0=o.k.style.marginTop;o.t0=o.t.style.marginBottom;
+   const g=o.k.getBoundingClientRect().top-o.t.getBoundingClientRect().bottom,M=h+18+c.getBoundingClientRect().bottom-parseFloat(getComputedStyle(c).paddingBottom)-w.getBoundingClientRect().bottom;
+   o.t.style.marginBottom=M+'px';o.k.style.marginTop=g-M+'px';
+   o.m=[];for(let x=o.t.nextElementSibling;x&&x!==w;x=x.nextElementSibling)o.m.push(x)}run()};
  for(const o of L){let x=0,y=0,on=0;
   o.e.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;on=0},{passive:true});
   o.e.addEventListener('touchmove',e=>{if(!o.w)return;const a=e.touches[0].clientX,b=e.touches[0].clientY;if(!on&&Math.abs(a-x)>8)on=Math.abs(a-x)>Math.abs(b-y)?1:2;if(on===1){scrollBy({top:x-a,behavior:'instant'});x=a}},{passive:true});
