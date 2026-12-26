@@ -114,20 +114,19 @@ await nghi();
 {const a=window.SITEC.tuong,n=Math.max(4,Math.ceil(a.length/5));$('wall').innerHTML=a.length?Array.from({length:5},(_,c)=>{const h=Array.from({length:n},(_,k)=>a[(c*n+k)%a.length]).map(x=>`<figure><img src="${esc(x.anh)}" width="4" height="3" alt="" loading="lazy">${x.nhan?`<b>${esc(x.nhan)}</b>`:''}</figure>`).join('');return `<div>${h+h}</div>`}).join(''):''}
 
 await nghi();
-/* ---------- Dải ảnh ngang: đứng yên, rê chuột vào thì chạy từ trái sang phải, rời ra thì dừng. Điện thoại: đi theo tay kéo trang, vuốt ngang cũng được ---------- */
-const dai=(v,t,rongThe,coBung)=>{const goc=[...t.children],n=goc.length;let W=0,x=0,e=coBung?0:1,vt=0,vis=false,re=false,giu=false,q=0,cu=0,rg=0,sy=scrollY;
+/* ---------- Dải ảnh ngang: không tự chạy. Kéo trang xuống thì chạy từ trái sang phải, kéo lên thì chạy ngược lại; kéo hoặc vuốt ngang cũng được ---------- */
+const dai=(v,t,rongThe,coBung)=>{const goc=[...t.children],n=goc.length;let W=0,x=0,e=coBung?0:1,vt=0,no=0,vis=false,giu=false,q=0,cu=0,rg=0,sy=scrollY;
  const do_=()=>{rg=innerWidth;const[w,g]=rongThe(n);t.style.setProperty('--w',w+'px');W=n*(w+g);const lap=1+Math.ceil(v.clientWidth/W);while(t.children.length<n*lap){const c=goc[t.children.length%n].cloneNode(true);c.setAttribute('aria-hidden','true');c.inert=true;t.append(c)}dat()};
  const dat=()=>{x=(x%W+W)%W;t.style.transform=`translate3d(${x-W}px,0,0)`};
  const bung=()=>{const b=v.clientWidth/2,w=W/n;[...t.children].forEach((f,i)=>{const o=i*w-W+w/2,u=Math.max(0,Math.min(1,(e-Math.min(.35,Math.max(0,o)/v.clientWidth*.35))/.65)),r=(1-u)**3;f.style.transform=r?`translateX(${(b-o)*r}px) rotate(${((i*37)%23-11)*r}deg) scale(${1-.25*r})`:'';f.style.opacity=o<-w||o>v.clientWidth+w?0:Math.min(1,u*5)})};
  const goi=()=>{if(!q&&vis)q=requestAnimationFrame(buoc)};
  const buoc=T=>{q=0;const dt=Math.min(50,T-(cu||T-16));cu=T;if(rg!==innerWidth)do_();
-  if(e<1){const p=Math.max(0,Math.min(1,(innerHeight*.86-v.getBoundingClientRect().top)/(innerHeight*.45)));e+=(p-e)*(1-Math.exp(-dt/140));if(p===1&&e>.985){e=1;for(const f of t.children){f.style.transform='';f.style.opacity=''}}else bung()}
-  if(!giu){vt+=((re&&e===1?.11:0)-vt)*(1-Math.exp(-dt/260));if(Math.abs(vt)>.002){x+=vt*dt;dat()}else vt=0}
-  if(e<1||re||vt)goi();else cu=0};
+  if(e<1){const p=Math.max(0,Math.min(1,(innerHeight*.88-v.getBoundingClientRect().top)/(innerHeight*.28)));e+=(p-e)*(1-Math.exp(-dt/140));if(p===1&&e>.985){e=1;for(const f of t.children){f.style.transform='';f.style.opacity=''}}else bung()}
+  if(!giu){const b=Math.abs(no)<.4?no:no*(1-Math.exp(-dt/120));no-=b;vt*=Math.exp(-dt/260);if(Math.abs(vt)<.002)vt=0;if(b||vt){x+=b+vt*dt;dat()}}
+  if(e<1||no||vt)goi();else cu=0};
  do_();if(e<1)bung();new IntersectionObserver(a=>{vis=a[0].isIntersecting;cu=0;sy=scrollY;goi()},{rootMargin:'100px'}).observe(v);addEventListener('resize',()=>{if(rg!==innerWidth)do_()});
- v.addEventListener('pointerenter',a=>{if(a.pointerType!=='touch'){re=true;goi()}});v.addEventListener('pointerleave',()=>re=false);
- addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(vis&&e===1&&!giu&&innerWidth<=900&&Math.abs(d)<innerHeight){x+=d*.4;dat()}},{passive:true});
- let px=null,keo=0,lt=0;v.addEventListener('pointerdown',a=>{if(a.button||e<1)return;px=a.clientX;keo=0;lt=a.timeStamp;vt=0;giu=true});
+ addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(vis&&e===1&&!giu&&Math.abs(d)<innerHeight){no+=d*(innerWidth>900?1:.7);goi()}},{passive:true});
+ let px=null,keo=0,lt=0;v.addEventListener('pointerdown',a=>{if(a.button||e<1)return;px=a.clientX;keo=0;lt=a.timeStamp;vt=no=0;giu=true});
  v.addEventListener('pointermove',a=>{if(px===null)return;const d=a.clientX-px,h=Math.max(1,a.timeStamp-lt);px=a.clientX;lt=a.timeStamp;keo+=Math.abs(d);if(keo>6&&!v.hasPointerCapture(a.pointerId))v.setPointerCapture(a.pointerId);vt=vt*.6+d/h*.4;x+=d;dat()});
  for(const k of['pointerup','pointercancel'])v.addEventListener(k,a=>{if(px===null)return;px=null;giu=false;if(a.timeStamp-lt>90)vt=0;vt=Math.max(-2,Math.min(2,vt));cu=0;goi()});
  v.addEventListener('click',a=>{if(keo>6){a.preventDefault();a.stopPropagation()}},true);v.addEventListener('dragstart',a=>a.preventDefault());

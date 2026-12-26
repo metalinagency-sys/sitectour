@@ -156,7 +156,8 @@ add_action('wp_enqueue_scripts',function(){
 		$s=isset($k->registered[$q])?(string)$k->registered[$q]->src:'';
 		foreach($bo as $b) if($s&&strpos($s,$b)===0) $k->dequeue($q);
 	}
-	if(STC_Hien_Thi::la_trang()) foreach(['global-styles','classic-theme-styles','wp-block-library'] as $q) wp_dequeue_style($q);
+	// Kiểu chữ, màu của theme đè lên giao diện Sitec nên gỡ ở mọi trang của plugin; trang bài giữ kiểu của khối soạn thảo.
+	foreach(array_merge(['global-styles','classic-theme-styles'],STC_Bai::la_bai()?[]:['wp-block-library']) as $q) wp_dequeue_style($q);
 	$v=function($f){ return STC_BAN.'.'.filemtime(STC_THU_MUC.'assets/'.$f); };
 	// Bộ biểu tượng của trang quản trị, khách không dùng tới mà chặn trang hiện.
 	if(!is_user_logged_in()) wp_dequeue_style('dashicons');
@@ -166,7 +167,7 @@ add_action('wp_enqueue_scripts',function(){
 	wp_enqueue_script('stc-cuon',STC_URL.'assets/ScrollTrigger.min.js',['stc-gsap'],'3.13.0',$sau);
 	wp_enqueue_script('stc-trang',STC_URL.'assets/trang.js',['stc-cuon'],$v('trang.js'),$sau);
 },999);
-add_action('wp',function(){ if(STC_Hien_Thi::cua_minh()){ remove_action('wp_head','print_emoji_detection_script',7); remove_action('wp_print_styles','print_emoji_styles'); } });
+add_action('wp',function(){ if(STC_Hien_Thi::cua_minh()){ remove_action('wp_enqueue_scripts','wp_enqueue_global_styles'); remove_action('wp_footer','wp_enqueue_global_styles',1); remove_action('wp_head','wp_print_font_faces',50); remove_action('wp_enqueue_scripts','wp_enqueue_global_styles_custom_css'); remove_action('wp_head','print_emoji_detection_script',7); remove_action('wp_print_styles','print_emoji_styles'); } });
 add_action('wp_footer',function(){
 	if(STC_Hien_Thi::la_trang()&&current_user_can('edit_pages')) echo '<a class="sua-trang" href="'.esc_url(admin_url('admin.php?page=sitec-trang-chu')).'">'.(STC_Hien_Thi::xem_truoc()?'Đang xem trước, chưa lưu':'Sửa nội dung').'</a>';
 });
