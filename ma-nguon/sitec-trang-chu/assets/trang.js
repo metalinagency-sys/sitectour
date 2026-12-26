@@ -183,6 +183,11 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener('resize',set);set();document.fonts?.ready.then(()=>{ow=0;set()});
 }
 
+/* ---------- Mở thẳng link có #phần: trang giãn ra sau khi tải nên canh lại đúng chỗ, trừ khi khách đã tự kéo ---------- */
+{let e=null;try{e=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(_){}
+ if(e&&performance.getEntriesByType('navigation')[0]?.type==='navigate'){let tu=0;const ev=['wheel','touchstart','keydown','pointerdown'],d=()=>{tu=1},toi=()=>{if(!tu)e.scrollIntoView({behavior:'instant',block:'start'})};
+  ev.forEach(t=>addEventListener(t,d,{once:true,passive:true}));toi();document.fonts?.ready.then(()=>setTimeout(toi,30));const xong=()=>{toi();setTimeout(toi,350);setTimeout(()=>{toi();tu=1},900)};document.readyState==='complete'?xong():addEventListener('load',xong,{once:true})}}
+
 /* ---------- Phiếu ---------- */
 const vals={};const fld=(id,l,t='text',x='')=>`<label for="${id}">${l}<input id="${id}" type="${t}" ${x}></label>`,sel=(id,l,o)=>`<label for="${id}">${l}<select id="${id}">${o.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
 const form=()=>{const en=mode===1;$('m0').setAttribute('aria-pressed',!en);$('m1').setAttribute('aria-pressed',en);$('ff').lang=en?'en':'vi';
