@@ -1,0 +1,816 @@
+{
+ "chung": {
+  "dien_thoai": "0346 644 908",
+  "zalo": "0346644908",
+  "dia_chi": "59 Cao Thắng, Phường Bàn Cờ",
+  "thanh_pho": "TP. HCM",
+  "ban_do": "https://maps.app.goo.gl/EVJi8gMpb1yQ8Gti7",
+  "facebook": "https://www.facebook.com/hoctienganhthucchien",
+  "reels": "https://www.facebook.com/hoctienganhthucchien/reels",
+  "dang_nhap": "https://sitec.edu.vn/dang-nhap/",
+  "test_online": "https://sitec.edu.vn/test-trinh-do/"
+ },
+ "seo": {
+  "tieu_de": "Tiếng Anh dẫn tour ở Sài Gòn, học giao tiếp thực chiến | Sitec",
+  "mo_ta": "Học tiếng Anh giao tiếp thực chiến bằng cách dẫn tour khách nước ngoài ở Sài Gòn. Có khoá cho người mất gốc, 20 buổi tour thật. Test miễn phí."
+ },
+ "mo_dau": {
+  "tieu_de": "Chở khách Tây một vòng Sài Gòn, nói tiếng Anh từ câu đầu tiên",
+  "mo_ta": "Khách ngồi sau xe sẽ hỏi bạn 5 câu thật như ngoài phố. Chọn cách bạn trả lời. Đây cũng là cách Sitec dạy tiếng Anh dẫn tour: gặp tình huống trước, sửa câu ngay sau đó.",
+  "diem": [
+   {
+    "gio": "6:30",
+    "ten": "Bánh mì đầu hẻm",
+    "hoi": "I've never had bánh mì. What's in it?",
+    "nghia": "Mình chưa ăn bánh mì bao giờ. Trong đó có gì vậy?",
+    "dap": [
+     {
+      "cau": "Bánh mì is a kind of bread of Vietnam.",
+      "gop_y": "Đúng, nhưng khách hỏi bên trong có gì. Câu này nghe như từ điển."
+     },
+     {
+      "cau": "It's a Vietnamese sandwich. Crispy bread, pork, pickles, herbs. Want it spicy?",
+      "gop_y": "Nói món đó giống gì, kể bên trong, rồi hỏi lại. Khách có đường để nói tiếp."
+     },
+     {
+      "cau": "Yes, I eat already.",
+      "gop_y": "Khách không hỏi bạn ăn chưa. Bắt chữ “what’s in it” để trả lời về nhân bánh."
+     }
+    ],
+    "dung": "2"
+   },
+   {
+    "gio": "9:00",
+    "ten": "Bưu điện Thành phố",
+    "hoi": "Is this still a real post office?",
+    "nghia": "Chỗ này giờ vẫn là bưu điện thật hả?",
+    "dap": [
+     {
+      "cau": "It is! You can still mail a postcard here. Want to send one home?",
+      "gop_y": "Trả lời ngay rồi rủ khách làm một việc. Chuyện lịch sử kể sau, lúc khách đang dán tem."
+     },
+     {
+      "cau": "This building was constructed from 1886 to 1891.",
+      "gop_y": "Thông tin hay nhưng chưa trúng câu hỏi. Đáp “It is!” trước, năm xây để sau."
+     },
+     {
+      "cau": "No, it is very old.",
+      "gop_y": "Cũ không có nghĩa là ngưng hoạt động. Bưu điện vẫn nhận gửi thư và bưu thiếp."
+     }
+    ],
+    "dung": "1"
+   },
+   {
+    "gio": "11:00",
+    "ten": "Chợ Bến Thành",
+    "hoi": "She said 500,000 for this shirt. Is that fair?",
+    "nghia": "Cô ấy nói áo này 500 ngàn. Giá vậy được không?",
+    "dap": [
+     {
+      "cau": "You must bargain.",
+      "gop_y": "“Must” nghe như ra lệnh. Đổi thành “Let’s…” là thành cùng phe với khách."
+     },
+     {
+      "cau": "It is very cheap, buy it!",
+      "gop_y": "Khách đang cần bạn nói thật. Nói vậy dễ mất lòng tin cả buổi tour."
+     },
+     {
+      "cau": "Let's ask for a bit less. Smile, and be ready to walk away.",
+      "gop_y": "“Let’s” đứng về phía khách, lại chỉ luôn cách trả giá vui vẻ kiểu Sài Gòn."
+     }
+    ],
+    "dung": "3"
+   },
+   {
+    "gio": "15:00",
+    "ten": "Chùa Bà, Chợ Lớn",
+    "hoi": "What are those spirals hanging up there?",
+    "nghia": "Mấy cái xoắn ốc treo trên kia là gì vậy?",
+    "dap": [
+     {
+      "cau": "It is incense.",
+      "gop_y": "Đúng mà cụt. Thêm một câu vì sao người ta treo nó thì mới thành chuyện."
+     },
+     {
+      "cau": "Incense coils! People hang them with a wish. The big ones burn for days.",
+      "gop_y": "Gọi tên, kể ý nghĩa, thêm một chi tiết lạ. Ba câu ngắn là đủ một lời thuyết minh."
+     },
+     {
+      "cau": "Sorry, I don't know.",
+      "gop_y": "Không biết cũng không sao. Nói “Good question, let’s ask!” rồi hỏi người trong chùa cùng khách."
+     }
+    ],
+    "dung": "2"
+   },
+   {
+    "gio": "19:00",
+    "ten": "Ốc Vĩnh Khánh",
+    "hoi": "Um... how do I get the snail out?",
+    "nghia": "Ờ… làm sao lấy con ốc ra vậy?",
+    "dap": [
+     {
+      "cau": "You need to use a tool for taking the snail out of its shell.",
+      "gop_y": "Đúng ngữ pháp, nhưng dài và xa cách. Vừa làm vừa nói thì chỉ cần vài chữ."
+     },
+     {
+      "cau": "You can't eat snail?",
+      "gop_y": "Câu này dễ làm khách ngại. Khách muốn ăn, chỉ chưa biết cách."
+     },
+     {
+      "cau": "Use this pin. Twist, pull, then dip it. Like this!",
+      "gop_y": "Động từ ngắn, tay làm mẫu. Khách hiểu liền dù quán ồn cỡ nào."
+     }
+    ],
+    "dung": "3"
+   }
+  ],
+  "so": [
+   {
+    "so": "42K",
+    "chu": "người theo dõi\nfanpage Sitec"
+   },
+   {
+    "so": "0đ",
+    "chu": "test nghe nói miễn phí,\nonline hoặc tại lớp"
+   }
+  ]
+ },
+ "danh_gia": {
+  "diem": "5.0",
+  "tong": "373",
+  "nam_sao": "367",
+  "ngay": "25/12/2026",
+  "tieu_de": "Đánh giá Sitec trên Google: *khách nói gì?*",
+  "loi": [
+   {
+    "cau": "…helps students feel confident enough to lead tours.",
+    "ten": "Minh Quoc Duong Quang, nói về thầy Steven"
+   },
+   {
+    "cau": "This is the best English Center I have ever known…",
+    "ten": "Do Thi Ngoc Anh"
+   },
+   {
+    "cau": "The best tour experience you'll ever had!",
+    "ten": "Jade Dragon"
+   },
+   {
+    "cau": "Only 1 word: Excellent",
+    "ten": "Lương Gia Hào, Local Guide"
+   }
+  ],
+  "nhac": [
+   {
+    "so": "31",
+    "chu": "nhắc tới trải nghiệm thực tế"
+   },
+   {
+    "so": "25",
+    "chu": "nhắc tới sửa phát âm"
+   },
+   {
+    "so": "17",
+    "chu": "nhắc tới giao tiếp tiếng Anh"
+   },
+   {
+    "so": "15",
+    "chu": "nhắc tới giáo viên nhiệt tình"
+   }
+  ]
+ },
+ "dai_anh": {
+  "tieu_de": "Lớp học tiếng Anh thực chiến *trông như vầy*",
+  "mo_ta": "Ảnh thật từ các buổi tour của học viên. Mỗi điểm dừng luyện một kiểu nói khác nhau.",
+  "anh": [
+   {
+    "anh": "f0.webp",
+    "ten": "Nhà thờ Đức Bà",
+    "chu": "Mở lời, giới thiệu thành phố"
+   },
+   {
+    "anh": "f1.webp",
+    "ten": "Bưu điện Thành phố",
+    "chu": "Kể chuyện lịch sử ngắn"
+   },
+   {
+    "anh": "f2.webp",
+    "ten": "Trong hẻm",
+    "chu": "Chỉ khách xem đời sống Sài Gòn"
+   },
+   {
+    "anh": "f3.webp",
+    "ten": "Tượng Bồ tát Quảng Đức",
+    "chu": "Nói về một câu chuyện khó"
+   },
+   {
+    "anh": "f4.webp",
+    "ten": "Vỉa hè buổi tối",
+    "chu": "Gọi món, chuyện phiếm"
+   },
+   {
+    "anh": "f5.webp",
+    "ten": "Giữa phố",
+    "chu": "Rủ khách làm trò cho vui"
+   }
+  ]
+ },
+ "khoa": {
+  "tieu_de": "Ba khoá học tiếng Anh, *mất gốc tới dẫn tour*",
+  "ds": [
+   {
+    "ten": "Tiếng Anh giao tiếp *cơ bản*",
+    "doi_tuong": "Mất gốc hoặc ngại mở miệng",
+    "y": [
+     "Phát âm, chào hỏi, giới thiệu bản thân",
+     "Hỏi đường, mua bán, gọi món",
+     "Lớp nhỏ, nói sai được sửa ngay"
+    ],
+    "anh": "khoa-tieng-anh-giao-tiep-co-ban-sitec.webp",
+    "mo_ta_anh": "Hai học viên Sitec và hai vị khách nước ngoài ngồi cạnh nhau, thả tim",
+    "khach": "Where are you from?",
+    "hoc_vien": "I’m from Saigon! First time here?",
+    "ten_ngan": "Giao tiếp cơ bản",
+    "ten_menu": "Giao tiếp cơ bản",
+    "mo_ta_menu": "Mất gốc, ngại mở miệng",
+    "mo_ta_google": "Cho người mất gốc hoặc ngại mở miệng: phát âm, chào hỏi, hỏi đường, mua bán, gọi món. Lớp nhỏ, nói sai được sửa ngay."
+   },
+   {
+    "ten": "Tiếng Anh du lịch *cho tour guide*",
+    "doi_tuong": "Đang làm hoặc muốn vào nghề du lịch",
+    "y": [
+     "Đón khách, nhận phòng, di chuyển",
+     "Xử lý khách trễ giờ, đi lạc, đổi ý",
+     "Trả lời câu hỏi bất ngờ mà không bí"
+    ],
+    "anh": "khoa-tieng-anh-du-lich-cho-tour-guide.webp",
+    "mo_ta_anh": "Học viên áo xanh chụp hình chung với khách, cả hai đội nón bảo hiểm",
+    "khach": "How long is the ride?",
+    "hoc_vien": "Ten minutes. Helmet on, let’s go!",
+    "ten_ngan": "Tiếng Anh du lịch cho tour guide",
+    "ten_menu": "Tiếng Anh cho tour guide",
+    "mo_ta_menu": "Làm hoặc muốn vào nghề",
+    "mo_ta_google": "Cho người đang làm hoặc muốn vào nghề du lịch: đón khách, nhận phòng, di chuyển, xử lý khách trễ giờ, đi lạc, đổi ý."
+   },
+   {
+    "ten": "Tiếng Anh *dẫn tour*",
+    "doi_tuong": "Có nền khoảng A2+ đến B1",
+    "y": [
+     "8 buổi lý thuyết, 20 buổi tour với du khách nước ngoài",
+     "Thuyết minh city tour, food tour",
+     "Tự chọn ca sáng, chiều hoặc tối"
+    ],
+    "anh": "khoa-tieng-anh-dan-tour-sai-gon.webp",
+    "mo_ta_anh": "Nhóm học viên và khách dang tay cười giữa phố",
+    "khach": "What’s next?",
+    "hoc_vien": "The post office. Look up when we walk in!",
+    "ten_ngan": "Tiếng Anh dẫn tour",
+    "ten_menu": "Tiếng Anh dẫn tour",
+    "mo_ta_menu": "Có nền A2+ đến B1",
+    "mo_ta_google": "Cho người có nền khoảng A2+ đến B1: 8 buổi lý thuyết và 20 buổi tour với du khách nước ngoài ở Sài Gòn."
+   }
+  ],
+  "chu_thich": "Ảnh thật trong một buổi tour của Sitec"
+ },
+ "cau": {
+  "tieu_de": "Sách dạy một kiểu, ngoài phố *nói một kiểu*",
+  "mo_ta": "Câu trên đúng ngữ pháp. Câu dưới làm khách cười và nói tiếp. Đi tour là để đổi từ câu trên qua câu dưới.",
+  "ds": [
+   {
+    "luc": "Vừa gặp khách",
+    "sach": "How are you? I’m fine, thank you.",
+    "pho": "Hey! How’s your trip so far?"
+   },
+   {
+    "luc": "Nghe không kịp",
+    "sach": "Repeat, please.",
+    "pho": "Sorry, could you say that again?"
+   },
+   {
+    "luc": "Khách ngại món lạ",
+    "sach": "You must eat this.",
+    "pho": "Try a small bite. If you hate it, I’ll finish it."
+   },
+   {
+    "luc": "Dắt khách qua đường",
+    "sach": "Be careful!",
+    "pho": "Walk slowly, don’t stop. They’ll go around you."
+   },
+   {
+    "luc": "Chỉ đường",
+    "sach": "Go straight 500 meters.",
+    "pho": "See the yellow building? It’s right behind it."
+   },
+   {
+    "luc": "Chia tay",
+    "sach": "Goodbye, see you again.",
+    "pho": "That was fun! Message me if you get lost."
+   }
+  ]
+ },
+ "so_tay": {
+  "tieu_de": "Sổ tay mẫu câu tiếng Anh, *mượn một câu*",
+  "mo_ta": "Mỗi góc Sài Gòn có vài câu nói hoài không cũ. Bấm loa để nghe rồi nói theo.",
+  "noi": [
+   {
+    "ten": "Bưu điện",
+    "chu": "Bưu điện Thành phố",
+    "anh": "f1.webp",
+    "cau": [
+     {
+      "anh_ngu": "It’s a working post office, not a museum.",
+      "nghia": "Đây là bưu điện còn hoạt động, không phải bảo tàng."
+     },
+     {
+      "anh_ngu": "Look up. The ceiling is the best part.",
+      "nghia": "Nhìn lên đi. Trần nhà là chỗ đẹp nhất."
+     },
+     {
+      "anh_ngu": "Want to send a postcard home?",
+      "nghia": "Bạn muốn gửi bưu thiếp về nhà không?"
+     }
+    ]
+   },
+   {
+    "ten": "Quán vỉa hè",
+    "chu": "Ghế nhựa vỉa hè",
+    "anh": "g3.webp",
+    "cau": [
+     {
+      "anh_ngu": "The tiny chairs are part of the experience.",
+      "nghia": "Ghế nhỏ xíu cũng là một phần trải nghiệm."
+     },
+     {
+      "anh_ngu": "This is cà phê sữa đá. Strong and sweet.",
+      "nghia": "Đây là cà phê sữa đá. Đậm và ngọt."
+     },
+     {
+      "anh_ngu": "On three, everyone: một, hai, ba, dzô!",
+      "nghia": "Đếm tới ba, cả bàn cùng hô nha."
+     }
+    ]
+   },
+   {
+    "ten": "Quán ăn",
+    "chu": "Bàn ăn trưa",
+    "anh": "w3.webp",
+    "cau": [
+     {
+      "anh_ngu": "Herbs first, then a squeeze of lime.",
+      "nghia": "Bỏ rau thơm trước, rồi vắt miếng chanh."
+     },
+     {
+      "anh_ngu": "Careful with that chilli. Start with one slice.",
+      "nghia": "Coi chừng ớt đó. Thử một lát trước thôi."
+     },
+     {
+      "anh_ngu": "How is it? Be honest!",
+      "nghia": "Thấy sao? Nói thật nha!"
+     }
+    ]
+   },
+   {
+    "ten": "Trong hẻm",
+    "chu": "Trong hẻm",
+    "anh": "f2.webp",
+    "cau": [
+     {
+      "anh_ngu": "People live, cook and sell in the same alley.",
+      "nghia": "Người ta ở, nấu ăn và buôn bán chung một con hẻm."
+     },
+     {
+      "anh_ngu": "Stay on the right, motorbikes come through.",
+      "nghia": "Đi sát bên phải, xe máy hay chạy qua."
+     },
+     {
+      "anh_ngu": "Say “xin chào” and watch them smile.",
+      "nghia": "Nói “xin chào” rồi coi họ cười."
+     }
+    ]
+   },
+   {
+    "ten": "Trên xe máy",
+    "chu": "Sau yên xe",
+    "anh": "g2.webp",
+    "cau": [
+     {
+      "anh_ngu": "Hold the bar behind you, not my shirt!",
+      "nghia": "Nắm thanh phía sau, đừng nắm áo mình!"
+     },
+     {
+      "anh_ngu": "Honking here just means “I’m here”.",
+      "nghia": "Ở đây bấm kèn chỉ là “tui ở đây nè”."
+     },
+     {
+      "anh_ngu": "Ready? Lean when I lean.",
+      "nghia": "Sẵn sàng chưa? Mình nghiêng thì bạn nghiêng theo."
+     }
+    ]
+   }
+  ]
+ },
+ "buoi_tour": {
+  "tieu_de": "Một buổi học tiếng Anh qua tour\n*diễn ra như vầy*",
+  "mo_ta": "Bạn không đi một mình. Có thầy trên lớp, có leader ngoài phố.",
+  "buoc": [
+   {
+    "anh": "g0.webp",
+    "mo_ta_anh": "Thầy đứng lớp tiếng Anh tại Sitec",
+    "ten": "Học trên lớp",
+    "chu": "Luyện phát âm và thủ sẵn câu mở lời trước khi ra phố."
+   },
+   {
+    "anh": "g1.webp",
+    "mo_ta_anh": "Học viên Sitec chụp hình cùng nhóm khách nước ngoài",
+    "ten": "Gặp khách",
+    "chu": "Chào hỏi, hỏi thăm chuyến đi, xem khách thích ăn hay thích nghe chuyện."
+   },
+   {
+    "anh": "g2.webp",
+    "mo_ta_anh": "Học viên chở khách Tây bằng xe máy giữa phố Sài Gòn",
+    "ten": "Vừa đi vừa nói",
+    "chu": "Chuyện ăn uống, văn hoá, lịch sử. Bí từ thì leader đỡ lời."
+   },
+   {
+    "anh": "g3.webp",
+    "mo_ta_anh": "Nhóm học viên và khách ngồi quán vỉa hè sau buổi tour",
+    "ten": "Ngồi lại sửa",
+    "chu": "Nhìn lại chỗ vấp, chọn câu hay hơn cho buổi sau."
+   }
+  ]
+ },
+ "ra_pho": {
+  "chu": "Ra phố\ngặp người thật\nnói chuyện thật",
+  "anh_trai": "tour-ngay-mua-hoc-tieng-anh-sai-gon.webp",
+  "mo_ta_trai": "Cả nhóm mặc áo mưa đủ màu, giơ tay chữ V, vẫn đi tour ngày mưa",
+  "anh_phai": "hoc-vien-va-khach-tour-hem-sai-gon.webp",
+  "mo_ta_phai": "Học viên và khách dang tay tạo dáng cánh chim giữa hẻm chung cư cũ",
+  "anh_giua": "hoc-vien-cho-khach-tay-xe-may-sai-gon.webp",
+  "mo_ta_giua": "Học viên chở khách chạy giữa dòng xe máy Sài Gòn"
+ },
+ "tang_ga": {
+  "cau": "Bạn đã sẵn sàng đề ba và tăng ga để\n*bứt phá khả năng tiếng Anh*\ncủa mình chưa?"
+ },
+ "video": {
+  "tieu_de": "Không ai\nnói giỏi\n*nhờ ngồi im*",
+  "mo_ta": "Video học tiếng Anh thực chiến ở Sitec: ra tượng đài, vô quán, vào hẻm, rồi về lớp.",
+  "chinh_ten": "Một ngày đi tour thật",
+  "chinh_link": "https://www.facebook.com/reel/901030298935235/",
+  "chinh_mo_ta": "Học viên áo xanh nói chuyện với nhóm khách trước tượng Bồ tát Quảng Đức",
+  "khung": [
+   "v0.webp",
+   "v1.webp",
+   "v2.webp",
+   "v3.webp",
+   "v4.webp",
+   "v5.webp",
+   "v6.webp",
+   "v7.webp",
+   "v8.webp",
+   "v9.webp",
+   "v10.webp",
+   "v11.webp"
+  ],
+  "ds": [
+   {
+    "anh": "r1.webp",
+    "ten": "Dạy khách hô 1-2-3 dzô",
+    "link": "https://www.facebook.com/reel/1091420590506758/",
+    "khung": []
+   },
+   {
+    "anh": "r2.webp",
+    "ten": "Ngồi quán, cười nghiêng ngả",
+    "link": "https://www.facebook.com/reel/1447691985902914/",
+    "khung": []
+   },
+   {
+    "anh": "r3.webp",
+    "ten": "Lime hay lemon? Học với thầy Kiên",
+    "link": "https://www.facebook.com/reel/1018806770993533/",
+    "khung": []
+   },
+   {
+    "anh": "x1.webp",
+    "ten": "Kể chuyện sao cho khách mê",
+    "link": "https://www.facebook.com/reel/1377629927889246/",
+    "khung": [
+     "x1b.webp",
+     "x1c.webp"
+    ]
+   },
+   {
+    "anh": "x0.webp",
+    "ten": "Chạy xe đêm giữa Sài Gòn",
+    "link": "https://www.facebook.com/reel/585107624000156/",
+    "khung": []
+   },
+   {
+    "anh": "x2.webp",
+    "ten": "Một ổ bánh mì, trăm câu chuyện",
+    "link": "https://www.facebook.com/reel/1612646317081381/",
+    "khung": [
+     "x2b.webp",
+     "x2c.webp"
+    ]
+   },
+   {
+    "anh": "x4.webp",
+    "ten": "Áo dài dạo phố đêm",
+    "link": "https://www.facebook.com/reel/527145866358330/",
+    "khung": []
+   },
+   {
+    "anh": "x5.webp",
+    "ten": "Đi học mà vui vậy đó",
+    "link": "https://www.facebook.com/reel/3543916262568794/",
+    "khung": []
+   },
+   {
+    "anh": "x3.webp",
+    "ten": "Hello Việt Nam",
+    "link": "https://www.facebook.com/reel/1091660238997341/",
+    "khung": []
+   },
+   {
+    "anh": "x6.webp",
+    "ten": "See tình never die",
+    "link": "https://www.facebook.com/reel/1889199761589305/",
+    "khung": []
+   },
+   {
+    "anh": "x7.webp",
+    "ten": "Tour sáng mấy giờ xong?",
+    "link": "https://www.facebook.com/reel/1111278653305621/",
+    "khung": []
+   }
+  ]
+ },
+ "luyen_noi": {
+  "tieu_de": "Tối luyện nói tiếng Anh với AI, *mai mang ra tour*",
+  "mo_ta": "Đây là màn hình thật của hệ thống Luyện nói AI dành cho học viên Sitec.",
+  "buoc": [
+   {
+    "anh": "a3.webp",
+    "mo_ta_anh": "Màn hình chính Luyện nói với danh sách bài theo chủ đề",
+    "ten": "Mở bài, chọn chủ đề",
+    "chu": "Gọi món, chào hỏi, chỉ đường cho khách. Mỗi bài vài câu, có phần đóng vai."
+   },
+   {
+    "anh": "a0.webp",
+    "mo_ta_anh": "Màn hình nhập tình huống và chọn độ khó từ vựng",
+    "ten": "Kể tình huống sắp gặp",
+    "chu": "Ví dụ dẫn đoàn khách Úc đi chợ Bến Thành. Trợ lý hỏi lại vài câu rồi soạn bài riêng cho bạn."
+   },
+   {
+    "anh": "a1.webp",
+    "mo_ta_anh": "Màn hình nói theo câu mẫu Excuse me, can I help you?",
+    "ten": "Nghe rồi nói theo",
+    "chu": "Có giọng mẫu, có nút nghe chậm. Bạn giữ nút và nói, trợ lý sửa ngay."
+   },
+   {
+    "anh": "a2.webp",
+    "mo_ta_anh": "Màn hình hội thoại hai vai thuyết minh Dinh Độc Lập",
+    "ten": "Đóng vai với khách",
+    "chu": "Bạn làm hướng dẫn viên, trợ lý làm khách. Hội thoại 20 câu, có nghĩa tiếng Việt."
+   }
+  ]
+ },
+ "doi_ngu": {
+  "tieu_de": "Một nhóm tour *có những ai?*",
+  "mo_ta": "Nhóm nhỏ để ai cũng phải nói. Không có chỗ trốn, nhưng luôn có người đỡ.",
+  "vai": [
+   {
+    "ten": "Leader",
+    "chu": "Đi cùng tour, đỡ lời khi bạn bí"
+   },
+   {
+    "ten": "Giáo viên",
+    "chu": "Dạy phát âm, từ vựng, thuyết minh"
+   },
+   {
+    "ten": "Du khách",
+    "chu": "Hỏi thật, cười thật, không đọc kịch bản"
+   },
+   {
+    "ten": "Bạn",
+    "chu": "Người nói nhiều nhất buổi hôm đó"
+   }
+  ],
+  "tuong": [
+   {
+    "anh": "w0.webp",
+    "nhan": "mưa vẫn đi"
+   },
+   {
+    "anh": "f1.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w5.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w8.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "f0.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w2.webp",
+    "nhan": "tour đêm"
+   },
+   {
+    "anh": "w4.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "f5.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w7.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w1.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "f4.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w3.webp",
+    "nhan": "food tour"
+   },
+   {
+    "anh": "w9.webp",
+    "nhan": "ngồi vỉa hè"
+   },
+   {
+    "anh": "w6.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "f3.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "g2.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w4.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "f2.webp",
+    "nhan": ""
+   },
+   {
+    "anh": "w0.webp",
+    "nhan": "mưa vẫn đi"
+   },
+   {
+    "anh": "w7.webp",
+    "nhan": ""
+   }
+  ]
+ },
+ "lich": {
+  "tieu_de": "Bạn rảnh cỡ nào, *đi tour cỡ đó*",
+  "mo_ta": "Khoá Dẫn tour có 20 buổi tour. Chọn nhịp của bạn, coi thử mấy tuần thì xong.",
+  "so_buoi": "20",
+  "ghi_chu": "Ước tính chia đều 20 buổi, chưa tính ngày lễ hay mưa lớn. Lịch thật do Sitec xếp với bạn."
+ },
+ "con_so": {
+  "ds": [
+   {
+    "so": "8",
+    "don_vi": "",
+    "chu": "buổi lý thuyết tối"
+   },
+   {
+    "so": "20",
+    "don_vi": "",
+    "chu": "buổi tour thực hành"
+   },
+   {
+    "so": "3",
+    "don_vi": "",
+    "chu": "tháng, khoảng chừng"
+   },
+   {
+    "so": "3",
+    "don_vi": "",
+    "chu": "ca tour mỗi ngày để chọn"
+   },
+   {
+    "so": "0",
+    "don_vi": "đ",
+    "chu": "cho buổi test nghe nói"
+   }
+  ]
+ },
+ "bam_nghe": {
+  "tieu_de": "Bấm một câu, nghe liền",
+  "cau": [
+   "Where are you from?",
+   "Nice to meet you!",
+   "Could you say that again?",
+   "How long are you staying?",
+   "Let me show you around!",
+   "What do you think of Vietnamese coffee?",
+   "Have a great trip!",
+   "Is this your first time in Saigon?",
+   "You have to try bánh xèo.",
+   "Ready to cross the street?",
+   "Do you want it spicy?",
+   "Let’s take a photo here.",
+   "Good question, let’s ask!",
+   "See you next time!"
+  ]
+ },
+ "noi_truoc": {
+  "tieu_de": "Nói trước *cho khỏi lỡ*",
+  "mo_ta": "Lên xe rồi mới biết thì kỳ lắm. Coi vé trước nha.",
+  "co_ten": "Vé có gì",
+  "co_chu": "Có sẵn khi bạn vào học",
+  "co_y": [
+   "Test nghe nói miễn phí trước khi quyết định",
+   "Leader đi cùng, bí từ thì đỡ lời",
+   "Vắng buổi lý thuyết được xếp học bù",
+   "Hệ thống Luyện nói AI để tập ở nhà"
+  ],
+  "khong_ten": "Vé không có gì",
+  "khong_chu": "Sitec nói thẳng từ đầu",
+  "khong_y": [
+   "Không cấp bằng hay chứng chỉ",
+   "Không tuyển dụng, không hứa việc làm",
+   "Không cam kết đầu ra",
+   "Không xếp người mất gốc đi tour ngay"
+  ]
+ },
+ "hoi_dap": {
+  "tieu_de": "Hỏi thật, *trả lời thật*",
+  "mo_ta": "Chưa thấy câu của bạn? Nhắn Zalo hỏi thẳng, khỏi ngại.",
+  "ds": [
+   {
+    "hoi": "Sitec là trung tâm gì, ở đâu?",
+    "dap": "Sitec là trung tâm tiếng Anh ở 59 Cao Thắng, Phường Bàn Cờ, TP. HCM, dạy giao tiếp bằng cách cho học viên dẫn tour thật với khách nước ngoài. Có ba khoá: tiếng Anh giao tiếp cơ bản, tiếng Anh du lịch cho tour guide và tiếng Anh dẫn tour. Khoá dẫn tour gồm 8 buổi lý thuyết tối và 20 buổi tour."
+   },
+   {
+    "hoi": "Mất gốc thì đi tour được không?",
+    "dap": "Chưa nên đi ngay. Bạn học Giao tiếp cơ bản cho vững, khi đạt khoảng A2+ thì chuyển qua khoá dẫn tour để theo kịp khách."
+   },
+   {
+    "hoi": "Người hướng nội, sợ nói sai thì sao?",
+    "dap": "Nói sai là một phần của buổi tour. Bạn đi theo nhóm nhỏ, có leader đỡ lời khi bí và góp ý sau đó."
+   },
+   {
+    "hoi": "Đi làm cả ngày, học sao nổi?",
+    "dap": "Lý thuyết học buổi tối. 20 buổi tour bạn chọn ca sáng, chiều hoặc tối theo lịch rảnh. Vắng buổi lý thuyết thì được xếp học bù."
+   },
+   {
+    "hoi": "Sitec có cam kết đầu ra hay việc làm không?",
+    "dap": "Không. Sitec là nơi đào tạo giao tiếp, không tuyển dụng và không cấp bằng hay chứng chỉ. Kết quả phụ thuộc nhiều vào việc bạn đi học và đi tour có đều không."
+   },
+   {
+    "hoi": "Test đầu vào gồm những gì?",
+    "dap": "Chủ yếu nghe và nói, khoảng 25 phút, miễn phí, làm online hoặc tại trung tâm. Làm online thì giáo viên gửi kết quả qua email. Test để xếp đúng lớp, không chấm đậu rớt."
+   }
+  ]
+ },
+ "goi": {
+  "tieu_de": "Nói thử một câu *trước đã*",
+  "mo_ta": "Gọi hoặc nhắn Zalo, Sitec hẹn bạn một buổi test nghe nói miễn phí.",
+  "anh": "nhom-hoc-vien-tieng-anh-sitec.webp",
+  "mo_ta_anh": "Nhóm học viên Sitec và khách chụp hình chung"
+ },
+ "dang_ky": {
+  "tieu_de": "Đăng ký test miễn phí,\n*khách đang đợi*",
+  "mo_ta": "Test nghe nói miễn phí khoảng 25 phút để biết bạn nên vào lớp nào. Xong test bạn mới quyết định học hay chưa.",
+  "mo_ta_khach": "Walk the city with local students who are learning to guide in English. A team leader comes along. You get stories, they get practice.",
+  "anh": "lop-tieng-anh-sitec-59-cao-thang.webp",
+  "mo_ta_anh": "Học viên và khách đứng chào",
+  "ghi_chu": "Tư vấn online 24/7. Đến trung tâm nhớ đặt hẹn trước nha."
+ },
+ "chan_trang": {
+  "mo_ta": "Tiếng Anh dẫn tour. Học trên lớp, nói ngoài phố, sửa ngay sau buổi tour."
+ },
+ "nut": {
+  "test": "Test miễn phí",
+  "test_menu": "Đặt lịch test miễn phí",
+  "chon_khoa": "Chọn khoá này",
+  "xem_video": "Xem thêm video",
+  "dang_nhap": "Đăng nhập hệ thống",
+  "danh_gia": "Đọc hết trên Google Maps",
+  "hoi_zalo": "Hỏi qua Zalo",
+  "dat_lich": "Đặt lịch test",
+  "nhan_zalo": "Nhắn Zalo",
+  "test_online": "Làm test online ngay",
+  "chi_duong": "Chỉ đường tới lớp"
+ }
+}

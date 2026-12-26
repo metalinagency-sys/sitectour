@@ -1,0 +1,87 @@
+<?php
+defined('ABSPATH') || exit;
+
+/** Đọc, lọc và lưu nội dung trang chủ. */
+class STC_Noi_Dung {
+	const O='stc_noi_dung';
+	const LS='stc_lich_su';
+	const GIU=15;
+
+	public static function goc(){
+		static $g; if(!$g) $g=json_decode(file_get_contents(STC_THU_MUC.'inc/noi-dung-goc.json'),true);
+		return $g;
+	}
+	public static function muc(){ static $m; if(!$m) $m=require STC_THU_MUC.'inc/truong.php'; return $m; }
+
+	/** Nội dung đang dùng. Mục nào chưa từng lưu thì lấy nội dung gốc. */
+	public static function doc(){
+		$l=get_option(self::O); 
+		return self::loc(is_array($l)&&isset($l['d'])?$l['d']:[]);
+	}
+	public static function ban(){ $l=get_option(self::O); return is_array($l)?(int)($l['ban']??0):0; }
+	public static function id_trang(){ $id=(int)get_option('stc_trang'); return $id && get_post_status($id) && get_post_status($id)!=='trash' ? $id : 0; }
+
+	/** Chỉ giữ các ô có khai báo trong truong.php, ô nào cũng được làm sạch. */
+	public static function loc($v){
+		$ra=['an'=>[]]; $g=self::goc();
+		foreach(self::muc() as $k=>$m){
+			$ra[$k]=[];
+			foreach($m['o'] as $o=>$c){
+				$co=isset($v[$k])&&is_array($v[$k])&&array_key_exists($o,$v[$k]);
+				$ra[$k][$o]=self::loc_o($co?$v[$k][$o]:$g[$k][$o],$c,$g[$k][$o]);
+			}
+			if(!empty($m['an'])&&!empty($v['an'])&&is_array($v['an'])&&in_array($k,$v['an'],true)) $ra['an'][]=$k;
+		}
+		return $ra;
+	}
+	private static function loc_o($x,$c,$g=null){
+		switch($c[0]){
+			case 'ds':
+				$x=is_array($x)?array_values($x):[]; $ra=[];
+				if(isset($c['dung'])) for($i=0;$i<$c['dung'];$i++) $x[$i]=$x[$i]??($g[$i]??[]);
+				foreach(array_slice($x,0,$c['dung']??60) as $i=>$h){
+					if(!is_array($h)) continue; $d=[];
+					foreach($c['o'] as $k=>$cc) $d[$k]=self::loc_o($h[$k]??'',$cc,$g[$i][$k]??null);
+					$ra[]=$d;
+				}
+				return !$ra && !empty($c['it_nhat']) ? (array)$g : $ra;
+			case 'dong': // mỗi dòng một ý
+				if(!is_array($x)) $x=preg_split('/\R/u',(string)$x);
+				return array_values(array_filter(array_map('sanitize_text_field',array_filter($x,'is_scalar')),'strlen'));
+			case 'nhieu_anh':
+				return array_values(array_filter(array_map([__CLASS__,'loc_anh'],is_array($x)?$x:[]),function($a){return $a!=='';}));
+			case 'anh': return self::loc_anh($x);
+			case 'link': return is_scalar($x)?esc_url_raw(trim($x),['http','https']):'';
+			case 'chon': return isset($c['co'][(string)(is_scalar($x)?$x:'')])?(string)$x:(string)array_key_first($c['co']);
+			case 'so': return (string)max($c['tu'],min($c['den'],(int)(is_scalar($x)?$x:0)));
+			case 'doan': case 'tieu_de': return is_scalar($x)?sanitize_textarea_field($x):'';
+		}
+		return is_scalar($x)?sanitize_text_field($x):'';
+	}
+	/** Ảnh là số ID trong thư viện, hoặc tên một ảnh có sẵn trong plugin. */
+	private static function loc_anh($x){
+		if(!is_scalar($x)) return '';
+		if(ctype_digit((string)$x)) return wp_attachment_is_image((int)$x)?(int)$x:'';
+		return isset(STC_Hien_Thi::kich_thuoc()[$x])?(string)$x:'';
+	}
+
+	public static function luu($v){
+		$cu=get_option(self::O); $ls=get_option(self::LS,[]);
+		if(is_array($cu)&&isset($cu['d'])) array_unshift($ls,$cu);
+		update_option(self::LS,array_slice($ls,0,self::GIU),false);
+		$moi=['ban'=>self::ban()+1,'luc'=>time(),'ai'=>wp_get_current_user()->display_name,'d'=>self::loc($v)];
+		update_option(self::O,$moi,false);
+		self::xoa_cache();
+		return $moi;
+	}
+	/** Dọn bộ nhớ đệm của các plugin hay gặp để khách thấy nội dung mới ngay. */
+	private static function xoa_cache(){
+		if($id=self::id_trang()) clean_post_cache($id);
+		do_action('litespeed_purge_all');
+		if(function_exists('rocket_clean_domain')) rocket_clean_domain();
+		if(function_exists('w3tc_flush_all')) w3tc_flush_all();
+		if(function_exists('wp_cache_clear_cache')) wp_cache_clear_cache();
+		if(function_exists('wpfc_clear_all_cache')) wpfc_clear_all_cache(true);
+		if(function_exists('sg_cachepress_purge_cache')) sg_cachepress_purge_cache();
+	}
+}
