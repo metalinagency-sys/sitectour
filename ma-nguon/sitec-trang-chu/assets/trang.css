@@ -236,3 +236,4 @@ summary,.bt,.tl h3,.bn h3,.kg h3,.td summary h2,.sd0>p span{font-size:1.25rem}.b
 #thanh-vien{--bl:max(5vw,16px,calc((100vw - 1240px)/2))}#thanh-vien.co-ghim>.in{position:sticky;top:var(--T)}#thanh-vien .kb{max-width:420px;height:62px}#thanh-vien.co-ghim .lead{margin-top:12px}
 #thanh-vien.gon .lead{margin-top:6px;line-height:1.45}#thanh-vien.gon .kb{height:44px}#thanh-vien.gon .kb img{width:42px;left:calc(var(--p,0)*(100% - 42px))}.gon .tv.ghim{padding-block:10px 8px}.gon .tv.ghim img,.gon .tv.ghim svg{margin-bottom:10px}
 @media (max-width:900px){#thanh-vien.gon h2{font-size:min(1.75rem,7.2vw);white-space:nowrap}#thanh-vien.gon h2 br{display:none}#thanh-vien:not(.gon) .kb{height:52px;}#thanh-vien .kb{margin-right:52px}.tv.ghim{margin-top:4px;padding-block:14px 18px}}
+.o-an{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#send[aria-busy]{opacity:.7;cursor:progress}#done p{margin:0 0 12px}

@@ -58,7 +58,7 @@ class STC_Hien_Thi {
 			'khung'=>array_map([__CLASS__,'src'],$d['video']['khung']),
 			'tuong'=>array_values(array_filter(array_map(function($x){return ['anh'=>self::src($x['anh']),'nhan'=>$x['nhan']];},$d['doi_ngu']['tuong']),function($x){return $x['anh']!=='';})),
 			'so_buoi'=>(int)$d['lich']['so_buoi'],'mo_ta_dk'=>$d['dang_ky']['mo_ta'],'mo_ta_khach'=>$d['dang_ky']['mo_ta_khach'],
-			'dia_chi'=>$d['chung']['dia_chi'],'dt'=>$dt,'dt_qt'=>preg_replace('/^0/','+84 ',$dt),'zalo'=>$d['chung']['zalo_link']];
+			'dia_chi'=>$d['chung']['dia_chi'],'dt'=>$dt,'dt_qt'=>preg_replace('/^0/','+84 ',$dt),'zalo'=>$d['chung']['zalo_link'],'phieu'=>rest_url('stc/v1/phieu')];
 	}
 	/** Ngày sửa nội dung gần nhất, lấy từ lần bấm Lưu thật. */
 	public static function ngay_sua(){ $l=get_option(STC_Noi_Dung::O); return is_array($l)&&!empty($l['luc'])?(int)$l['luc']:0; }
