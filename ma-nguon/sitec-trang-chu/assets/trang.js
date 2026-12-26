@@ -72,7 +72,6 @@ D('.c2','w','left:33%;bottom:7%;width:200px;rotate:11deg;opacity:.6','-135 -67 2
 D('.c2','w','left:30%;top:7%;width:62%','0 0 860 200',route('M10 180C160 20 330 10 470 80S760 150 820 40','#07323b',834,20,-54,'#fff','#e8dcc0'));
 
 Pic('.c3','w spin','right:9%;top:50%;width:min(720px,54vw);height:auto;translate:0 -52%;opacity:.42','trong-dong',400,400);
-Pic('.c3','','left:0;top:-6px;width:max(100%,900px);max-width:none;height:auto','den-long',1600,175);
 D('#buoi-tour','w','left:62%;top:92px;width:128px;rotate:8deg','0 0 140 184',stamp('#0f7383',A.church,'SAIGON'));D('#buoi-tour','w','left:73%;top:120px;width:118px;rotate:-7deg','0 0 140 184',stamp('#26A2B3',A.non,'NÓN LÁ'));D('#buoi-tour','w','left:83%;top:88px;width:124px;rotate:5deg','0 0 140 184',stamp('#0c5a68',A.bm,'BÁNH MÌ'));
 D('#buoi-tour','w','left:89%;top:150px;width:250px;rotate:-10deg;opacity:.6','-110 -110 350 220',mark('NICE TO MEET YOU','59 CAO THẮNG','SITEC SAIGON','#07323b'));
 
@@ -151,6 +150,19 @@ let place2=0;{const im=[...$('sp').querySelectorAll('img')],ul=[...$('sr').child
   const bat=()=>{sec.classList.toggle('quay',ok.matches);cur=null;gon();if(ok.matches)ve()};document.fonts?.ready.then(gon);let rong=innerWidth;addEventListener('resize',()=>{if(rong!==innerWidth){rong=innerWidth;gon()}});
   nut.forEach((e,i)=>e.onclick=()=>{const b=t.getBoundingClientRect();scrollTo({top:scrollY+b.top-64+(b.height-innerHeight+64)*(i?i+.62:.3)/N,behavior:'smooth'})});
   addEventListener('scroll',goi,{passive:true});addEventListener('resize',goi);ok.addEventListener('change',bat);bat()}}
+
+/* ---------- Slide điểm nhấn của từng khoá: đứng yên, thẻ chạy ngang theo tay kéo ---------- */
+{const K=[...document.querySelectorAll('.ks')].map(w=>({w,p:w.querySelector('.kp'),r:w.querySelector('.kr'),b:w.querySelector('.kb'),f:[...w.querySelectorAll('figure')],d:0}));let ow=0,q=0;const calmK=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const run=()=>{q=0;for(const o of K){const b=o.w.getBoundingClientRect();if(b.top>innerHeight*1.5||b.bottom<-innerHeight/2)continue;if(o.d)o.r.scrollLeft=Math.max(0,Math.min(o.d,o.t-b.top-o.g));const m=o.r.scrollWidth-o.r.clientWidth,x=m>0?o.r.scrollLeft/m:1,n=Math.round(x*(o.f.length-1));
+   o.b.style.setProperty('--p',x);if(n!==o.n){o.n=n;o.b.lastChild.textContent=n+1+'/'+o.f.length;o.f.forEach((e,i)=>e.classList.toggle('on',i===n))}}};
+ const set=()=>{if(innerWidth===ow)return;ow=innerWidth;for(const o of K){o.w.classList.remove('on');o.w.style.height='';o.d=0;const h=o.p.offsetHeight,d=o.r.scrollWidth-o.r.clientWidth;
+   if(calmK||d<24||h+80>innerHeight)continue;o.g=innerHeight*.06;o.d=d;o.w.classList.add('on');o.p.style.setProperty('--h',h+'px');const s=getComputedStyle(o.w);o.w.style.height=h+d+o.g*2+parseFloat(s.paddingTop)+parseFloat(s.paddingBottom)+'px';o.t=parseFloat(getComputedStyle(o.p).top)-parseFloat(s.paddingTop)}
+  run();window.ScrollTrigger?.refresh?.()};
+ for(const o of K){let x=0,y=0,on=0;o.r.addEventListener('scroll',()=>{if(!o.d&&!q)q=requestAnimationFrame(run)},{passive:true});
+  o.r.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;on=0},{passive:true});
+  o.r.addEventListener('touchmove',e=>{if(!o.d)return;const a=e.touches[0].clientX,b=e.touches[0].clientY;if(!on&&Math.abs(a-x)>8)on=Math.abs(a-x)>Math.abs(b-y)?1:2;if(on===1){scrollBy({top:x-a,behavior:'instant'});x=a}},{passive:true});
+  o.r.addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&o.d){e.preventDefault();scrollBy({top:k*o.d/(o.f.length-1),behavior:'smooth'})}})}
+ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(run)},{passive:true});addEventListener('resize',set);set();document.fonts?.ready.then(()=>{ow=0;set()})}
 
 /* ---------- Điện thoại: slide ngang chạy theo tay kéo ---------- */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){

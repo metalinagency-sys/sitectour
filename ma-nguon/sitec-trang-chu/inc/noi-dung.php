@@ -41,7 +41,7 @@ class STC_Noi_Dung {
 				if(isset($c['dung'])) for($i=0;$i<$c['dung'];$i++) $x[$i]=$x[$i]??($g[$i]??[]);
 				foreach(array_slice($x,0,$c['dung']??60) as $i=>$h){
 					if(!is_array($h)) continue; $d=[];
-					foreach($c['o'] as $k=>$cc) $d[$k]=self::loc_o($h[$k]??'',$cc,$g[$i][$k]??null);
+					foreach($c['o'] as $k=>$cc) $d[$k]=self::loc_o($h[$k]??(isset($c['dung'])?($g[$i][$k]??''):''),$cc,$g[$i][$k]??null); // danh sách cố định: ô mới thêm lấy nội dung gốc
 					$ra[]=$d;
 				}
 				return !$ra && !empty($c['it_nhat']) ? (array)$g : $ra;

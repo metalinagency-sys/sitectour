@@ -264,7 +264,34 @@
     "ten_ngan": "Giao tiếp cơ bản",
     "ten_menu": "Giao tiếp cơ bản",
     "mo_ta_menu": "Mất gốc, ngại mở miệng",
-    "mo_ta_google": "Cho người mất gốc hoặc ngại mở miệng: phát âm, chào hỏi, hỏi đường, mua bán, gọi món. Lớp nhỏ, nói sai được sửa ngay."
+    "mo_ta_google": "Cho người mất gốc hoặc ngại mở miệng: phát âm, chào hỏi, hỏi đường, mua bán, gọi món. Lớp nhỏ, nói sai được sửa ngay.",
+    "slide_tieu_de": "Vô lớp cơ bản, *bạn được gì?*",
+    "slide": [
+     {
+      "anh": "khoa1-lop-hoc-tieng-anh-sitec.webp",
+      "mo_ta_anh": "Lớp học tiếng Anh Sitec, thầy đứng giảng cạnh màn hình",
+      "ten": "Nói sai được sửa ngay",
+      "chu": "Thầy nghe từng câu, chỉnh phát âm liền tại lớp."
+     },
+     {
+      "anh": "khoa1-thay-giang-giao-tiep.webp",
+      "mo_ta_anh": "Thầy Sitec áo cam đang giảng, học viên ngồi hai bên",
+      "ten": "Học câu xài được liền",
+      "chu": "Chào hỏi, giới thiệu bản thân, hỏi đường, mua bán, gọi món."
+     },
+     {
+      "anh": "khoa1-hoc-vien-lop-sitec.webp",
+      "mo_ta_anh": "Học viên một lớp Sitec chụp hình chung trong phòng học",
+      "ten": "Ngại nói cũng học được",
+      "chu": "Bạn cùng lớp cũng đang tập mở miệng, nên đừng sợ quê."
+     },
+     {
+      "anh": "khoa1-tu-tin-noi-tieng-anh.webp",
+      "mo_ta_anh": "Học viên Sitec và khách nước ngoài chụm đầu cười",
+      "ten": "Mở miệng trước, hay sau",
+      "chu": "Bắt chuyện được với một người lạ là qua ải đầu tiên."
+     }
+    ]
    },
    {
     "ten": "Tiếng Anh du lịch *cho tour guide*",
@@ -281,7 +308,34 @@
     "ten_ngan": "Tiếng Anh du lịch cho tour guide",
     "ten_menu": "Tiếng Anh cho tour guide",
     "mo_ta_menu": "Làm hoặc muốn vào nghề",
-    "mo_ta_google": "Cho người đang làm hoặc muốn vào nghề du lịch: đón khách, nhận phòng, di chuyển, xử lý khách trễ giờ, đi lạc, đổi ý."
+    "mo_ta_google": "Cho người đang làm hoặc muốn vào nghề du lịch: đón khách, nhận phòng, di chuyển, xử lý khách trễ giờ, đi lạc, đổi ý.",
+    "slide_tieu_de": "Theo nghề du lịch, *khỏi bỡ ngỡ*",
+    "slide": [
+     {
+      "anh": "khoa2-lop-tieng-anh-du-lich.webp",
+      "mo_ta_anh": "Thầy Sitec đi giữa lớp, học viên giơ tay trả lời",
+      "ten": "Tập tình huống ở lớp trước",
+      "chu": "Khách trễ giờ, đi lạc, đổi ý: nói cho quen miệng rồi mới ra đường."
+     },
+     {
+      "anh": "khoa2-noi-chuyen-voi-khach-o-cho.webp",
+      "mo_ta_anh": "Học viên áo xanh trò chuyện với hai vị khách trước chợ",
+      "ten": "Khách hỏi bất ngờ, vẫn đáp được",
+      "chu": "Bí từ thì biết cách nói vòng cho khách hiểu."
+     },
+     {
+      "anh": "khoa2-dan-khach-xem-chung-cu.webp",
+      "mo_ta_anh": "Học viên cùng hai vị khách nhìn xuống khu chung cư cũ",
+      "ten": "Vừa đi vừa kể chuyện",
+      "chu": "Đón khách, di chuyển, chỉ cho khách xem một góc phố."
+     },
+     {
+      "anh": "khoa2-tour-ngay-mua.webp",
+      "mo_ta_anh": "Học viên Sitec mặc áo mưa nhiều màu, cười và giơ hai ngón tay",
+      "ten": "Trời mưa cũng xoay được",
+      "chu": "Khoác áo mưa vô, đổi kế hoạch, khách vẫn vui."
+     }
+    ]
    },
    {
     "ten": "Tiếng Anh *dẫn tour*",
@@ -298,7 +352,34 @@
     "ten_ngan": "Tiếng Anh dẫn tour",
     "ten_menu": "Tiếng Anh dẫn tour",
     "mo_ta_menu": "Có nền A2+ đến B1",
-    "mo_ta_google": "Cho người có nền khoảng A2+ đến B1: 8 buổi lý thuyết và 20 buổi tour với du khách nước ngoài ở Sài Gòn."
+    "mo_ta_google": "Cho người có nền khoảng A2+ đến B1: 8 buổi lý thuyết và 20 buổi tour với du khách nước ngoài ở Sài Gòn.",
+    "slide_tieu_de": "Từ bảng trắng *ra vỉa hè*",
+    "slide": [
+     {
+      "anh": "khoa3-lop-ly-thuyet-dan-tour.webp",
+      "mo_ta_anh": "Thầy Sitec giảng bài bên màn hình có bản đồ",
+      "ten": "8 buổi lý thuyết tại lớp",
+      "chu": "Nắm câu chuyện và mẫu câu trước khi gặp khách."
+     },
+     {
+      "anh": "khoa3-doan-khach-nuoc-ngoai.webp",
+      "mo_ta_anh": "Học viên Sitec và đoàn khách nước ngoài chụp hình dưới bóng cây",
+      "ten": "20 buổi tour với du khách nước ngoài",
+      "chu": "Người đứng trước mặt là khách thật, không phải bạn cùng bàn đóng vai."
+     },
+     {
+      "anh": "khoa3-food-tour-sai-gon.webp",
+      "mo_ta_anh": "Học viên áo xanh ngồi ở bàn ăn, diễn tả món cho khách",
+      "ten": "Food tour: tả món cho khách thèm",
+      "chu": "Ăn sao, chấm gì, cay cỡ nào, bạn là người kể."
+     },
+     {
+      "anh": "khoa3-tour-dem-sai-gon.webp",
+      "mo_ta_anh": "Học viên áo xanh nói chuyện với hai vị khách trong hẻm buổi tối",
+      "ten": "Sáng, chiều hay tối, tự chọn ca",
+      "chu": "Bận đi làm ban ngày thì đi tour buổi tối."
+     }
+    ]
    }
   ],
   "chu_thich": "Ảnh thật trong một buổi tour của Sitec"
@@ -818,7 +899,8 @@
  "goi": {
   "tieu_de": "Nói thử một câu *trước đã*",
   "mo_ta": "Gọi hoặc nhắn Zalo, Sitec hẹn bạn một buổi test nghe nói miễn phí.",
-  "bien_so": "SITEC TIẾNG ANH DẪN TOUR", "anh": "nhom-hoc-vien-tieng-anh-sitec.webp",
+  "bien_so": "SITEC TIẾNG ANH DẪN TOUR",
+  "anh": "nhom-hoc-vien-tieng-anh-sitec.webp",
   "mo_ta_anh": "Nhóm học viên Sitec và khách chụp hình chung"
  },
  "dang_ky": {
