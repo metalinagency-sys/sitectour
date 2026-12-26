@@ -83,7 +83,7 @@ class STC_Hien_Thi {
 		if(preg_match('/^\d{4}$/',$p['nam'])) $to['foundingDate']=$p['nam'];
 		if(is_email($p['email'])) $to['email']=$p['email'];
 		$g=[]; $nd=in_array('nguoi_day',$an,true)?[]:$d['nguoi_day']['ds'];
-		foreach($nd as $i=>$x){ if($x['ten']==='') continue;
+		foreach($nd as $i=>$x){ if($x['ten']===''||0===strpos($x['ten'],'Tên nhân sự')) continue; // tên mẫu thì không khai với Google
 			$n=['@type'=>'Person','@id'=>$u.'#nguoi-day-'.($i+1),'name'=>$x['ten'],'jobTitle'=>$x['vai'],'description'=>$x['gioi_thieu'],'worksFor'=>$id('sitec')];
 			if($x['anh']!=='') $n['image']=self::src($x['anh']); if($x['link']!=='') $n['sameAs']=$x['link'];
 			$g[]=array_filter($n); $to['employee'][]=$id('nguoi-day-'.($i+1)); }

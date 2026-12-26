@@ -120,3 +120,12 @@ class STC_Noi_Dung {
 		if(function_exists('sg_cachepress_purge_cache')) sg_cachepress_purge_cache();
 	}
 }
+
+/* Bốn nhân sự đầu tiên: thêm một lần khi mục Thành viên còn trống. Người quản trị sửa hay xoá thì không thêm lại. */
+add_action('admin_init',function(){
+	if(get_option('stc_nhan_su_mau')||wp_doing_ajax()||!current_user_can('manage_options')) return;
+	update_option('stc_nhan_su_mau',1,false);
+	$d=STC_Noi_Dung::doc(); if($d['nguoi_day']['ds']) return;
+	for($i=1;$i<5;$i++) $d['nguoi_day']['ds'][]=['ten'=>'Tên nhân sự '.$i,'vai'=>'Hỗ trợ học viên','anh'=>"thanh-vien-$i.webp",'gioi_thieu'=>'','link'=>''];
+	STC_Noi_Dung::luu($d);
+});
