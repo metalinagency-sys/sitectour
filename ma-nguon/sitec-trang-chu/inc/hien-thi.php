@@ -34,6 +34,7 @@ class STC_Hien_Thi {
 	/** *chữ* thành chữ có nền màu, xuống dòng thành <br>. */
 	public function tieu_de($v,$kieu=''){
 		$v=preg_replace('/\*([^*]+)\*/u','<span class="hl"'.($kieu?' style="'.esc_attr($kieu).'"':'').'>$1</span>',esc_html($v));
+		$v=preg_replace('/ (?=\d+[?!.,:]*(?:\s|$))/u',"\u{00A0}",$v); /* số không rớt xuống dòng một mình */
 		return preg_replace('/\R/u',' <br>',$v);
 	}
 	public function dong($v){ return preg_replace('/\R/u','<br>',esc_html($v)); }
