@@ -1,0 +1,7 @@
+# Khong cho mo truc tiep file trong thu muc nay
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+Deny from all
+</IfModule>

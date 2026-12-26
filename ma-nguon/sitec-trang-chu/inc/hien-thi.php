@@ -42,6 +42,14 @@ class STC_Hien_Thi {
 	public function la_tieng_anh($v){ return !preg_match('/[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/iu',$v); }
 	public function tel(){ return '+84'.ltrim(preg_replace('/^84/','',preg_replace('/\D/','',$this->d['chung']['dien_thoai'])),'0'); }
 
+	/** Phần nào đang có mặt trên trang, để menu không trỏ vào chỗ trống. */
+	public static function co($d){
+		return function($k) use($d){
+			if(in_array($k,$d['an'],true)) return false;
+			if($k==='bai_viet') return STC_Bai::co_bai();
+			return !in_array($k,['nguoi_day','doi_tac'],true)||$d[$k]['ds'];
+		};
+	}
 	/** Dữ liệu cho trang.js */
 	public function cho_js(){
 		$d=$this->d; $dt=$d['chung']['dien_thoai'];
@@ -89,11 +97,14 @@ class STC_Hien_Thi {
 		return ['@context'=>'https://schema.org','@graph'=>$g];
 	}
 
+	public static function tao($d){ $d['chung']['zalo_link']='https://zalo.me/'.preg_replace('/\D/','',$d['chung']['zalo']); return new self($d); }
+	public static function css(){
+		return '<style id="stc-trang">'.str_replace(['url(anh/','url(chu/'],['url('.esc_url(self::goc_anh()),'url('.esc_url(STC_URL.'assets/chu/')],file_get_contents(STC_THU_MUC.'assets/trang.css'))."</style>\n";
+	}
 	public static function in(){
 		$d=STC_Noi_Dung::doc();
 		if(self::xem_truoc()&&is_array($t=get_transient('stc_xem_'.get_current_user_id()))) $d=STC_Noi_Dung::loc($t);
-		$so=preg_replace('/\D/','',$d['chung']['zalo']); $d['chung']['zalo_link']='https://zalo.me/'.$so;
-		$f=new self($d); $g=esc_url(self::goc_anh());
+		$f=self::tao($d); $d=$f->d; $g=esc_url(self::goc_anh());
 		add_action('wp_head',function() use($f){ $f->dau_trang(); },1);
 		add_action('wp_footer',function() use($f){ echo '<script>window.SITEC='.wp_json_encode($f->cho_js(),JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)."</script>\n"; },5);
 		if(!self::co_plugin_seo()) foreach(['_wp_render_title_tag','_block_template_render_title_tag'] as $x) remove_action('wp_head',$x,1);
@@ -109,7 +120,7 @@ class STC_Hien_Thi {
 	public function dau_trang(){
 		$s=$this->d['seo'];
 		// CSS nằm thẳng trong trang để chữ và màu hiện ngay, khỏi chờ thêm một lượt tải.
-		echo '<style id="stc-trang">'.str_replace(['url(anh/','url(chu/'],['url('.esc_url(self::goc_anh()),'url('.esc_url(STC_URL.'assets/chu/')],file_get_contents(STC_THU_MUC.'assets/trang.css'))."</style>\n";
+		echo self::css();
 		if(!self::co_plugin_seo()){
 			echo '<title>'.esc_html($s['tieu_de'])."</title>\n".'<meta name="description" content="'.esc_attr($s['mo_ta']).'">'."\n";
 			echo '<meta property="og:type" content="website"><meta property="og:title" content="'.esc_attr($s['tieu_de']).'"><meta property="og:description" content="'.esc_attr($s['mo_ta']).'"><meta property="og:image" content="'.esc_url(self::goc_anh()).'chia-se-sitec.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'."\n";
@@ -120,6 +131,7 @@ class STC_Hien_Thi {
 	public static function xem_truoc(){ return isset($_GET['stc_xem_truoc'])&&current_user_can('edit_pages'); }
 
 	/** Trang hiện tại có dùng mẫu này không. Địa chỉ ?sitec_page=… (đăng nhập học viên) luôn để nguyên cho hệ thống cũ. */
+	public static function cua_minh(){ return self::la_trang()||STC_Bai::la_bai()||STC_Bai::la_ds(); }
 	public static function la_trang(){
 		return is_page()&&!isset($_GET['sitec_page'])&&!post_password_required()&&get_page_template_slug(get_queried_object_id())===STC_MAU;
 	}
@@ -129,29 +141,30 @@ add_filter('theme_page_templates',function($m){ $m[STC_MAU]='Trang chủ Sitec';
 add_filter('template_include',function($t){ return STC_Hien_Thi::la_trang()?STC_THU_MUC.'inc/mau.php':$t; },99);
 // Theme bảo trì trả mã 503 cho mọi trang. Trang chủ mới là trang thật nên trả lại mã 200 để Google đọc được.
 add_action('template_redirect',function(){
-	if(!STC_Hien_Thi::la_trang()||http_response_code()!==503) return;
+	if(!STC_Hien_Thi::cua_minh()||is_404()||http_response_code()!==503) return;
 	status_header(200); if(!headers_sent()){ header_remove('Retry-After'); if(!is_preview()) foreach(['Cache-Control','Expires','Pragma'] as $h) header_remove($h); }
 },100);
-add_filter('show_admin_bar',function($x){ return did_action('wp')&&STC_Hien_Thi::la_trang()?false:$x; });
+add_filter('show_admin_bar',function($x){ return did_action('wp')&&STC_Hien_Thi::cua_minh()?false:$x; });
 
 add_action('wp_enqueue_scripts',function(){
-	if(!STC_Hien_Thi::la_trang()) return;
+	if(!STC_Hien_Thi::cua_minh()) return;
 	// CSS/JS của theme không dùng cho trang này nên gỡ ra, khỏi đè giao diện và nặng trang.
 	$bo=[get_template_directory_uri(),get_stylesheet_directory_uri()];
 	foreach([wp_styles(),wp_scripts()] as $k) foreach($k->queue as $q){
 		$s=isset($k->registered[$q])?(string)$k->registered[$q]->src:'';
 		foreach($bo as $b) if($s&&strpos($s,$b)===0) $k->dequeue($q);
 	}
-	foreach(['global-styles','classic-theme-styles','wp-block-library'] as $q) wp_dequeue_style($q);
+	if(STC_Hien_Thi::la_trang()) foreach(['global-styles','classic-theme-styles','wp-block-library'] as $q) wp_dequeue_style($q);
 	$v=function($f){ return STC_BAN.'.'.filemtime(STC_THU_MUC.'assets/'.$f); };
 	// Bộ biểu tượng của trang quản trị, khách không dùng tới mà chặn trang hiện.
 	if(!is_user_logged_in()) wp_dequeue_style('dashicons');
+	if(!STC_Hien_Thi::la_trang()) return;
 	$sau=['strategy'=>'defer','in_footer'=>true];
 	wp_enqueue_script('stc-gsap',STC_URL.'assets/gsap.min.js',[],'3.13.0',$sau);
 	wp_enqueue_script('stc-cuon',STC_URL.'assets/ScrollTrigger.min.js',['stc-gsap'],'3.13.0',$sau);
 	wp_enqueue_script('stc-trang',STC_URL.'assets/trang.js',['stc-cuon'],$v('trang.js'),$sau);
 },999);
-add_action('wp',function(){ if(STC_Hien_Thi::la_trang()){ remove_action('wp_head','print_emoji_detection_script',7); remove_action('wp_print_styles','print_emoji_styles'); } });
+add_action('wp',function(){ if(STC_Hien_Thi::cua_minh()){ remove_action('wp_head','print_emoji_detection_script',7); remove_action('wp_print_styles','print_emoji_styles'); } });
 add_action('wp_footer',function(){
 	if(STC_Hien_Thi::la_trang()&&current_user_can('edit_pages')) echo '<a class="sua-trang" href="'.esc_url(admin_url('admin.php?page=sitec-trang-chu')).'">'.(STC_Hien_Thi::xem_truoc()?'Đang xem trước, chưa lưu':'Sửa nội dung').'</a>';
 });

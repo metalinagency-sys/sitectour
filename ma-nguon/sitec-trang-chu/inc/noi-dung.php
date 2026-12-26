@@ -16,7 +16,7 @@ class STC_Noi_Dung {
 	/** Nội dung đang dùng. Mục nào chưa từng lưu thì lấy nội dung gốc. */
 	public static function doc(){
 		$l=get_option(self::O); 
-		return self::loc(self::nang($l));
+		return self::loc(self::doi_chu(self::nang($l)));
 	}
 	const THU_TU=3;
 	/**
@@ -26,6 +26,17 @@ class STC_Noi_Dung {
 	public static function nang($l){
 		$d=is_array($l)&&isset($l['d'])&&is_array($l['d'])?$l['d']:[];
 		return (int)($l['thu_tu']??0)<self::THU_TU?self::xep($d,empty($l['thu_tu'])):$d;
+	}
+	/**
+	 * Bản 1.6 đổi câu hook và tên phần Thành viên. Bản lưu cũ còn giữ đúng câu cũ thì thay bằng câu mới đã duyệt;
+	 * câu nào người quản trị đã tự viết khác đi thì giữ nguyên.
+	 */
+	private static function doi_chu($d){
+		$g=self::goc();
+		$cu=['mo_dau'=>['tieu_de'=>['Chở khách Tây một vòng Sài Gòn, nói tiếng Anh từ câu đầu tiên','Chở Anh Tây một vòng Sài Gòn, kể mấy câu chuyện thường ngày bằng tiếng Anh từ câu đầu tiên']],
+			'nguoi_day'=>['tieu_de'=>['Ai đứng lớp, *ai đi cùng bạn*'],'mo_ta'=>['Người thật, việc thật. Đây là những người sẽ sửa từng câu cho bạn.']]];
+		foreach($cu as $k=>$o) foreach($o as $n=>$ds) if(isset($d[$k][$n])&&in_array(trim((string)$d[$k][$n]),$ds,true)) $d[$k][$n]=$g[$k][$n];
+		return $d;
 	}
 	private static function xep($d,$cu=false){
 		if(!isset($d['khoa']['ds'][1],$d['khoa']['ds'][2])) return $d;

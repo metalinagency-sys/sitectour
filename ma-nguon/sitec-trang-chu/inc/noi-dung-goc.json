@@ -15,8 +15,8 @@
   "mo_ta": "Học tiếng Anh giao tiếp thực chiến bằng cách dẫn tour khách nước ngoài ở Sài Gòn. Có khoá cho người mất gốc, 20 buổi tour thật. Test miễn phí."
  },
  "mo_dau": {
-  "tieu_de": "Chở khách Tây một vòng Sài Gòn, nói tiếng Anh từ câu đầu tiên",
-  "mo_ta": "Khách ngồi sau xe sẽ hỏi bạn 5 câu thật như ngoài phố. Chọn cách bạn trả lời. Đây cũng là cách Sitec dạy tiếng Anh dẫn tour: gặp tình huống trước, sửa câu ngay sau đó.",
+  "tieu_de": "Khách Tây ngồi sau xe vừa hỏi. *Bạn đáp được không?*",
+  "mo_ta": "Chọn câu đáp có nhiều “MUỐI” nhất, leader góp ý liền. Ở Sitec bạn học đúng kiểu này: gặp tình huống trước, sửa câu ngay sau, rút kinh nghiệm và nhớ lâu.",
   "diem": [
    {
     "gio": "6:30",
@@ -928,8 +928,8 @@
   "chi_duong": "Chỉ đường tới lớp"
  },
  "nguoi_day": {
-  "tieu_de": "Ai đứng lớp, *ai đi cùng bạn*",
-  "mo_ta": "Người thật, việc thật. Đây là những người sẽ sửa từng câu cho bạn.",
+  "tieu_de": "Thành viên *tại Sitec*",
+  "mo_ta": "Người thật, việc thật. Đây là những người sẽ sửa từng câu cho bạn và đi cùng bạn ngoài phố.",
   "ds": []
  },
  "phap_ly": {
@@ -941,5 +941,32 @@
   "email": "",
   "gio": "",
   "bao_mat": ""
+ },
+ "doi_tac": {
+  "tieu_de": "Đối tác *chiến lược*",
+  "mo_ta": "Những đơn vị cùng Sitec mang khách tới tour và mang cơ hội tới học viên.",
+  "nut": "Bàn chuyện hợp tác",
+  "ds": []
+ },
+ "chot": {
+  "ds": [
+   {
+    "so": "25 phút",
+    "chu": "là đủ biết bạn đang vướng ở ổ gà nào và nên vô lớp nào. Test nghe nói miễn phí, online hay tại lớp đều được.",
+    "nut": "Test miễn phí"
+   },
+   {
+    "so": "0đ",
+    "chu": "để nói thử trước khi quyết định. Xong test bạn mới tính học hay chưa, không ai ép.",
+    "nut": "Đặt lịch test"
+   }
+  ]
+ },
+ "bai_viet": {
+  "tieu_de": "Bài viết: đọc xong *xài được liền*",
+  "mo_ta": "Mẫu câu, chuyện phố Sài Gòn và kinh nghiệm nói chuyện với khách nước ngoài.",
+  "nut": "Xem tất cả bài viết",
+  "goi_tieu_de": "Đọc rồi, giờ *nói thử nha*",
+  "goi_mo_ta": "Test nghe nói miễn phí khoảng 25 phút, online hoặc tại lớp. Xong test bạn mới quyết định học hay chưa."
  }
 }
