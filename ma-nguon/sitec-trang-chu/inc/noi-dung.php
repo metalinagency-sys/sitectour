@@ -121,11 +121,11 @@ class STC_Noi_Dung {
 	}
 }
 
-/* Bốn nhân sự đầu tiên: thêm một lần khi mục Thành viên còn trống. Người quản trị sửa hay xoá thì không thêm lại. */
+/* Bốn nhân sự đầu tiên, thêm đúng một lần. Đã có một người do người quản trị tự nhập (Kim Khánh) thì giữ nguyên và thêm ba người còn lại. */
 add_action('admin_init',function(){
-	if(get_option('stc_nhan_su_mau')||wp_doing_ajax()||!current_user_can('manage_options')) return;
-	update_option('stc_nhan_su_mau',1,false);
-	$d=STC_Noi_Dung::doc(); if($d['nguoi_day']['ds']) return;
-	for($i=1;$i<5;$i++) $d['nguoi_day']['ds'][]=['ten'=>'Tên nhân sự '.$i,'vai'=>'Hỗ trợ học viên','anh'=>"thanh-vien-$i.webp",'gioi_thieu'=>'','link'=>''];
+	if((int)get_option('stc_nhan_su_mau')>=2||wp_doing_ajax()||!current_user_can('manage_options')) return;
+	update_option('stc_nhan_su_mau',2,false);
+	$d=STC_Noi_Dung::doc(); $n=count($d['nguoi_day']['ds']); if($n>1) return;
+	for($i=1;$i<=4-$n;$i++) $d['nguoi_day']['ds'][]=['ten'=>'Tên nhân sự '.($n+$i),'vai'=>'Hỗ trợ học viên','anh'=>"thanh-vien-$i.webp",'gioi_thieu'=>'','link'=>''];
 	STC_Noi_Dung::luu($d);
 });
