@@ -24,6 +24,9 @@ return [
 	'so'=>['ds','Con số dưới phần mở đầu','Con số đánh giá Google sửa ở phần Đánh giá.','dung'=>2,'nhan'=>'so','o'=>['so'=>['chu','Con số'],'chu'=>['doan','Chú thích, tối đa 2 dòng']]]]],
 'dai_anh'=>['ten'=>'Dải ảnh lớp học','an'=>1,'neo'=>'cung','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,
 	'anh'=>['ds','Ảnh chạy ngang','Nên để từ 5 ảnh, ảnh ngang tỉ lệ 4:3.','nhan'=>'ten','it_nhat'=>1,'o'=>['anh'=>['anh','Ảnh'],'ten'=>['chu','Tên địa điểm'],'chu'=>['chu','Luyện được gì']]]]],
+'nan'=>['ten'=>'5 điểm khiến học mãi vẫn nản','an'=>1,'neo'=>'vi-sao-nan','ghi'=>'Con đường có năm ổ gà, xe máy chạy qua từng cái khi khách kéo trang.','o'=>['tieu_de'=>$td,'mo_ta'=>$mt,
+	'nhan_go'=>['chu','Chữ đứng trước phần gỡ'],
+	'ds'=>['ds','Năm điểm','Con đường vẽ sẵn cho năm điểm, nên số điểm cố định.','dung'=>5,'nhan'=>'ten','o'=>['ten'=>['chu','Điểm gây nản'],'noi'=>['doan','Chuyện hay gặp'],'go'=>['doan','Sitec gỡ bằng cách nào']]]]],
 'khoa'=>['ten'=>'Khoá học','neo'=>'khoa','o'=>['tieu_de'=>$td,
 	'ds'=>['ds','Ba khoá học','Mỗi khoá có một kiểu trình bày riêng, nên số khoá cố định là ba.','dung'=>3,'nhan'=>'ten_menu','o'=>[
 		'ten'=>$td,'doi_tuong'=>['chu','Dành cho ai'],'y'=>['dong','Học được gì','Mỗi dòng một ý.'],

@@ -214,6 +214,38 @@
    }
   ]
  },
+ "nan": {
+  "tieu_de": "5 điểm khiến bạn học tiếng Anh mãi *vẫn nản*",
+  "mo_ta": "Không phải tại bạn dở. Đường học có mấy cái ổ gà này, ai đi qua cũng dằn. Sitec vá từng cái một.",
+  "nhan_go": "Ở Sitec:",
+  "ds": [
+   {
+    "ten": "Học để thi, không phải để nói",
+    "noi": "Bài tập đúng gần hết. Gặp khách Tây hỏi một câu là đứng hình.",
+    "go": "Vô lớp là mở miệng. Học câu nào, mang ra phố dùng câu đó."
+   },
+   {
+    "ten": "Dịch từng chữ trong đầu",
+    "noi": "Nghĩ tiếng Việt, dịch xong thì người ta đã qua chuyện khác.",
+    "go": "Học nguyên câu theo tình huống: gọi món, chỉ đường, kể chuyện."
+   },
+   {
+    "ten": "Sợ sai, sợ bị cười",
+    "noi": "Canh cho đúng ngữ pháp rồi mới dám nói. Canh hoài, thôi khỏi nói.",
+    "go": "Nói sai có leader đỡ lời, xong tour thì ngồi lại sửa."
+   },
+   {
+    "ten": "Không có ai để nói cùng",
+    "noi": "Học xong cất vô tập. Cả tuần không nói với ai được một câu.",
+    "go": "20 buổi tour với khách nước ngoài, tối về luyện thêm với AI."
+   },
+   {
+    "ten": "Học hoài không biết mình tới đâu",
+    "noi": "Đổi hết app này tới khoá kia, lần nào cũng bắt đầu lại từ đầu.",
+    "go": "Test nghe nói để vô đúng lớp, sau mỗi tour biết rõ chỗ cần sửa."
+   }
+  ]
+ },
  "khoa": {
   "tieu_de": "Ba khoá học tiếng Anh, *mất gốc tới dẫn tour*",
   "ds": [
