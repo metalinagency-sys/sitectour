@@ -11,8 +11,8 @@ class STC_Con {
 		$nay=wp_date('Y-m-d');
 		return array_values(array_filter($d['khai_giang']['ds'],function($x) use($nay){ return $x['ngay']!==''&&!(preg_match('~^(\d{1,2})/(\d{1,2})/(\d{4})$~',$x['ngay'],$m)&&sprintf('%04d-%02d-%02d',$m[3],$m[2],$m[1])<$nay); }));
 	}
-	/** Trang chưa có gì thật để đọc thì xin Google khoan đưa lên tìm kiếm. */
-	public static function trong($d,$s){ return $s==='lich-khai-giang'?!self::lich($d):($s==='tuyen-dung'&&!$d['tuyen_dung']['ds']); }
+	/** Trang chưa có nội dung: hiện "đang cập nhật" và xin Google khoan đưa lên tìm kiếm. */
+	public static function trong($d,$s){ return $s==='ve-sitec'?$d['ve_sitec']['trang_thai']!=='hien':($s==='lich-khai-giang'?!self::lich($d):($s==='tuyen-dung'&&!$d['tuyen_dung']['ds'])); }
 	public static function thong_tin($f,$s){ $k=self::TRANG[$s][0]; return ['ten'=>self::TRANG[$s][1],'tua'=>self::TRANG[$s][1].' | Sitec Tiếng Anh Dẫn Tour','mo_ta'=>$f->d[$k]['mo_ta'],'link'=>self::link($s)]; }
 }
 

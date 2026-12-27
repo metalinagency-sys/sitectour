@@ -1017,6 +1017,7 @@
   "nut": "Để lại thông tin"
  },
  "ve_sitec": {
+  "trang_thai": "cap_nhat",
   "tieu_de": "Về Sitec, *lớp học nằm ngoài phố*",
   "mo_ta": "Sitec đào tạo tiếng Anh dẫn tour ở Sài Gòn: học trên lớp, ra phố gặp khách nước ngoài, rồi ngồi lại sửa từng câu.",
   "tam_nhin": "",
@@ -1046,14 +1047,12 @@
   "tieu_de": "Lịch *khai giảng*",
   "mo_ta": "Các lớp sắp mở tại Sitec. Chọn ngày hợp với bạn rồi để lại thông tin.",
   "ds": [],
-  "trong": "Đợt mới đang được xếp lịch. Nhắn Sitec để hỏi ngày gần nhất nha.",
   "ghi_chu": "Bạn cần test đầu vào trước khi xếp lớp. Test miễn phí, khoảng 25 phút."
  },
  "tuyen_dung": {
   "tieu_de": "Về đội *cùng Sitec*",
   "mo_ta": "Tuyển nhân sự làm việc trực tiếp tại Sitec. Đây không phải mục giới thiệu việc làm cho học viên.",
   "ds": [],
-  "trong": "Hiện Sitec chưa mở vị trí nào. Bạn vẫn có thể nhắn để giới thiệu mình.",
   "nut": "Ứng tuyển qua Zalo"
  },
  "lien_he": {
