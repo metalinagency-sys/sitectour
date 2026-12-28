@@ -138,7 +138,7 @@ if(!calm){
   let W=0,w=0,d=0,K=1,T=0,pt=0,x=0,q=0,no=-1,e=0,rong=0;const CHO=70;
   const set=()=>{rong=innerWidth;const m=rong<=900,g=m?16:28,day=m?70:0;S.classList.remove('co-ghim');S.style.height='';v.classList.add('ghim');v.scrollLeft=0;kb.hidden=false;w=m?Math.min(rong*.68,280):310;v.style.setProperty('--g',g+'px');v.style.setProperty('--w',w+'px');v.style.setProperty('--ca',w+'px');v.classList.remove('luot');
    const con=innerHeight-64-day-20;S.classList.remove('gon');const w0=w;let h=I.offsetHeight,a=w;if(h-con>w*.3){S.classList.add('gon');h=I.offsetHeight}for(let i=0;i<4&&h>con;i++){a=Math.max(118,a-(h-con));w=Math.min(w0,Math.max(m?200:190,a/.72));v.style.setProperty('--w',w+'px');v.style.setProperty('--ca',a+'px');h=I.offsetHeight}
-   W=w+g;d=n*W-g-I.clientWidth;K=m?.72:1;T=0;
+   W=w+g;d=n*W-g-I.clientWidth;K=m?.5:.8;T=0;
    if(h>con+2||d<24){d=0;kb.hidden=true;t.style.transform='';if(h>con+2){v.classList.remove('ghim');v.classList.add('luot');S.classList.remove('gon');v.style.setProperty('--w',(w=w0)+'px');for(const f of A)f.style.transform=f.style.opacity='';e=1}return}
    T=64+Math.max(10,(innerHeight-64-day-h)/2);const c=getComputedStyle(S);pt=parseFloat(c.paddingTop);S.style.setProperty('--T',T+'px');S.style.height=pt+h+d*K+CHO*2+parseFloat(c.paddingBottom)+'px';S.classList.add('co-ghim')};
   const di=()=>T?Math.max(0,Math.min(d,(T-S.getBoundingClientRect().top-pt-CHO)/K)):0;
@@ -232,7 +232,7 @@ await nghi();
 /* ---------- Điện thoại: slide ngang chạy theo tay kéo ---------- */
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const L=['.cw','.pile','.qt','.fr2','.st4','.rv'].map(q=>({e:document.querySelector(q),w:null,d:0}));let ow=0,q=0;
- const NG=.72;/* kéo 0,72 quãng dọc là đi hết slide, trang đỡ dài */ const top=o=>parseFloat(getComputedStyle(o.e).top)||70;
+ const NG=.5;/* kéo 0,72 quãng dọc là đi hết slide, trang đỡ dài */ const top=o=>parseFloat(getComputedStyle(o.e).top)||70;
  const run=()=>{q=0;for(const o of L)if(o.w){const t=top(o),b=o.w.getBoundingClientRect(),x=Math.max(0,Math.min(o.d,(t-b.top-20)/NG));if(b.top<innerHeight*2&&b.bottom>-innerHeight){o.e.scrollLeft=x;o.b.style.setProperty('--p',Math.max(.08,x/o.d));o.h.classList.toggle('on',b.top<=t+1&&b.bottom>t+o.e.offsetHeight-1);o.c.textContent=1+Math.round(x/o.d*(o.n-1))+'/'+o.n;
    /* phần chữ trôi lên thì mờ dần khi chạm tiêu đề đang đứng */
    const y=o.t.getBoundingClientRect().bottom;for(const m of o.m)m.style.opacity=Math.max(0,Math.min(1,(m.getBoundingClientRect().top-y+22)/22))}}};
