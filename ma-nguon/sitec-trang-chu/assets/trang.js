@@ -69,20 +69,20 @@ const ipa=(t,c,f)=>`<path d="M14 0h172q14 0 14 14v52q0 14-14 14H66l-24 24 2-24H1
 const topo=(c)=>{let g='';for(let k=0;k<9;k++){const r=34+k*30;g+=`<path d="${pol(40,1).map(([x,y],i)=>{const q=r*(1+.16*Math.sin(i*.47+k*.35)+.09*Math.cos(i*.94));return(i?'L':'M')+(x*q*1.5).toFixed(0)+' '+(y*q).toFixed(0)}).join('')}Z" fill="none" stroke="${c}" stroke-width="2"/>`}return g};
 
 D('#cung','','right:-120px;top:-150px;width:900px','-450 -320 900 640',topo('#26a2b34d'));
-D('#cung','w','left:62%;top:14px;width:26%','-30 0 680 190',route('M10 150C140 20 250 190 380 100S560 20 590 40','#0f7383',606,34,-18,'#26A2B3','#0c5a68')+pin(10,150,'#0f7383'));
+D('#cung','w','left:62%;top:14px;width:26%','-30 0 680 190',route('M10 150C140 20 250 190 380 100S560 20 590 40','#1c91a2',606,34,-18,'#26A2B3','#0c5a68')+pin(10,150,'#1c91a2'));
 
 D('.c2','w','left:33%;bottom:7%;width:200px;rotate:11deg;opacity:.6','-135 -67 270 134',visa('WELCOME','have a great trip','#0c5a68'));
 D('.c2','w','left:30%;top:7%;width:62%','0 0 860 200',route('M10 180C160 20 330 10 470 80S760 150 820 40','#07323b',834,20,-54,'#fff','#e8dcc0'));
 
 Pic('.c3','w spin','right:9%;top:50%;width:min(720px,54vw);height:auto;translate:0 -52%;opacity:.42','trong-dong',400,400);
-D('#buoi-tour','w','left:62%;top:92px;width:128px;rotate:8deg','0 0 140 184',stamp('#0f7383',A.church,'SAIGON'));D('#buoi-tour','w','left:73%;top:120px;width:118px;rotate:-7deg','0 0 140 184',stamp('#26A2B3',A.non,'NÓN LÁ'));D('#buoi-tour','w','left:83%;top:88px;width:124px;rotate:5deg','0 0 140 184',stamp('#0c5a68',A.bm,'BÁNH MÌ'));
+D('#buoi-tour','w','left:62%;top:92px;width:128px;rotate:8deg','0 0 140 184',stamp('#1c91a2',A.church,'SAIGON'));D('#buoi-tour','w','left:73%;top:120px;width:118px;rotate:-7deg','0 0 140 184',stamp('#26A2B3',A.non,'NÓN LÁ'));D('#buoi-tour','w','left:83%;top:88px;width:124px;rotate:5deg','0 0 140 184',stamp('#0c5a68',A.bm,'BÁNH MÌ'));
 D('#buoi-tour','w','left:89%;top:150px;width:250px;rotate:-10deg;opacity:.6','-110 -110 350 220',mark('NICE TO MEET YOU','59 CAO THẮNG','SITEC SAIGON','#07323b'));
 
-D('#danh-gia .stk','w','right:-40px;top:14px;width:250px;rotate:10deg;opacity:.35','-110 -110 350 220',mark('GOOGLE REVIEWS','5.0','HO CHI MINH CITY','#0f7383'));D('#danh-gia .stk','','left:-160px;bottom:-190px;width:760px;opacity:.9','-450 -320 900 640',topo('#e6b32e40'));
+D('#danh-gia .stk','w','right:-40px;top:14px;width:250px;rotate:10deg;opacity:.35','-110 -110 350 220',mark('GOOGLE REVIEWS','5.0','HO CHI MINH CITY','#1c91a2'));D('#danh-gia .stk','','left:-160px;bottom:-190px;width:760px;opacity:.9','-450 -320 900 640',topo('#e6b32e40'));
 
 for(const x of ['left','right'])Pic('.num','w spin',x+':-90px;top:50%;width:460px;height:auto;translate:0 -50%;opacity:.5','trong-dong-nhat',400,400);
 
-D('#hoi','w','left:3%;bottom:130px;width:270px;rotate:-9deg;opacity:.7','-135 -67 270 134',visa('QUESTIONS?','don’t be shy','#0f7383'));
+D('#hoi','w','left:3%;bottom:130px;width:270px;rotate:-9deg;opacity:.7','-135 -67 270 134',visa('QUESTIONS?','don’t be shy','#1c91a2'));
 
 Pic('#dang-ky','city','','chan-troi-sai-gon',1600,250);
 D('#dang-ky','drift w','left:2%;top:34%;width:190px','0 0 160 80',cloud('#ffffff80'));
@@ -137,7 +137,7 @@ if(!calm){
   const kb=document.querySelector('.kb').cloneNode(true),em=kb.querySelector('em');kb.setAttribute('aria-hidden','true');I.append(kb);
   let W=0,w=0,d=0,K=1,T=0,pt=0,x=0,q=0,no=-1,e=0,rong=0;const CHO=70;
   const set=()=>{rong=innerWidth;const m=rong<=900,g=m?16:28,day=m?70:0;S.classList.remove('co-ghim');S.style.height='';v.classList.add('ghim');v.scrollLeft=0;kb.hidden=false;w=m?Math.min(rong*.68,280):310;v.style.setProperty('--g',g+'px');v.style.setProperty('--w',w+'px');v.style.setProperty('--ca',w+'px');v.classList.remove('luot');
-   const con=innerHeight-64-day-20;S.classList.remove('gon');const w0=w;let h=I.offsetHeight,a=w;if(h-con>w*.3){S.classList.add('gon');h=I.offsetHeight}for(let i=0;i<4&&h>con;i++){a=Math.max(118,a-(h-con));w=Math.min(w0,Math.max(m?200:190,a/.72));v.style.setProperty('--w',w+'px');v.style.setProperty('--ca',a+'px');h=I.offsetHeight}
+   const con=innerHeight-64-day-20;S.classList.remove('gon');const w0=w;let h=I.offsetHeight,a=w;if(h-con>w*.3){S.classList.add('gon');h=I.offsetHeight}for(let i=0;i<4&&h>con;i++){a=Math.max(118,a-(h-con));w=Math.min(w0,Math.max(m?200:190,a/.86));v.style.setProperty('--w',w+'px');v.style.setProperty('--ca',a+'px');h=I.offsetHeight}
    W=w+g;d=n*W-g-I.clientWidth;K=m?.5:.8;T=0;
    if(h>con+2||d<24){d=0;kb.hidden=true;t.style.transform='';if(h>con+2){v.classList.remove('ghim');v.classList.add('luot');S.classList.remove('gon');v.style.setProperty('--w',(w=w0)+'px');for(const f of A)f.style.transform=f.style.opacity='';e=1}return}
    T=64+Math.max(10,(innerHeight-64-day-h)/2);const c=getComputedStyle(S);pt=parseFloat(c.paddingTop);S.style.setProperty('--T',T+'px');S.style.height=pt+h+d*K+CHO*2+parseFloat(c.paddingBottom)+'px';S.classList.add('co-ghim')};

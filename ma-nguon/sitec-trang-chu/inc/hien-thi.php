@@ -38,6 +38,13 @@ class STC_Hien_Thi {
 		$v=preg_replace('/ (?=\d+[?!.,:]*(?:\s|$))/u',"\u{00A0}",$v); /* số không rớt xuống dòng một mình */
 		return preg_replace('/\R/u',' <br>',$v);
 	}
+	/** Ảnh chân dung: khuôn mặt mọi người cùng cỡ, cùng chỗ. Chưa có ảnh thì hiện chữ cái đầu của tên. */
+	public function chan_dung($x,$t){
+		$v=$x['anh']; $m=$v===''?null:STC_Mat::cua($v);
+		if(!$m){ $n=preg_split('/\s+/u',trim($x['ten'])); $c=mb_substr((string)$n[0],0,1).(count($n)>1?mb_substr((string)end($n),0,1):''); return '<div class="mtg mt0" aria-hidden="true"><b>'.esc_html(mb_strtoupper($c)).'</b></div>'; }
+		$ms=$m['mat'][2]??0; $gan=$ms*max(1,$m['tl'])>.6; $alt=esc_attr($x['ten'].', '.$x['vai']);
+		return '<div class="mtg'.($gan?' gan':'').'" style="'.STC_Mat::kieu($v).';--T:'.$t.'"><img class="ng" '.self::bo($v,(int)ceil(310*max(1,$ms?$t/$ms:1)).'px').' alt="'.$alt.'" loading="lazy"></div>';
+	}
 	/** Thumbnail khoá học: bảng nỗi lo, trình độ đầu vào, ba việc làm được. Ba khoá chung một bố cục. */
 	public function thumb($k,$i){
 		$t=preg_split('/\R/u',trim($k['insight']),2); $h='<div class="tm tm'.($i+1).'"><i class="tia"></i><p class="ti">';

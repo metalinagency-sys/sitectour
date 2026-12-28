@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sitec Trang Chủ
  * Description: Trang chủ Sitec Tiếng Anh Dẫn Tour, kèm phần quản trị để sửa chữ, ảnh, khoá học, video, đánh giá và hỏi đáp mà không cần đụng tới code.
- * Version: 1.8.0
+ * Version: 1.8.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Sitec
@@ -12,7 +12,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('STC_BAN','1.8.0');
+define('STC_BAN','1.8.1');
 define('STC_THU_MUC',plugin_dir_path(__FILE__));
 define('STC_URL',plugin_dir_url(__FILE__));
 define('STC_MAU','sitec-trang-chu');
@@ -22,6 +22,7 @@ require STC_THU_MUC.'inc/hien-thi.php';
 require STC_THU_MUC.'inc/bai-viet.php';
 require STC_THU_MUC.'inc/trang-con.php';
 require STC_THU_MUC.'inc/anh-wp.php';
+require STC_THU_MUC.'inc/nhan-mat.php';
 require STC_THU_MUC.'inc/bao-ve.php';
 require STC_THU_MUC.'inc/phieu.php';
 require STC_THU_MUC.'inc/cap-nhat.php';

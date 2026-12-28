@@ -57,7 +57,7 @@ class STC_Anh {
 add_action('init',function(){ if(!wp_next_scheduled('stc_nhap_anh')&&!get_option('stc_anh_dai_dien')) wp_schedule_single_event(time()+20,'stc_nhap_anh'); });
 add_action('stc_nhap_anh',function(){ if(STC_Anh::nhap(4)) wp_schedule_single_event(time()+30,'stc_nhap_anh'); });
 // Máy chủ tắt lịch chạy nền thì mỗi lần người quản trị mở trang quản trị sẽ đưa thêm vài ảnh.
-add_action('admin_init',function(){ if(!wp_doing_ajax()&&!get_option('stc_anh_dai_dien')&&current_user_can('manage_options')) STC_Anh::nhap(3); });
+add_action('admin_init',function(){ if(!wp_doing_ajax()&&!get_option('stc_anh_dai_dien')&&current_user_can('manage_options')) STC_Anh::nhap(8); });
 // Hiện ô Ảnh đại diện trong màn hình sửa trang.
 add_action('init',function(){ add_post_type_support('page','thumbnail'); },20);
 add_action('after_setup_theme',function(){ if(!current_theme_supports('post-thumbnails')) add_theme_support('post-thumbnails'); },99);
