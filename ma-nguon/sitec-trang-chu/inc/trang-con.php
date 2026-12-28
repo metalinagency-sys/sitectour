@@ -40,29 +40,42 @@ class STC_Con {
 	private static function khop($d,$ten){
 		$t=sanitize_title($ten); if($t==='') return 0;
 		foreach($d['khoa']['ds'] as $i=>$k) foreach(['ten_menu','ten_ngan'] as $o) if(sanitize_title($k[$o])===$t) return $i+1;
-		return strpos($t,'guide')!==false?3:(strpos($t,'dan-tour')!==false?2:(preg_match('~co-ban|mat-goc~',$t)?1:0));
+		return strpos($t,'guide')!==false?3:(preg_match('~dan-tour|(^|-)tg(-|$)|20-tour~',$t)?2:(preg_match('~co-ban|mat-goc~',$t)?1:0));
 	}
-	/** Lớp đang tuyển trong hệ thống quản lý. Chỉ đọc mã lớp, tên khoá, ngày, giờ, còn chỗ hay không; không đụng học viên hay học phí. */
+	/** Chỉ nhận địa chỉ thật (có số nhà và tên đường); "P.202" hay "Phòng A" thì khách bên ngoài không hiểu. */
+	private static function dia_chi($v){ $v=trim((string)$v); return mb_strlen($v)>=9&&preg_match('~\d+[A-Za-z]?(/\d+)*\s+\p{L}{2,}~u',$v)?$v:''; }
+	/** Nơi học của lớp: online, địa chỉ riêng của buổi đầu, nơi đặt phòng, hoặc ô phòng nếu ghi địa chỉ. Không có thì trống, trang sẽ lấy địa chỉ trung tâm. */
+	private static function noi_hoc($c){
+		$m=(string)($c['mode']??''); if($m==='on') return 'Học online';
+		$st=(array)($c['stimes']??[]); $x=(array)($st[0]??($st['0']??[])); $n=self::dia_chi($x['place']??'');
+		if($n===''){ $b=Sitec_Store::get('roombook',$c['id'].'_0'); $r=is_array($b)&&!empty($b['room'])?Sitec_Store::get('rooms',(string)$b['room']):null; if(is_array($r)&&($r['kind']??'')!=='zoom') $n=self::dia_chi($r['place']??''); }
+		return ($n!==''?$n:self::dia_chi($c['room']??'')).($m==='mix'?'|mix':'');
+	}
+	/** Lớp đang tuyển trong hệ thống quản lý. Chỉ đọc mã lớp, tên khoá, ngày, giờ, số buổi, nơi học, còn chỗ hay không; không đụng học viên hay học phí. */
 	private static function he_thong($d){
 		if(!function_exists('sitec99_classes_open')) return [];
 		$ds=get_transient('stc_lich');
 		if(!is_array($ds)){ $ds=[];
-			try{ foreach((array)sitec99_classes_open() as $c) $ds[]=['ma'=>(string)$c['code'],'ten'=>(string)$c['course'],'iso'=>(string)$c['start'],'gio'=>trim((string)$c['sched']),'cho'=>$c['left']<1?'du':($c['left']<=5?'sap':'nhan')]; }
+			try{ foreach((array)sitec99_classes_open() as $c){ $l=Sitec_Store::get('classes',(string)$c['id']); $l=is_array($l)?['id'=>$c['id']]+$l:['id'=>$c['id']]; $ds[]=['buoi'=>max(0,(int)($l['count']??8)),'noi'=>self::noi_hoc($l),'ma'=>(string)$c['code'],'ten'=>(string)$c['course'],'iso'=>(string)$c['start'],'gio'=>trim((string)$c['sched']),'cho'=>$c['left']<1?'du':($c['left']<=5?'sap':'nhan')]; } }
 			catch(\Throwable $e){ error_log('Sitec lich: '.$e->getMessage()); $ds=[]; }
-			set_transient('stc_lich',$ds,10*MINUTE_IN_SECONDS);
+			set_transient('stc_lich',$ds,MINUTE_IN_SECONDS);
 		}
 		$an=array_map('strtoupper',$d['khai_giang']['an_lop']); $ra=[];
 		foreach($ds as $x){
 			if(in_array(strtoupper($x['ma']),$an,true)) continue; $k=self::khop($d,$x['ten']);
 			$gio=preg_replace_callback('~^(?:(?:T[2-7]|CN)(?:-|\s+|$))+~',function($m){ preg_match_all('~T([2-7])|CN~',$m[0],$t); $so=array_filter($t[1],'strlen'); return implode(', ',array_filter([$so?'Thứ '.implode(', ',$so):'',in_array('CN',$t[0],true)?'Chủ nhật':''])).' · '; },$x['gio']);
-			$ra[]=['iso'=>$x['iso'],'ngay'=>date('d/m/Y',strtotime($x['iso'])),'k'=>$k,'ten'=>$k?$d['khoa']['ds'][$k-1]['ten_menu']:($x['ten']!==''?$x['ten']:'Lớp mới'),'gio'=>rtrim($gio,' ·'),'noi'=>'','cho'=>$x['cho']];
+			$ra[]=['iso'=>$x['iso'],'ngay'=>date('d/m/Y',strtotime($x['iso'])),'k'=>$k,'ten'=>$k?$d['khoa']['ds'][$k-1]['ten_menu']:($x['ten']!==''?$x['ten']:'Lớp mới'),'gio'=>rtrim($gio,' ·'),'buoi'=>self::so_buoi($x['buoi'],$k,$d),'noi'=>$x['noi'],'cho'=>$x['cho']];
 		}
 		return $ra;
 	}
+	/** Khoá dẫn tour 8 buổi là phần lý thuyết, ghi rõ kèm số buổi tour để khách khỏi hiểu nhầm. */
+	private static function so_buoi($n,$k,$d){ return $n<1?'':($k===2&&$n===8?'8 buổi lý thuyết + '.(int)$d['lich']['so_buoi'].' buổi tour':$n.' buổi'); }
 	/** Các đợt khai giảng còn hiệu lực, gần nhất đứng trước. Ngày viết dạng 05/01/2027 mà đã qua thì tự ẩn. */
 	public static function lich($d){
 		$nay=wp_date('Y-m-d'); $kg=$d['khai_giang']; $ra=$kg['nguon']==='tay'?[]:self::he_thong($d);
-		foreach($kg['ds'] as $x) if($x['ngay']!=='') $ra[]=['iso'=>self::ngay($x['ngay']),'ngay'=>$x['ngay'],'k'=>(int)$x['khoa'],'ten'=>$d['khoa']['ds'][(int)$x['khoa']-1]['ten_menu'],'gio'=>$x['gio'],'noi'=>$x['noi'],'cho'=>$x['cho']];
+		foreach($kg['ds'] as $x) if($x['ngay']!=='') $ra[]=['iso'=>self::ngay($x['ngay']),'ngay'=>$x['ngay'],'k'=>(int)$x['khoa'],'ten'=>$d['khoa']['ds'][(int)$x['khoa']-1]['ten_menu'],'gio'=>$x['gio'],'buoi'=>ctype_digit($x['buoi'])?self::so_buoi((int)$x['buoi'],(int)$x['khoa'],$d):$x['buoi'],'noi'=>$x['noi'],'cho'=>$x['cho']];
+		$tt=implode(', ',array_filter([$d['chung']['dia_chi'],$d['chung']['thanh_pho']],'strlen'));
+		foreach($ra as $i=>$x){ $mix=substr($x['noi'],-4)==='|mix'; $n=$mix?substr($x['noi'],0,-4):$x['noi']; $ra[$i]['noi']=($n!==''?$n:$tt).($mix?', có buổi online':''); }
 		$ra=array_values(array_filter($ra,function($x) use($nay){ return $x['iso']===''||$x['iso']>=$nay; }));
 		usort($ra,function($a,$b){ return strcmp($a['iso']?:'9999',$b['iso']?:'9999'); });
 		return $ra;
@@ -88,8 +101,8 @@ add_action('wp',function(){
 	$v=(string)get_query_var('stc_con'); $s=STC_Con::dang(); if($s===''&&$v==='') return; global $wp_query;
 	if($s===''||(in_array(STC_Con::TRANG[$s][0],STC_Noi_Dung::doc()['an'],true)&&!is_preview())){ $wp_query->set_404(); status_header(404); nocache_headers(); return; }
 	if($v!=='') status_header(200);
-	// Lịch tự đổi theo ngày và theo hệ thống quản lý nên bộ nhớ đệm chỉ giữ 15 phút.
-	if($s==='lich-khai-giang') do_action('litespeed_control_set_ttl',15*MINUTE_IN_SECONDS);
+	// Lịch đổi theo hệ thống quản lý nên trang này không lưu đệm, khách luôn thấy lịch mới.
+	if($s==='lich-khai-giang'){ do_action('litespeed_control_set_nocache','lich khai giang'); if(!headers_sent()) nocache_headers(); }
 });
 // Đổi đường dẫn của trang thì địa chỉ cũ tự chuyển qua địa chỉ mới.
 add_action('template_redirect',function(){

@@ -263,3 +263,4 @@ summary,.bt,.tl h3,.bn h3,.kg h3,.td summary h2,.sd0>p span{font-size:1.25rem}.b
 .kg h2{font-size:1.25rem}.kg h2 a{min-height:0!important}
 .kg .kt1,.kg .btn{grid-column:1/-1}
 .bkh article{grid-template-columns:104px minmax(0,1fr);gap:14px 18px;align-items:start}.bkh img{height:104px}.bkh h3{font-size:1.25rem}.bkh .btn{grid-column:1/-1}}
+.kd1{display:flex;gap:8px;align-items:flex-start}.kd1 svg{flex:none;width:18px;height:18px;margin-top:5px;fill:var(--brand)}
