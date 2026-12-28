@@ -263,6 +263,22 @@
     "hoc_vien": "I’m from Saigon! First time here?",
     "ten_ngan": "Giao tiếp cơ bản",
     "ten_menu": "Giao tiếp cơ bản",
+    "insight": "Ngại mở miệng?\n*Sợ nói sai?*",
+    "trinh_do": "A1–A2",
+    "ket_qua": [
+     {
+      "chu": "Chào hỏi",
+      "anh": "g1.webp"
+     },
+     {
+      "chu": "Hỏi đường",
+      "anh": "khoa2-noi-chuyen-voi-khach-o-cho.webp"
+     },
+     {
+      "chu": "Gọi món",
+      "anh": "w5.webp"
+     }
+    ],
     "mo_ta_menu": "Mất gốc, ngại mở miệng",
     "mo_ta_google": "Cho người mất gốc hoặc ngại mở miệng: phát âm, chào hỏi, hỏi đường, mua bán, gọi món. Lớp nhỏ, nói sai được sửa ngay.",
     "slide_tieu_de": "Vô lớp cơ bản, *bạn được gì?*",
@@ -291,7 +307,8 @@
       "ten": "Mở miệng trước, hay sau",
       "chu": "Bắt chuyện được với một người lạ là qua ải đầu tiên."
      }
-    ]
+    ],
+    "anh_thumb": "hoc-vien-giao-tiep-co-ban-thumbnail.webp"
    },
    {
     "ten": "Tiếng Anh *dẫn tour*",
@@ -307,6 +324,22 @@
     "hoc_vien": "The post office. Look up when we walk in!",
     "ten_ngan": "Tiếng Anh dẫn tour",
     "ten_menu": "Tiếng Anh dẫn tour",
+    "insight": "Có nền rồi mà\n*chưa dám nói?*",
+    "trinh_do": "A2+ đến B1",
+    "ket_qua": [
+     {
+      "chu": "Dẫn city tour",
+      "anh": "f1.webp"
+     },
+     {
+      "chu": "Dẫn food tour",
+      "anh": "khoa3-food-tour-sai-gon.webp"
+     },
+     {
+      "chu": "Kể chuyện phố",
+      "anh": "khoa2-dan-khach-xem-chung-cu.webp"
+     }
+    ],
     "mo_ta_menu": "Có nền A2+ đến B1",
     "mo_ta_google": "Cho người có nền khoảng A2+ đến B1: 8 buổi lý thuyết và 20 buổi tour với du khách nước ngoài ở Sài Gòn.",
     "slide_tieu_de": "Từ bảng trắng *ra vỉa hè*",
@@ -335,7 +368,8 @@
       "ten": "Sáng, chiều hay tối, tự chọn ca",
       "chu": "Bận đi làm ban ngày thì đi tour buổi tối."
      }
-    ]
+    ],
+    "anh_thumb": "khoa-tieng-anh-dan-tour-sai-gon.webp"
    },
    {
     "ten": "Tiếng Anh du lịch *cho tour guide*",
@@ -351,6 +385,22 @@
     "hoc_vien": "Ten minutes. Helmet on, let’s go!",
     "ten_ngan": "Tiếng Anh du lịch cho tour guide",
     "ten_menu": "Tiếng Anh cho tour guide",
+    "insight": "Khách hỏi khó,\n*bạn đứng hình?*",
+    "trinh_do": "B2+ trở lên",
+    "ket_qua": [
+     {
+      "chu": "Đón khách",
+      "anh": "w6.webp"
+     },
+     {
+      "chu": "Gỡ ca đi lạc",
+      "anh": "khoa3-tour-dem-sai-gon.webp"
+     },
+     {
+      "chu": "Đổi lịch gấp",
+      "anh": "khoa2-tour-ngay-mua.webp"
+     }
+    ],
     "mo_ta_menu": "Làm hoặc muốn vào nghề",
     "mo_ta_google": "Cho người đang làm hoặc muốn vào nghề du lịch: đón khách, nhận phòng, di chuyển, xử lý khách trễ giờ, đi lạc, đổi ý.",
     "slide_tieu_de": "Theo nghề du lịch, *khỏi bỡ ngỡ*",
@@ -379,7 +429,8 @@
       "ten": "Trời mưa cũng xoay được",
       "chu": "Khoác áo mưa vô, đổi kế hoạch, khách vẫn vui."
      }
-    ]
+    ],
+    "anh_thumb": "khoa-tieng-anh-du-lich-cho-tour-guide.webp"
    }
   ],
   "chu_thich": "Ảnh thật trong một buổi tour của Sitec"

@@ -21,6 +21,7 @@ require STC_THU_MUC.'inc/noi-dung.php';
 require STC_THU_MUC.'inc/hien-thi.php';
 require STC_THU_MUC.'inc/bai-viet.php';
 require STC_THU_MUC.'inc/trang-con.php';
+require STC_THU_MUC.'inc/anh-wp.php';
 require STC_THU_MUC.'inc/bao-ve.php';
 require STC_THU_MUC.'inc/phieu.php';
 require STC_THU_MUC.'inc/cap-nhat.php';

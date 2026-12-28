@@ -14,12 +14,13 @@ class STC_Hien_Thi {
 
 	public static function src($v,$co='large'){
 		if(is_int($v)||ctype_digit((string)$v)) return esc_url((string)wp_get_attachment_image_url((int)$v,$co));
+		if($v!==''&&($i=STC_Anh::id($v))) return esc_url((string)wp_get_attachment_image_url($i,'full'));
 		return $v===''?'':esc_url(self::goc_anh().$v);
 	}
 	/** src kèm bản ảnh nhỏ, trình duyệt tự chọn cỡ vừa với chỗ hiện. */
 	public static function bo($v,$co='(max-width:900px) 80vw,420px'){
 		static $nho; if($nho===null) $nho=json_decode(file_get_contents(STC_THU_MUC.'inc/anh-nho.json'),true)?:[];
-		$s='src="'.self::src($v).'"';
+		$s='src="'.self::src($v).'"'; if(!is_int($v)&&!ctype_digit((string)$v)&&$v!==''&&($i=STC_Anh::id($v))) $v=$i;
 		if(is_int($v)||ctype_digit((string)$v)) $r=(string)wp_get_attachment_image_srcset((int)$v,'large');
 		else { $w=self::kich_thuoc()[$v][0]??(preg_match('/^t[123]\\.webp$/',$v)?1500:0); $r=isset($nho[$v])&&$w?self::goc_anh().'nho/'.$v.' '.$nho[$v].'w, '.self::goc_anh().$v.' '.$w.'w':''; }
 		return $s.($r!==''?' srcset="'.esc_attr($r).'" sizes="'.esc_attr($co).'"':'');
@@ -36,6 +37,15 @@ class STC_Hien_Thi {
 		$v=preg_replace('/\*([^*]+)\*/u','<span class="hl"'.($kieu?' style="'.esc_attr($kieu).'"':'').'>$1</span>',esc_html($v));
 		$v=preg_replace('/ (?=\d+[?!.,:]*(?:\s|$))/u',"\u{00A0}",$v); /* số không rớt xuống dòng một mình */
 		return preg_replace('/\R/u',' <br>',$v);
+	}
+	/** Thumbnail khoá học: bảng nỗi lo, trình độ đầu vào, ba việc làm được. Ba khoá chung một bố cục. */
+	public function thumb($k,$i){
+		$t=preg_split('/\R/u',trim($k['insight']),2); $h='<div class="tm tm'.($i+1).'"><i class="tia"></i><p class="ti">';
+		foreach($t as $x) $h.='<span'.(strpos($x,'*')!==false?' class="to"':'').'>'.esc_html(str_replace('*','',$x)).' </span>'; $h.='</p>';
+		if($k['anh_thumb']!=='') $h.='<img class="ng" '.$this->anh($k['anh_thumb'],$k['mo_ta_anh']).' loading="lazy">';
+		if($k['trinh_do']!=='') $h.='<p class="td0"><small>Trình độ</small><b>'.preg_replace(['/\s*(đến|trở lên|từ)\s*/ui','/([+–-])/u'],['<i>$1</i>','<s>$1</s>'],esc_html($k['trinh_do'])).'</b></p>';
+		$q=''; foreach($k['ket_qua'] as $x) if($x['chu']!=='') $q.='<li>'.($x['anh']!==''?'<img '.self::bo($x['anh'],'160px').' alt="" loading="lazy">':'').'<b>'.esc_html($x['chu']).'</b></li>';
+		return $h.($q!==''?'<div class="tk"><p>Học xong làm được</p><ul>'.$q.'</ul></div>':'').'</div>';
 	}
 	public function dong($v){ return preg_replace('/\R/u','<br>',esc_html($v)); }
 	public function ds_dong($v){ return array_values(array_filter(array_map('trim',preg_split('/\R/u',$v)),'strlen')); }
@@ -125,7 +135,7 @@ class STC_Hien_Thi {
 		echo self::css();
 		if(!self::co_plugin_seo()){
 			echo '<title>'.esc_html($s['tieu_de'])."</title>\n".'<meta name="description" content="'.esc_attr($s['mo_ta']).'">'."\n";
-			echo '<meta property="og:type" content="website"><meta property="og:title" content="'.esc_attr($s['tieu_de']).'"><meta property="og:description" content="'.esc_attr($s['mo_ta']).'"><meta property="og:image" content="'.esc_url(self::goc_anh()).'chia-se-sitec.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'."\n";
+			echo '<meta property="og:type" content="website"><meta property="og:title" content="'.esc_attr($s['tieu_de']).'"><meta property="og:description" content="'.esc_attr($s['mo_ta']).'">'.STC_Anh::the_og().''."\n";
 		}
 		echo '<script type="application/ld+json">'.wp_json_encode($this->schema(),JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."</script>\n";
 	}
@@ -172,9 +182,4 @@ add_action('wp_enqueue_scripts',function(){
 add_action('wp',function(){ if(STC_Hien_Thi::cua_minh()){ remove_action('wp_enqueue_scripts','wp_enqueue_global_styles'); remove_action('wp_footer','wp_enqueue_global_styles',1); remove_action('wp_head','wp_print_font_faces',50); remove_action('wp_enqueue_scripts','wp_enqueue_global_styles_custom_css'); remove_action('wp_head','print_emoji_detection_script',7); remove_action('wp_print_styles','print_emoji_styles'); } });
 add_action('wp_footer',function(){
 	if(STC_Hien_Thi::la_trang()&&current_user_can('edit_pages')) echo '<a class="sua-trang" href="'.esc_url(admin_url('admin.php?page=sitec-trang-chu')).'">'.(STC_Hien_Thi::xem_truoc()?'Đang xem trước, chưa lưu':'Sửa nội dung').'</a>';
-});
-
-// Rank Math chưa có ảnh đại diện thì dùng ảnh tour 1200×630, để chia sẻ Zalo, Facebook có hình.
-foreach(['facebook','twitter'] as $m) add_action("rank_math/opengraph/$m/add_additional_images",function($a){
-	if(STC_Hien_Thi::la_trang()&&is_object($a)&&method_exists($a,'has_images')&&method_exists($a,'add_image')&&!$a->has_images()) $a->add_image(STC_Hien_Thi::goc_anh().'chia-se-sitec.jpg');
 });

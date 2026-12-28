@@ -31,7 +31,7 @@ class STC_Bai {
 		list($w,$h)=STC_Hien_Thi::kich_thuoc()[$a];
 		return '<img '.STC_Hien_Thi::bo($a,$co).' alt="'.esc_attr(get_the_title($b)).'" width="'.(int)$w.'" height="'.(int)$h.'" '.($them?:'loading="lazy"').'>';
 	}
-	public static function url_anh($b){ if($u=get_the_post_thumbnail_url($b,'large')) return $u; $a=(string)get_post_meta($b->ID,'_stc_anh',true); return STC_Hien_Thi::goc_anh().(isset(STC_Hien_Thi::kich_thuoc()[$a])?$a:self::ANH[$b->ID%count(self::ANH)]); }
+	public static function url_anh($b){ if($u=get_the_post_thumbnail_url($b,'large')) return $u; $a=(string)get_post_meta($b->ID,'_stc_anh',true); return STC_Hien_Thi::src(isset(STC_Hien_Thi::kich_thuoc()[$a])?$a:self::ANH[$b->ID%count(self::ANH)]); }
 	public static function phut($b){ return max(1,(int)round(count(preg_split('/\s+/u',trim(wp_strip_all_tags($b->post_content))))/220)); }
 	public static function tom_tat($b,$n=26){ return wp_trim_words(has_excerpt($b)?$b->post_excerpt:wp_strip_all_tags(strip_shortcodes($b->post_content)),$n,'…'); }
 	/** Tên hiện dưới bài. Tài khoản còn để tên máy như "admin" thì ghi tên Sitec thay vì lộ tên đăng nhập. */
@@ -57,7 +57,7 @@ class STC_Bai {
 		echo STC_Hien_Thi::css();
 		if(!STC_Hien_Thi::co_plugin_seo()){
 			$t=$tc?$tc['tua']:($b?get_the_title($b).' | Sitec':'Bài viết tiếng Anh dẫn tour | Sitec'); $m=$tc?$tc['mo_ta']:($b?self::tom_tat($b,28):$f->d['bai_viet']['mo_ta']);
-			echo '<title>'.esc_html($t).'</title><meta name="description" content="'.esc_attr($m).'"><meta property="og:type" content="'.($b?'article':'website').'"><meta property="og:title" content="'.esc_attr($t).'"><meta property="og:description" content="'.esc_attr($m).'"><meta property="og:image" content="'.esc_url($b?self::url_anh($b):STC_Hien_Thi::goc_anh().'chia-se-sitec.jpg').'">'."\n";
+			echo '<title>'.esc_html($t).'</title><meta name="description" content="'.esc_attr($m).'"><meta property="og:type" content="'.($b?'article':'website').'"><meta property="og:title" content="'.esc_attr($t).'"><meta property="og:description" content="'.esc_attr($m).'">'.STC_Anh::the_og($b?self::url_anh($b):'').''."\n";
 			if(!$b) echo '<link rel="canonical" href="'.esc_url($tc?$tc['link']:self::link(max(1,(int)get_query_var('paged')))).'">'."\n";
 		}
 		$u=home_url('/'); $o=['@type'=>'EducationalOrganization','@id'=>$u.'#sitec','name'=>'Sitec Tiếng Anh Dẫn Tour','url'=>$u,'logo'=>['@type'=>'ImageObject','url'=>has_site_icon()?get_site_icon_url(512):STC_Hien_Thi::goc_anh().'logo-sitec.svg']];

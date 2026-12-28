@@ -41,6 +41,7 @@ return [
 		'anh'=>['anh','Ảnh','Đẹp nhất là ảnh PNG hoặc WebP đã tách nền.'],'mo_ta_anh'=>$ma,
 		'khach'=>['chu','Bong bóng: khách nói'],'hoc_vien'=>['chu','Bong bóng: học viên nói'],
 		'ten_ngan'=>['chu','Tên trong phiếu đăng ký'],'ten_menu'=>['chu','Tên trong menu'],'mo_ta_menu'=>['chu','Dòng nhỏ trong menu'],
+		'insight'=>['tieu_de','Thumbnail: nỗi lo của học viên','Hai dòng, mỗi dòng khoảng 14 chữ cái. Dòng trong dấu * là chữ lớn.'],'trinh_do'=>['chu','Thumbnail: trình độ đầu vào','Ghi ngắn, ví dụ A2+ đến B1.'],'anh_thumb'=>['anh','Thumbnail: ảnh người','Ảnh đã tách nền.'],'ket_qua'=>['ds','Thumbnail: học xong làm được gì','Ba ô nhỏ bên phải.','dung'=>3,'nhan'=>'chu','o'=>['chu'=>['chu','Làm được gì','Khoảng 14 chữ cái.'],'anh'=>['anh','Ảnh']]],
 		'mo_ta_google'=>['doan','Mô tả khoá cho Google','Không hiện trên trang.'],
 		'slide_tieu_de'=>['tieu_de','Tựa đề dải slide','Đứng yên khi slide chạy ngang. Bọc *sao* cụm cần tô màu.'],
 		'slide'=>['ds','Slide điểm nhấn của khoá','Chạy ngang khi khách kéo trang. Nên để 3 đến 5 slide.','nhan'=>'ten','it_nhat'=>1,'o'=>['anh'=>['anh','Ảnh vuông'],'mo_ta_anh'=>$ma,'ten'=>['chu','Điểm nhấn'],'chu'=>['doan','Một câu mô tả']]]]],

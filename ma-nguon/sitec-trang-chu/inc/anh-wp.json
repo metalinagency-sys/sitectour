@@ -1,0 +1,200 @@
+{
+ "chia_se": {
+  "chu": {
+   "tep": "chia-se/tieng-anh-dan-tour-sai-gon-sitec.jpg",
+   "ten": "tieng-anh-dan-tour-sai-gon-sitec",
+   "alt": "Sitec: học tiếng Anh bằng cách dẫn khách Tây, 20 buổi tour thật, test miễn phí"
+  },
+  "lich-khai-giang": {
+   "tep": "chia-se/lich-khai-giang-tieng-anh-dan-tour-sitec.jpg",
+   "ten": "lich-khai-giang-tieng-anh-dan-tour-sitec",
+   "alt": "Lịch khai giảng các lớp tiếng Anh dẫn tour ở Sitec"
+  },
+  "ve-sitec": {
+   "tep": "chia-se/ve-sitec-tieng-anh-dan-tour.jpg",
+   "ten": "ve-sitec-tieng-anh-dan-tour",
+   "alt": "Về Sitec, nơi dạy tiếng Anh dẫn tour ở Sài Gòn"
+  },
+  "tuyen-dung": {
+   "tep": "chia-se/tuyen-dung-sitec.jpg",
+   "ten": "tuyen-dung-sitec",
+   "alt": "Tuyển dụng nhân sự cho Sitec"
+  },
+  "lien-he": {
+   "tep": "chia-se/lien-he-sitec-59-cao-thang.jpg",
+   "ten": "lien-he-sitec-59-cao-thang",
+   "alt": "Liên hệ Sitec, 59 Cao Thắng, Phường Bàn Cờ, TP. HCM"
+  },
+  "bai-viet": {
+   "tep": "chia-se/bai-viet-tieng-anh-dan-tour.jpg",
+   "ten": "bai-viet-tieng-anh-dan-tour",
+   "alt": "Bài viết tiếng Anh dẫn tour của Sitec"
+  }
+ },
+ "anh": {
+  "hoc-vien-cho-khach-tay-xe-may-sai-gon.webp": {
+   "ten": "hoc-vien-sitec-cho-khach-tay-xe-may-sai-gon",
+   "alt": "Học viên Sitec chở khách nước ngoài bằng xe máy giữa phố Sài Gòn"
+  },
+  "hoc-vien-va-khach-tour-hem-sai-gon.webp": {
+   "ten": "hoc-vien-sitec-va-khach-tour-hem-sai-gon",
+   "alt": "Học viên và khách nước ngoài dang tay tạo dáng giữa hẻm chung cư cũ Sài Gòn"
+  },
+  "tour-ngay-mua-hoc-tieng-anh-sai-gon.webp": {
+   "ten": "tour-ngay-mua-hoc-tieng-anh-sai-gon",
+   "alt": "Nhóm học tiếng Anh dẫn tour mặc áo mưa nhiều màu, vẫn đi tour ngày mưa"
+  },
+  "khoa-tieng-anh-giao-tiep-co-ban-sitec.webp": {
+   "ten": "khoa-tieng-anh-giao-tiep-co-ban-sitec",
+   "alt": "Khoá tiếng Anh giao tiếp cơ bản: học viên Sitec ngồi cạnh khách nước ngoài, thả tim"
+  },
+  "khoa-tieng-anh-dan-tour-sai-gon.webp": {
+   "ten": "khoa-tieng-anh-dan-tour-sai-gon",
+   "alt": "Khoá tiếng Anh dẫn tour: nhóm học viên và khách dang tay cười giữa phố"
+  },
+  "khoa-tieng-anh-du-lich-cho-tour-guide.webp": {
+   "ten": "khoa-tieng-anh-cho-tour-guide-sitec",
+   "alt": "Khoá kỹ năng cho tour guide: học viên áo xanh chụp hình cùng khách đội nón bảo hiểm"
+  },
+  "nhom-hoc-vien-tieng-anh-sitec.webp": {
+   "ten": "nhom-hoc-vien-tieng-anh-dan-tour-sitec",
+   "alt": "Nhóm học viên Sitec và khách nước ngoài chụp hình chung"
+  },
+  "lop-tieng-anh-sitec-59-cao-thang.webp": {
+   "ten": "hoc-vien-sitec-va-khach-chup-hinh-chung",
+   "alt": "Học viên Sitec và khách đứng chào sau buổi tour"
+  },
+  "khoa1-lop-hoc-tieng-anh-sitec.webp": {
+   "ten": "lop-hoc-tieng-anh-giao-tiep-sitec",
+   "alt": "Lớp học tiếng Anh giao tiếp ở Sitec, thầy đứng giảng cạnh màn hình"
+  },
+  "khoa1-thay-giang-giao-tiep.webp": {
+   "ten": "thay-sitec-day-tieng-anh-giao-tiep",
+   "alt": "Thầy Sitec áo cam đang giảng tiếng Anh giao tiếp, học viên ngồi hai bên"
+  },
+  "khoa1-hoc-vien-lop-sitec.webp": {
+   "ten": "hoc-vien-lop-tieng-anh-sitec",
+   "alt": "Học viên một lớp tiếng Anh Sitec chụp hình chung trong phòng học"
+  },
+  "khoa1-tu-tin-noi-tieng-anh.webp": {
+   "ten": "hoc-vien-va-khach-nuoc-ngoai-chum-dau-cuoi",
+   "alt": "Học viên Sitec và khách nước ngoài chụm đầu cười"
+  },
+  "khoa2-lop-tieng-anh-du-lich.webp": {
+   "ten": "lop-tieng-anh-du-lich-cho-tour-guide",
+   "alt": "Thầy Sitec đi giữa lớp tiếng Anh du lịch, học viên giơ tay trả lời"
+  },
+  "khoa2-noi-chuyen-voi-khach-o-cho.webp": {
+   "ten": "hoc-vien-noi-tieng-anh-voi-khach-truoc-cho",
+   "alt": "Học viên áo xanh nói tiếng Anh với hai vị khách trước chợ"
+  },
+  "khoa2-dan-khach-xem-chung-cu.webp": {
+   "ten": "dan-khach-xem-chung-cu-cu-sai-gon",
+   "alt": "Học viên cùng hai vị khách nhìn xuống khu chung cư cũ Sài Gòn"
+  },
+  "khoa2-tour-ngay-mua.webp": {
+   "ten": "hoc-vien-sitec-di-tour-ngay-mua",
+   "alt": "Học viên Sitec mặc áo mưa nhiều màu, cười và giơ hai ngón tay"
+  },
+  "khoa3-lop-ly-thuyet-dan-tour.webp": {
+   "ten": "lop-ly-thuyet-tieng-anh-dan-tour",
+   "alt": "Thầy Sitec giảng lý thuyết dẫn tour bên màn hình có bản đồ"
+  },
+  "khoa3-doan-khach-nuoc-ngoai.webp": {
+   "ten": "hoc-vien-sitec-va-doan-khach-nuoc-ngoai",
+   "alt": "Học viên Sitec và đoàn khách nước ngoài chụp hình dưới bóng cây"
+  },
+  "khoa3-food-tour-sai-gon.webp": {
+   "ten": "hoc-vien-ta-mon-an-food-tour-sai-gon",
+   "alt": "Học viên áo xanh ngồi ở bàn ăn, tả món cho khách trong food tour"
+  },
+  "khoa3-tour-dem-sai-gon.webp": {
+   "ten": "tour-dem-trong-hem-sai-gon",
+   "alt": "Học viên áo xanh nói chuyện với hai vị khách trong hẻm buổi tối"
+  },
+  "f0.webp": {
+   "ten": "hoc-vien-sitec-di-tour-nha-tho-duc-ba",
+   "alt": "Nhóm học viên Sitec đi tour ở Nhà thờ Đức Bà Sài Gòn"
+  },
+  "f1.webp": {
+   "ten": "hoc-vien-sitec-di-tour-buu-dien-thanh-pho",
+   "alt": "Nhóm học viên Sitec đi tour trong Bưu điện Thành phố"
+  },
+  "f2.webp": {
+   "ten": "hoc-vien-sitec-di-tour-trong-hem-sai-gon",
+   "alt": "Học viên Sitec và khách đi tour trong hẻm Sài Gòn"
+  },
+  "f3.webp": {
+   "ten": "hoc-vien-sitec-tuong-bo-tat-quang-duc",
+   "alt": "Học viên Sitec và khách ở tượng Bồ tát Quảng Đức"
+  },
+  "f4.webp": {
+   "ten": "hoc-vien-sitec-ngoi-via-he-voi-khach",
+   "alt": "Học viên Sitec ngồi vỉa hè buổi tối cùng khách nước ngoài"
+  },
+  "f5.webp": {
+   "ten": "hoc-vien-sitec-va-khach-dang-tay-giua-pho",
+   "alt": "Học viên Sitec và khách dang tay tạo dáng giữa phố"
+  },
+  "g0.webp": {
+   "ten": "thay-sitec-dung-lop-tieng-anh",
+   "alt": "Thầy Sitec đứng lớp tiếng Anh"
+  },
+  "g1.webp": {
+   "ten": "hoc-vien-sitec-chup-hinh-cung-khach-tay",
+   "alt": "Học viên Sitec chụp hình cùng nhóm khách nước ngoài"
+  },
+  "g2.webp": {
+   "ten": "di-xe-may-cung-khach-tay-o-sai-gon",
+   "alt": "Học viên và khách nước ngoài đi xe máy giữa dòng xe Sài Gòn"
+  },
+  "g3.webp": {
+   "ten": "nhom-tour-ngoi-ghe-nhua-via-he-sai-gon",
+   "alt": "Nhóm tour ngồi ghế nhựa vỉa hè Sài Gòn, vừa ăn vừa nói tiếng Anh"
+  },
+  "w0.webp": {
+   "ten": "nhom-tour-mac-ao-mua-sai-gon",
+   "alt": "Nhóm tour mặc áo mưa nhiều màu ở Sài Gòn"
+  },
+  "w1.webp": {
+   "ten": "nhom-sitec-chup-hinh-ghe-nhua",
+   "alt": "Nhóm Sitec chụp hình vui bên hàng ghế nhựa"
+  },
+  "w2.webp": {
+   "ten": "nhom-sitec-tour-dem-xe-may",
+   "alt": "Nhóm đông mặc áo xanh trong buổi tour đêm Sài Gòn"
+  },
+  "w3.webp": {
+   "ten": "food-tour-cung-khach-nuoc-ngoai",
+   "alt": "Ăn tối cùng khách nước ngoài trong buổi food tour"
+  },
+  "w4.webp": {
+   "ten": "hoc-vien-sitec-selfie-voi-khach",
+   "alt": "Học viên Sitec chụp selfie với khách nước ngoài"
+  },
+  "w5.webp": {
+   "ten": "khach-nuoc-ngoai-an-mon-viet-food-tour",
+   "alt": "Khách nước ngoài ăn món Việt trong buổi food tour"
+  },
+  "w6.webp": {
+   "ten": "nhom-khach-tour-buoi-toi-sai-gon",
+   "alt": "Nhóm khách chụp hình sau buổi tour tối ở Sài Gòn"
+  },
+  "w7.webp": {
+   "ten": "ngoi-via-he-noi-tieng-anh-buoi-toi",
+   "alt": "Ngồi vỉa hè nói tiếng Anh với khách buổi tối"
+  },
+  "w8.webp": {
+   "ten": "hoc-vien-va-khach-tha-tim",
+   "alt": "Học viên Sitec và khách nước ngoài cùng thả tim"
+  },
+  "w9.webp": {
+   "ten": "nhom-tour-an-via-he-sai-gon",
+   "alt": "Nhóm tour ăn vỉa hè Sài Gòn cùng nhau"
+  },
+  "hoc-vien-giao-tiep-co-ban-thumbnail.webp": {
+   "ten": "hoc-vien-khoa-giao-tiep-co-ban-sitec",
+   "alt": "Hai học viên khoá tiếng Anh giao tiếp cơ bản ở Sitec cười và thả tim"
+  }
+ }
+}
