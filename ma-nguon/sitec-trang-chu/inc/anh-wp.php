@@ -64,7 +64,7 @@ add_action('after_setup_theme',function(){ if(!current_theme_supports('post-thum
 
 // Trang nào chưa có ảnh thì link gửi đi vẫn có hình.
 foreach(['facebook','twitter'] as $m) add_action("rank_math/opengraph/$m/add_additional_images",function($a){
-	if(is_object($a)&&method_exists($a,'has_images')&&method_exists($a,'add_image')&&!$a->has_images()) $a->add_image(is_singular('post')&&STC_Bai::la_bai()?STC_Bai::url_anh(get_post()):STC_Anh::chia_se()[0]);
+	if(is_object($a)&&method_exists($a,'has_images')&&method_exists($a,'add_image')&&!$a->has_images()) $a->add_image(is_singular('post')&&STC_Bai::la_bai()?STC_Bai::url_anh(get_post()):((STC_Ho_So::thong_tin(STC_Ho_So::dang())['anh']??'')?:STC_Anh::chia_se()[0]));
 });
 
 /** Ảnh trong trang chủ và trang lịch không nằm trong nội dung bài, nên khai thêm vào sơ đồ trang cho Google Ảnh. */

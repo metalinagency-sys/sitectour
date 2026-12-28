@@ -45,6 +45,11 @@ class STC_Hien_Thi {
 		$ms=$m['mat'][2]??0; $gan=$ms*max(1,$m['tl'])>.6; $alt=esc_attr($x['ten'].', '.$x['vai']);
 		return '<div class="mtg'.($gan?' gan':'').'" style="'.STC_Mat::kieu($v).';--T:'.$t.'"><img class="ng" '.self::bo($v,(int)ceil(310*max(1,$ms?$t/$ms:1)).'px').' alt="'.$alt.'" loading="lazy"></div>';
 	}
+	/** Thẻ một thành viên: ảnh, chức vụ, tên dẫn về trang tác giả, mô tả ngắn, mạng xã hội. */
+	public function the_nguoi($x,$t,$de='h3'){
+		$u=STC_Ho_So::link($x['ten']); $n=esc_html($x['ten']);
+		return '<article>'.$this->chan_dung($x,$t).'<'.$de.'>'.($u!==''?'<a class="tn" href="'.esc_url($u).'">'.$n.'</a>':$n).'</'.$de.'><p class="vt">'.esc_html($x['vai']).'</p>'.($x['gioi_thieu']!==''?'<p>'.$this->dong($x['gioi_thieu']).'</p>':'').STC_Ho_So::hang($x).'</article>';
+	}
 	/** Thumbnail khoá học: bảng nỗi lo, trình độ đầu vào, ba việc làm được. Ba khoá chung một bố cục. */
 	public function thumb($k,$i){
 		$t=preg_split('/\R/u',trim($k['insight']),2); $h='<div class="tm tm'.($i+1).'"><i class="tia"></i><p class="ti">';
@@ -104,7 +109,8 @@ class STC_Hien_Thi {
 		$g=[]; $nd=in_array('nguoi_day',$an,true)?[]:$d['nguoi_day']['ds'];
 		foreach($nd as $i=>$x){ if($x['ten']===''||0===strpos($x['ten'],'Tên nhân sự')) continue; // tên mẫu thì không khai với Google
 			$n=['@type'=>'Person','@id'=>$u.'#nguoi-day-'.($i+1),'name'=>$x['ten'],'jobTitle'=>$x['vai'],'description'=>$x['gioi_thieu'],'worksFor'=>$id('sitec')];
-			if($x['anh']!=='') $n['image']=self::src($x['anh']); if($x['link']!=='') $n['sameAs']=$x['link'];
+			if($p2=STC_Ho_So::person($x)){ $g[]=$p2; $to['employee'][]=['@id'=>$p2['@id']]; continue; }
+			if($x['anh']!=='') $n['image']=self::src($x['anh']); if($s=STC_Ho_So::mxh($x)) $n['sameAs']=array_values($s);
 			$g[]=array_filter($n); $to['employee'][]=$id('nguoi-day-'.($i+1)); }
 		array_unshift($g,$to);
 		$t=['@type'=>'WebPage','@id'=>$u.'#trang','url'=>$u,'name'=>$d['seo']['tieu_de'],'description'=>$d['seo']['mo_ta'],'inLanguage'=>'vi','about'=>$id('sitec'),'publisher'=>$id('sitec'),'isPartOf'=>['@type'=>'WebSite','@id'=>$u.'#web','url'=>$u,'name'=>'Sitec Tiếng Anh Dẫn Tour','inLanguage'=>'vi','publisher'=>$id('sitec')],'primaryImageOfPage'=>['@type'=>'ImageObject','url'=>self::goc_anh().'chia-se-sitec.jpg','width'=>1200,'height'=>630]];
@@ -152,7 +158,7 @@ class STC_Hien_Thi {
 	public static function xem_truoc(){ return isset($_GET['stc_xem_truoc'])&&current_user_can('edit_pages'); }
 
 	/** Trang hiện tại có dùng mẫu này không. Địa chỉ ?sitec_page=… (đăng nhập học viên) luôn để nguyên cho hệ thống cũ. */
-	public static function cua_minh(){ return self::la_trang()||STC_Con::dang()!==''||STC_Bai::la_bai()||STC_Bai::la_ds(); }
+	public static function cua_minh(){ return self::la_trang()||STC_Con::dang()!==''||STC_Ho_So::dang()||STC_Bai::la_bai()||STC_Bai::la_ds(); }
 	public static function la_trang(){
 		return is_page()&&!isset($_GET['sitec_page'])&&!post_password_required()&&get_page_template_slug(get_queried_object_id())===STC_MAU;
 	}
@@ -176,7 +182,7 @@ add_action('wp_enqueue_scripts',function(){
 		foreach($bo as $b) if($s&&strpos($s,$b)===0) $k->dequeue($q);
 	}
 	// Kiểu chữ, màu của theme đè lên giao diện Sitec nên gỡ ở mọi trang của plugin; trang bài giữ kiểu của khối soạn thảo.
-	foreach(array_merge(['global-styles','classic-theme-styles'],STC_Bai::la_bai()||STC_Con::dang()!==''?[]:['wp-block-library']) as $q) wp_dequeue_style($q);
+	foreach(array_merge(['global-styles','classic-theme-styles'],STC_Bai::la_bai()||STC_Con::dang()!==''||STC_Ho_So::dang()?[]:['wp-block-library']) as $q) wp_dequeue_style($q);
 	$v=function($f){ return STC_BAN.'.'.filemtime(STC_THU_MUC.'assets/'.$f); };
 	// Bộ biểu tượng của trang quản trị, khách không dùng tới mà chặn trang hiện.
 	if(!is_user_logged_in()) wp_dequeue_style('dashicons');

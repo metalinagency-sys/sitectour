@@ -36,6 +36,7 @@ class STC_Bai {
 	public static function tom_tat($b,$n=26){ return wp_trim_words(has_excerpt($b)?$b->post_excerpt:wp_strip_all_tags(strip_shortcodes($b->post_content)),$n,'…'); }
 	/** Tên hiện dưới bài. Tài khoản còn để tên máy như "admin" thì ghi tên Sitec thay vì lộ tên đăng nhập. */
 	public static function tac_gia($b){
+		if($x=STC_Ho_So::cua_bai($b)) return ['ten'=>$x['ten'],'gioi_thieu'=>$x['gioi_thieu'],'nguoi'=>true,'x'=>$x,'link'=>STC_Ho_So::link($x['ten'])];
 		$u=get_userdata($b->post_author); $t=$u?trim($u->display_name):'';
 		$may=$t===''||strcasecmp($t,$u->user_login)===0||in_array(strtolower($t),['admin','administrator','sitec'],true);
 		return $may?['ten'=>'Sitec Tiếng Anh Dẫn Tour','gioi_thieu'=>'','nguoi'=>false]:['ten'=>$t,'gioi_thieu'=>trim((string)$u->description),'nguoi'=>true];
@@ -53,18 +54,21 @@ class STC_Bai {
 		return [$h,$ml];
 	}
 	public static function dau_trang($f,$b=null,$con=''){
-		$tc=$con?STC_Con::thong_tin($f,$con):null;
+		$hs=STC_Ho_So::dang(); $tc=$con?STC_Con::thong_tin($f,$con):STC_Ho_So::thong_tin($hs);
 		echo STC_Hien_Thi::css();
 		if(!STC_Hien_Thi::co_plugin_seo()){
 			$t=$tc?$tc['tua']:($b?get_the_title($b).' | Sitec':'Bài viết tiếng Anh dẫn tour | Sitec'); $m=$tc?$tc['mo_ta']:($b?self::tom_tat($b,28):$f->d['bai_viet']['mo_ta']);
-			echo '<title>'.esc_html($t).'</title><meta name="description" content="'.esc_attr($m).'"><meta property="og:type" content="'.($b?'article':'website').'"><meta property="og:title" content="'.esc_attr($t).'"><meta property="og:description" content="'.esc_attr($m).'">'.STC_Anh::the_og($b?self::url_anh($b):'').''."\n";
+			echo '<title>'.esc_html($t).'</title><meta name="description" content="'.esc_attr($m).'"><meta property="og:type" content="'.($b?'article':'website').'"><meta property="og:title" content="'.esc_attr($t).'"><meta property="og:description" content="'.esc_attr($m).'">'.STC_Anh::the_og($b?self::url_anh($b):($hs?$tc['anh']:'')).''."\n";
 			if(!$b) echo '<link rel="canonical" href="'.esc_url($tc?$tc['link']:self::link(max(1,(int)get_query_var('paged')))).'">'."\n";
 		}
 		$u=home_url('/'); $o=['@type'=>'EducationalOrganization','@id'=>$u.'#sitec','name'=>'Sitec Tiếng Anh Dẫn Tour','url'=>$u,'logo'=>['@type'=>'ImageObject','url'=>has_site_icon()?get_site_icon_url(512):STC_Hien_Thi::goc_anh().'logo-sitec.svg']];
 		$ds=[['Trang chủ',$u],$tc?[$tc['ten'],$tc['link']]:['Bài viết',self::link()]]; if($b) $ds[]=[get_the_title($b),get_permalink($b)];
+		if($hs&&$hs!==($gc=STC_Ho_So::goc())) array_splice($ds,1,0,[[get_the_title($gc),get_permalink($gc)]]);
 		$g=[['@type'=>'BreadcrumbList','itemListElement'=>array_map(function($x,$i){ return ['@type'=>'ListItem','position'=>$i+1,'name'=>$x[0],'item'=>$x[1]]; },$ds,array_keys($ds))]];
 		if($b){ $a=self::tac_gia($b);
-			$g[]=['@type'=>'BlogPosting','@id'=>get_permalink($b).'#bai','headline'=>get_the_title($b),'description'=>self::tom_tat($b,28),'image'=>self::url_anh($b),'datePublished'=>get_the_date('c',$b),'dateModified'=>get_the_modified_date('c',$b),'inLanguage'=>'vi','mainEntityOfPage'=>get_permalink($b),'author'=>$a['nguoi']?array_filter(['@type'=>'Person','name'=>$a['ten'],'description'=>$a['gioi_thieu'],'worksFor'=>['@id'=>$u.'#sitec']]):$o,'publisher'=>$o]; }
+			$g[]=['@type'=>'BlogPosting','@id'=>get_permalink($b).'#bai','headline'=>get_the_title($b),'description'=>self::tom_tat($b,28),'image'=>self::url_anh($b),'datePublished'=>get_the_date('c',$b),'dateModified'=>get_the_modified_date('c',$b),'inLanguage'=>'vi','mainEntityOfPage'=>get_permalink($b),'author'=>!empty($a['x'])?STC_Ho_So::person($a['x']):($a['nguoi']?array_filter(['@type'=>'Person','name'=>$a['ten'],'description'=>$a['gioi_thieu'],'worksFor'=>['@id'=>$u.'#sitec']]):$o),'publisher'=>$o]; }
+		// Trang tác giả: khai rõ đây là hồ sơ của ai, người đó làm ở đâu, có những kênh nào. Rank Math bản miễn phí không khai phần này.
+		if($hs&&($x=STC_Ho_So::nguoi($hs,$f->d))&&($p=STC_Ho_So::person($x))) echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@graph'=>[['@type'=>'ProfilePage','@id'=>$tc['link'].'#ho-so','url'=>$tc['link'],'name'=>$tc['tua'],'inLanguage'=>'vi','dateCreated'=>get_the_date('c',$hs),'dateModified'=>get_the_modified_date('c',$hs),'mainEntity'=>['@id'=>$p['@id']]],$p,$o]],JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."</script>\n";
 		// Rank Math đã tự khai bài viết và đường dẫn cho Google thì không khai lặp.
 		if(!STC_Hien_Thi::co_plugin_seo()) echo '<script type="application/ld+json">'.wp_json_encode(['@context'=>'https://schema.org','@graph'=>$g],JSON_HEX_TAG|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES)."</script>\n";
 	}

@@ -39,6 +39,8 @@ class STC_Noi_Dung {
 		// Từ khi có trang Tuyển dụng nhân sự nội bộ, câu "không tuyển dụng" gây hiểu nhầm nên đổi đúng cụm chữ đó.
 		if(isset($d['noi_truoc']['khong_y'])&&is_array($d['noi_truoc']['khong_y'])) $d['noi_truoc']['khong_y']=str_replace('Không tuyển dụng, không hứa việc làm','Không hứa việc làm sau khoá học',$d['noi_truoc']['khong_y']);
 		if(isset($d['hoi_dap']['ds'])&&is_array($d['hoi_dap']['ds'])) foreach($d['hoi_dap']['ds'] as $i=>$x) if(isset($x['dap'])) $d['hoi_dap']['ds'][$i]['dap']=str_replace('không tuyển dụng và không cấp bằng','không hứa việc làm và không cấp bằng',$x['dap']);
+		// Ô "Link hồ sơ" cũ chuyển qua đúng ô mạng xã hội.
+		if(isset($d['nguoi_day']['ds'])&&is_array($d['nguoi_day']['ds'])) foreach($d['nguoi_day']['ds'] as $i=>$x) if(!empty($x['link'])&&is_string($x['link'])&&preg_match('~//(?:[\w-]+\.)*(facebook|fb|instagram|linkedin|tiktok|x|twitter)\.com~i',$x['link'],$m)){ $k=['fb'=>'facebook','twitter'=>'x'][strtolower($m[1])]??strtolower($m[1]); if(empty($x[$k])) $d['nguoi_day']['ds'][$i][$k]=$x['link']; }
 		return $d;
 	}
 	private static function xep($d,$cu=false){
@@ -101,11 +103,12 @@ class STC_Noi_Dung {
 	}
 
 	public static function luu($v){
-		$cu=get_option(self::O); $ls=get_option(self::LS,[]);
+		$truoc=self::doc()['nguoi_day']['ds']; $cu=get_option(self::O); $ls=get_option(self::LS,[]);
 		if(is_array($cu)&&isset($cu['d'])) array_unshift($ls,$cu);
 		update_option(self::LS,array_slice($ls,0,self::GIU),false);
 		$moi=['ban'=>self::ban()+1,'thu_tu'=>self::THU_TU,'luc'=>time(),'ai'=>wp_get_current_user()->display_name,'d'=>self::loc($v)];
 		update_option(self::O,$moi,false);
+		do_action('stc_da_luu',$truoc);
 		self::xoa_cache();
 		return $moi;
 	}
@@ -126,6 +129,6 @@ add_action('admin_init',function(){
 	if((int)get_option('stc_nhan_su_mau')>=2||wp_doing_ajax()||!current_user_can('manage_options')) return;
 	update_option('stc_nhan_su_mau',2,false);
 	$d=STC_Noi_Dung::doc(); $n=count($d['nguoi_day']['ds']); if($n>1) return;
-	for($i=1;$i<=4-$n;$i++) $d['nguoi_day']['ds'][]=['ten'=>'Tên nhân sự '.($n+$i),'vai'=>'Hỗ trợ học viên','anh'=>"thanh-vien-$i.webp",'gioi_thieu'=>'','link'=>''];
+	for($i=1;$i<=4-$n;$i++) $d['nguoi_day']['ds'][]=['ten'=>'Tên nhân sự '.($n+$i),'vai'=>'Hỗ trợ học viên','anh'=>"thanh-vien-$i.webp",'gioi_thieu'=>''];
 	STC_Noi_Dung::luu($d);
 });
