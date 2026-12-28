@@ -237,3 +237,29 @@ summary,.bt,.tl h3,.bn h3,.kg h3,.td summary h2,.sd0>p span{font-size:1.25rem}.b
 #thanh-vien.gon .lead{margin-top:6px;line-height:1.45}#thanh-vien.gon .kb{height:44px}#thanh-vien.gon .kb img{width:42px;left:calc(var(--p,0)*(100% - 42px))}.gon .tv.ghim{padding-block:10px 8px}.gon .tv.ghim img,.gon .tv.ghim svg{margin-bottom:10px}
 @media (max-width:900px){#thanh-vien.gon h2{font-size:min(1.75rem,7.2vw);white-space:nowrap}#thanh-vien.gon h2 br{display:none}#thanh-vien:not(.gon) .kb{height:52px;}#thanh-vien .kb{margin-right:52px}.tv.ghim{margin-top:4px;padding-block:14px 18px}}
 .o-an{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#send[aria-busy]{opacity:.7;cursor:progress}#done p{margin:0 0 12px}
+
+/* Trang Lịch khai giảng */
+.kg article{grid-template-columns:96px minmax(0,1fr) 120px 180px;scroll-margin-top:90px}
+.kg article[hidden]{display:none}
+.kg .cm{height:104px;margin:0;box-shadow:none;border:2px solid var(--line)}
+.kg .cm small{font-size:1.0625rem;line-height:44px;padding-top:2px}.kg .cm b{font-size:2.625rem;line-height:1.2}
+.kg .kd{grid-column:1/3}
+.kg div p{font-size:1.0625rem}
+.lk{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.lk button{font:600 1rem/1.3 inherit;font-family:inherit;min-height:48px;padding:10px 20px;border-radius:24px;border:2px solid var(--deep);background:#fff;color:var(--deep);cursor:pointer}
+.lk button[aria-pressed=true]{background:var(--deep);color:#fff}
+.bkh article{display:grid;grid-template-columns:220px minmax(0,1fr) 180px;gap:18px 40px;align-items:center;padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.bkh article:last-child{border-bottom:1px solid var(--line)}
+.bkh img{display:block;width:100%;height:150px;object-fit:contain}
+.bkh h3{font-family:"Be Vietnam Pro",bvp-du,system-ui,sans-serif;font-weight:700;font-size:1.5rem;line-height:1.35;margin:0}
+.bkh p{margin:4px 0 0;font-weight:600;color:var(--deep)}
+.bkh ul{margin:10px 0 0;padding-left:20px;line-height:1.6}
+.bkh .btn{justify-content:center;text-align:center}
+#them .bn{max-width:760px}
+.dot{margin:0 0 4px;grid-column:1/-1}
+@media (max-width:900px){.kg article{grid-template-columns:82px minmax(0,1fr);gap:14px 18px;padding:20px;align-items:start}
+.kg .cm{width:82px;height:96px}.kg .cm small{font-size:0.9375rem}
+.kg article>div{grid-column:2;grid-row:1}.kg article>.kd{grid-column:1/-1}
+.kg h2{font-size:1.25rem}.kg h2 a{min-height:0!important}
+.kg .kt1,.kg .btn{grid-column:1/-1}
+.bkh article{grid-template-columns:104px minmax(0,1fr);gap:14px 18px;align-items:start}.bkh img{height:104px}.bkh h3{font-size:1.25rem}.bkh .btn{grid-column:1/-1}}

@@ -1047,7 +1047,13 @@
   "tieu_de": "Lịch *khai giảng*",
   "mo_ta": "Các lớp sắp mở tại Sitec. Chọn ngày hợp với bạn rồi để lại thông tin.",
   "ds": [],
-  "ghi_chu": "Bạn cần test đầu vào trước khi xếp lớp. Test miễn phí, khoảng 25 phút."
+  "ghi_chu": "Bạn cần test đầu vào trước khi xếp lớp. Test miễn phí, khoảng 25 phút.",
+  "nguon": "tu_dong",
+  "an_lop": [],
+  "cho_ten": "Lịch mới đang cập nhật",
+  "cho_chu": "Để lại số, Sitec xếp được lịch là báo bạn trước.",
+  "khoa_tieu_de": "Bạn chờ *khoá nào?*",
+  "buoc_tieu_de": "Từ giờ tới *ngày vô lớp*"
  },
  "tuyen_dung": {
   "tieu_de": "Về đội *cùng Sitec*",

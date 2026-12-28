@@ -268,24 +268,25 @@ await nghi();
 
 await nghi();
 /* ---------- Phiếu ---------- */
-const vals={};const fld=(id,l,t='text',x='')=>`<label for="${id}">${l}<input id="${id}" type="${t}" ${x}></label>`,sel=(id,l,o)=>`<label for="${id}">${l}<select id="${id}">${o.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
+const vals={};let dot='';try{const x=JSON.parse(sessionStorage.getItem('stc_dot'));sessionStorage.removeItem('stc_dot');if(x){vals.course=course=KH[x.k-1]||'';dot=String(x.dot||'')}}catch(_){}const fld=(id,l,t='text',x='')=>`<label for="${id}">${l}<input id="${id}" type="${t}" ${x}></label>`,sel=(id,l,o)=>`<label for="${id}">${l}<select id="${id}">${o.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`;
 const form=()=>{const en=mode===1;$('m0').setAttribute('aria-pressed',!en);$('m1').setAttribute('aria-pressed',en);$('ff').lang=en?'en':'vi';
  $('ff').innerHTML=en?fld('ename','Your name','text','required autocomplete="name"')+fld('ephone','WhatsApp or email','text','required')+sel('etour','What would you like to see?',['Downtown walk','Cholon and the alleys','Street food at night'])+fld('edate','Date in Saigon','date')+fld('enote','Group size, diet, anything else')
  :fld('name','Tên của bạn','text','required autocomplete="name"')+fld('phone','Số điện thoại hoặc Zalo','tel','required autocomplete="tel"')+sel('course','Khoá quan tâm',['Chưa rõ, cần tư vấn',...KH])+sel('test','Muốn test ở đâu',['Online','Tại '+window.SITEC.dia_chi])+sel('slot','Giờ rảnh trong ngày',['Sáng 8–11h','Chiều 13–17h','Tối 18–21h']);
+ if(!en&&dot)$('ff').insertAdjacentHTML('afterbegin',`<p class="dot">Bạn chọn đợt: <b>${esc(dot)}</b></p>`);
  $('send').textContent=en?'Send to Sitec':'Gửi đăng ký';$('fs').textContent=en?'We only use this to get in touch with you.':'Sitec nhận được ngay và liên hệ lại qua số này. Thông tin chỉ dùng để tư vấn cho bạn.';
  $('rl').textContent=en?window.SITEC.mo_ta_khach:window.SITEC.mo_ta_dk;
  if(!en&&course&&!vals.course)vals.course=course;$('ff').querySelectorAll('input,select').forEach(e=>{if(vals[e.id])e.value=vals[e.id]})};
 $('m0').onclick=()=>{mode=0;form()};$('m1').onclick=()=>{mode=1;form()};
 $('f').addEventListener('input',e=>{vals[e.target.id]=e.target.value;snap()});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a){vals.course=course=a.dataset.c;mode=0;$('done').hidden=true;$('f').hidden=false;form()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-c]');if(a){vals.course=course=a.dataset.c;dot='';mode=0;$('done').hidden=true;$('f').hidden=false;form()}});
 const bad=i=>{const en=mode===1,v=i.value.trim();if(i.required&&!v)return en?'Please fill this in.':i.id==='phone'?'Bạn cho Sitec xin số để hẹn lịch test nha.':'Bạn cho Sitec biết tên nha.';if(i.id==='phone'&&!/^(\+?84|0)\d{9}$/.test(v.replace(/[\s.()-]/g,'')))return'Số này chưa đúng. Ví dụ: 0912 345 678';return''};
 const mark=i=>{const m=bad(i);let e=$(i.id+'-e');if(m&&!e){e=document.createElement('p');e.id=i.id+'-e';e.className='er';i.closest('label').after(e)}if(e){e.textContent=m;e.hidden=!m}i.toggleAttribute('aria-invalid',!1);if(m){i.setAttribute('aria-invalid','true');i.setAttribute('aria-describedby',e.id)}else i.removeAttribute('aria-describedby');return!m};
 $('f').noValidate=true;$('f').addEventListener('input',e=>{if(e.target.hasAttribute('aria-invalid'))mark(e.target)});
 const luc=Date.now();let dang=false;
 $('f').addEventListener('submit',async e=>{e.preventDefault();if(dang)return;const ng=[...$('ff').querySelectorAll('input')].filter(i=>!mark(i));if(ng.length){ng[0].focus();return}
- const en=mode===1,T={...window.SITEC},v=i=>$(i)?$(i).value.trim():'',t=[...$('ff').querySelectorAll('label')].map(l=>[l.firstChild.textContent,l.lastElementChild.value]).filter(v=>v[1]).map(v=>v.join(': ')).join('\n'),nut=$('send'),cu=nut.textContent;T.dt=T.dt.replace(/ /g,'\u00A0');T.dt_qt=T.dt_qt.replace(/ /g,'\u00A0');
+ const en=mode===1,T={...window.SITEC},v=i=>$(i)?$(i).value.trim():'',t=[...$('ff').querySelectorAll('label')].map(l=>[l.firstChild.textContent,l.lastElementChild.value]).filter(v=>v[1]).map(v=>v.join(': ')).concat(!en&&dot?['Đợt khai giảng: '+dot]:[]).join('\n'),nut=$('send'),cu=nut.textContent;T.dt=T.dt.replace(/ /g,'\u00A0');T.dt_qt=T.dt_qt.replace(/ /g,'\u00A0');
  dang=true;nut.disabled=true;nut.setAttribute('aria-busy','true');nut.textContent=en?'Sending…':'Đang gửi…';
- const d=en?{loai:'khach',ten:v('ename'),lien_he:v('ephone'),tour:v('etour'),ngay:v('edate'),ghi_chu:v('enote')}:{ten:v('name'),lien_he:v('phone'),khoa:$('course').selectedIndex?v('course'):'',noi_test:v('test'),gio:v('slot')};
+ const d=en?{loai:'khach',ten:v('ename'),lien_he:v('ephone'),tour:v('etour'),ngay:v('edate'),ghi_chu:v('enote')}:{ten:v('name'),lien_he:v('phone'),khoa:$('course').selectedIndex?v('course'):'',noi_test:v('test'),gio:v('slot'),dot};
 d.web=v('web');d.giay=Math.round((Date.now()-luc)/1e3);let ok=false;
  if(T.phieu){const h=new AbortController,q=setTimeout(()=>h.abort(),15000);try{const r=await fetch(T.phieu,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:h.signal,credentials:'omit'});ok=r.ok&&(await r.json()).ok===true}catch(_){}clearTimeout(q)}
  dang=false;nut.disabled=false;nut.removeAttribute('aria-busy');nut.textContent=cu;

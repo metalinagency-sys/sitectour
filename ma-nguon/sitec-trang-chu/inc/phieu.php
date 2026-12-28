@@ -39,7 +39,7 @@ function stc_nhan_phieu(WP_REST_Request $r){
 
 	$khoa=$chu('khoa',120); $ghi=[];
 	if($khach) foreach(['tour'=>'Muốn đi','ngay'=>'Ngày ở Sài Gòn','ghi_chu'=>'Khách ghi'] as $k=>$n){ if(($v=$chu($k,200))!=='') $ghi[]=$n.': '.$v; }
-	else foreach(['noi_test'=>'Muốn test','gio'=>'Giờ rảnh'] as $k=>$n){ if(($v=$chu($k,120))!=='') $ghi[]=$n.': '.$v; }
+	else foreach(['dot'=>'Chọn đợt','noi_test'=>'Muốn test','gio'=>'Giờ rảnh'] as $k=>$n){ if(($v=$chu($k,120))!=='') $ghi[]=$n.': '.$v; }
 	$ke='Điền phiếu trên trang chủ'.($khach?' (khách nước ngoài muốn đi tour)':($khoa!==''?' · quan tâm '.$khoa:''));
 
 	try{

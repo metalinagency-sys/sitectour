@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sitec Trang Chủ
  * Description: Trang chủ Sitec Tiếng Anh Dẫn Tour, kèm phần quản trị để sửa chữ, ảnh, khoá học, video, đánh giá và hỏi đáp mà không cần đụng tới code.
- * Version: 1.6.8
+ * Version: 1.6.9
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Sitec
@@ -12,7 +12,7 @@
  */
 defined('ABSPATH') || exit;
 
-define('STC_BAN','1.6.8');
+define('STC_BAN','1.6.9');
 define('STC_THU_MUC',plugin_dir_path(__FILE__));
 define('STC_URL',plugin_dir_url(__FILE__));
 define('STC_MAU','sitec-trang-chu');
@@ -28,6 +28,7 @@ if(is_admin()) require STC_THU_MUC.'inc/quan-tri.php';
 
 /** Bật plugin: tạo sẵn một trang NHÁP dùng mẫu này. Trang chủ đang chạy không bị đổi. */
 register_activation_hook(__FILE__,function(){
+	STC_Con::tao(true); update_option('stc_trang_con_ban',1);
 	if(STC_Noi_Dung::id_trang()) return;
 	$id=wp_insert_post(['post_title'=>'Trang chủ Sitec (mới)','post_name'=>'trang-chu-sitec','post_type'=>'page','post_status'=>'draft','post_content'=>'']);
 	if($id && !is_wp_error($id)){ update_post_meta($id,'_wp_page_template',STC_MAU); update_option('stc_trang',$id,false);

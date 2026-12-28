@@ -48,6 +48,7 @@ class STC_Hien_Thi {
 		return function($k) use($d){
 			if(in_array($k,$d['an'],true)) return false;
 			if($k==='bai_viet') return STC_Bai::co_bai();
+			$t=STC_Noi_Dung::muc()[$k]['trang']??''; if($t!=='') return STC_Con::hien($t);
 			return !in_array($k,['nguoi_day','doi_tac'],true)||$d[$k]['ds'];
 		};
 	}
@@ -158,7 +159,7 @@ add_action('wp_enqueue_scripts',function(){
 		foreach($bo as $b) if($s&&strpos($s,$b)===0) $k->dequeue($q);
 	}
 	// Kiểu chữ, màu của theme đè lên giao diện Sitec nên gỡ ở mọi trang của plugin; trang bài giữ kiểu của khối soạn thảo.
-	foreach(array_merge(['global-styles','classic-theme-styles'],STC_Bai::la_bai()?[]:['wp-block-library']) as $q) wp_dequeue_style($q);
+	foreach(array_merge(['global-styles','classic-theme-styles'],STC_Bai::la_bai()||STC_Con::dang()!==''?[]:['wp-block-library']) as $q) wp_dequeue_style($q);
 	$v=function($f){ return STC_BAN.'.'.filemtime(STC_THU_MUC.'assets/'.$f); };
 	// Bộ biểu tượng của trang quản trị, khách không dùng tới mà chặn trang hiện.
 	if(!is_user_logged_in()) wp_dequeue_style('dashicons');
