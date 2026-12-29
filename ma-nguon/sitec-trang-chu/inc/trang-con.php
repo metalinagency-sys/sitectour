@@ -53,14 +53,25 @@ class STC_Con {
 		if($n===''){ $b=Sitec_Store::get('roombook',$c['id'].'_0'); $r=is_array($b)&&!empty($b['room'])?Sitec_Store::get('rooms',(string)$b['room']):null; if(is_array($r)&&($r['kind']??'')!=='zoom') $n=self::dia_chi($r['place']??''); }
 		return $n!==''?$n:self::dia_chi($c['room']??'');
 	}
-	/** Lớp đang tuyển trong hệ thống quản lý. Chỉ đọc mã lớp, tên khoá, ngày, giờ, số buổi, nơi học, còn chỗ hay không; không đụng học viên hay học phí. */
+	/** Lớp đã khai giảng và còn buổi học tới hôm nay. Hàm của hệ thống quản lý chỉ trả lớp mới mở trong 7 ngày nên phải tự tìm thêm. */
+	private static function dang_hoc(){
+		if(!function_exists('sitec_sessions')) return []; $nay=wp_date('Y-m-d'); $t=['T2','T3','T4','T5','T6','T7','CN']; $ra=[];
+		foreach((array)Sitec_Store::all('classes') as $c){
+			if(!is_array($c)||in_array($c['status']??'',['cancel','closed','done'],true)) continue;
+			$b=array_values((array)sitec_sessions($c)); if(!$b||min($b)>=$nay||max($b)<$nay) continue;
+			$n=function_exists('sitec_ccat_for_class')?sitec_ccat_for_class($c):null;
+			$ra[]=['id'=>$c['id'],'code'=>$c['code']??'','start'=>$b[0],'sched'=>implode('-',array_map(function($x) use($t){ return $t[(int)$x]??''; },(array)($c['days']??[]))).' '.($c['time']??''),'left'=>0,'course'=>$n['name']??($c['course']??''),'hoc'=>1];
+		}
+		return $ra;
+	}
+	/** Lớp đang tuyển và lớp đang học trong hệ thống quản lý. Chỉ đọc mã lớp, tên khoá, ngày, giờ, số buổi, nơi học, còn chỗ hay không; không đụng học viên hay học phí. */
 	private static function he_thong($d){
 		if(!function_exists('sitec99_classes_open')) return [];
-		$ds=get_transient('stc_lich2');
+		$ds=get_transient('stc_lich3');
 		if(!is_array($ds)){ $ds=[];
-			try{ foreach((array)sitec99_classes_open() as $c){ $l=Sitec_Store::get('classes',(string)$c['id']); $l=is_array($l)?['id'=>$c['id']]+$l:['id'=>$c['id']]; $ds[]=['buoi'=>max(0,(int)($l['count']??8)),'noi'=>self::noi_hoc($l),'ht'=>isset(self::HT[$l['mode']??''])?$l['mode']:'lop','ma'=>(string)$c['code'],'ten'=>(string)$c['course'],'iso'=>(string)$c['start'],'gio'=>trim((string)$c['sched']),'cho'=>$c['left']<1?'du':($c['left']<=5?'sap':'nhan')]; } }
+			try{ $nay=wp_date('Y-m-d'); $mo=array_filter((array)sitec99_classes_open(),function($c) use($nay){ return (string)$c['start']>=$nay; }); foreach(array_merge($mo,self::dang_hoc()) as $c){ $l=Sitec_Store::get('classes',(string)$c['id']); $l=is_array($l)?['id'=>$c['id']]+$l:['id'=>$c['id']]; $ds[]=['buoi'=>max(0,(int)($l['count']??8)),'noi'=>self::noi_hoc($l),'ht'=>isset(self::HT[$l['mode']??''])?$l['mode']:'lop','ma'=>(string)$c['code'],'ten'=>(string)$c['course'],'iso'=>(string)$c['start'],'gio'=>trim((string)$c['sched']),'cho'=>!empty($c['hoc'])?'hoc':($c['left']<1?'du':($c['left']<=5?'sap':'nhan'))]; } }
 			catch(\Throwable $e){ error_log('Sitec lich: '.$e->getMessage()); $ds=[]; }
-			set_transient('stc_lich2',$ds,MINUTE_IN_SECONDS);
+			set_transient('stc_lich3',$ds,MINUTE_IN_SECONDS);
 		}
 		$an=array_map('strtoupper',$d['khai_giang']['an_lop']); $ra=[];
 		foreach($ds as $x){
@@ -72,14 +83,14 @@ class STC_Con {
 	}
 	/** Khoá dẫn tour 8 buổi là phần lý thuyết, ghi rõ kèm số buổi tour để khách khỏi hiểu nhầm. */
 	private static function so_buoi($n,$k,$d){ return $n<1?'':($k===2&&$n===8?'8 buổi lý thuyết + '.(int)$d['lich']['so_buoi'].' buổi tour':$n.' buổi'); }
-	/** Các đợt khai giảng còn hiệu lực, gần nhất đứng trước. Ngày viết dạng 05/01/2027 mà đã qua thì tự ẩn. */
+	/** Các đợt khai giảng sắp mở, gần nhất đứng trước; lớp đang học xếp bên dưới, mới mở đứng trước, học xong buổi cuối mới tự ẩn. */
 	public static function lich($d){
 		$nay=wp_date('Y-m-d'); $kg=$d['khai_giang']; $ra=$kg['nguon']==='tay'?[]:self::he_thong($d);
 		foreach($kg['ds'] as $x) if($x['ngay']!=='') $ra[]=['iso'=>self::ngay($x['ngay']),'ngay'=>$x['ngay'],'k'=>(int)$x['khoa'],'ten'=>$d['khoa']['ds'][(int)$x['khoa']-1]['ten_menu'],'gio'=>$x['gio'],'buoi'=>ctype_digit($x['buoi'])?self::so_buoi((int)$x['buoi'],(int)$x['khoa'],$d):$x['buoi'],'noi'=>$x['noi'],'ht'=>$x['hinh_thuc'],'cho'=>$x['cho']];
 		$tt=implode(', ',array_filter([$d['chung']['dia_chi'],$d['chung']['thanh_pho']],'strlen'));
 		foreach($ra as $i=>$x) $ra[$i]['noi']=$x['ht']==='on'?'':($x['noi']!==''?$x['noi']:$tt);
-		$ra=array_values(array_filter($ra,function($x) use($nay){ return $x['iso']===''||$x['iso']>=$nay; }));
-		usort($ra,function($a,$b){ return strcmp($a['iso']?:'9999',$b['iso']?:'9999'); });
+		$ra=array_values(array_filter($ra,function($x) use($nay){ return $x['iso']===''||$x['iso']>=$nay||$x['cho']==='hoc'; }));
+		usort($ra,function($a,$b){ $h=$a['cho']==='hoc'; $c=strcmp($a['iso']?:'9999',$b['iso']?:'9999'); return ($h<=>($b['cho']==='hoc'))?:($h?-$c:$c); });
 		return $ra;
 	}
 	/** Trang chưa có nội dung: hiện "đang cập nhật" và xin Google khoan đưa lên tìm kiếm. */
