@@ -14,6 +14,7 @@ return [
 	'zalo'=>['chu','Số Zalo','Chỉ gõ số, ví dụ 0346644908.'],
 	'dia_chi'=>['chu','Địa chỉ'],'thanh_pho'=>['chu','Thành phố'],
 	'ban_do'=>['link','Link Google Maps'],'facebook'=>['link','Link fanpage'],'reels'=>['link','Link trang video'],
+	'tiktok'=>['link','Kênh TikTok','Dán link kênh của Sitec. Có link thì biểu tượng dưới nút Xem thêm video bấm được, và Google biết kênh đó là của Sitec.'],'youtube'=>['link','Kênh YouTube'],'instagram'=>['link','Instagram'],'x'=>['link','X (Twitter)'],'linkedin'=>['link','LinkedIn'],
 	'dang_nhap'=>['link','Link đăng nhập học viên'],'test_online'=>['link','Link test online']]],
 'mo_dau'=>['ten'=>'Mở đầu','ghi'=>'Phố Sài Gòn có xe máy chạy qua năm điểm.','neo'=>'thu','o'=>[
 	'tieu_de'=>['tieu_de','Câu hook lớn','Câu đầu tiên khách đọc, nên dưới 12 chữ. Bọc *sao* cụm cần tô vàng.'],'mo_ta'=>$mt,

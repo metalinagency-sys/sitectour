@@ -4014,3 +4014,9 @@
 @keyframes nkhoi{0%{opacity:.95;transform:scale(.4)}to{opacity:0;transform:translate(-190%,-70%) scale(1.5)}}
 
 @keyframes nbat{from{scale:.45;rotate:-11deg}to{scale:1;rotate:-2deg}}
+
+/* Kênh của Sitec dưới nút Xem thêm video */
+.vid .mxh {
+  justify-content: flex-start;
+  margin: 18px 0 0 -4px;
+}

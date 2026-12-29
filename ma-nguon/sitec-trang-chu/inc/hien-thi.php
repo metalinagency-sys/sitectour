@@ -101,7 +101,7 @@ class STC_Hien_Thi {
 			'logo'=>has_site_icon()?get_site_icon_url(512):self::goc_anh().'logo-sitec.svg','image'=>self::goc_anh().'chia-se-sitec.jpg',
 			'address'=>['@type'=>'PostalAddress','streetAddress'=>$c['dia_chi'],'addressLocality'=>$c['thanh_pho']==='TP. HCM'?'Thành phố Hồ Chí Minh':$c['thanh_pho'],'addressCountry'=>'VN'],'hasMap'=>$c['ban_do'],'knowsLanguage'=>['vi','en'],
 			'contactPoint'=>['@type'=>'ContactPoint','telephone'=>$this->tel(),'contactType'=>'customer service','availableLanguage'=>['vi','en']],
-			'sameAs'=>array_values(array_filter([$c['facebook'],$c['ban_do']]))];
+			'sameAs'=>array_values(array_filter(array_merge(array_map(fn($k)=>$c[$k]??'',array_keys(STC_Ho_So::KENH)),[$c['ban_do']])))];
 		if($p['ten_day_du']!=='') $to['legalName']=$p['ten_day_du'];
 		if($p['ma_so_thue']!=='') $to['taxID']=$p['ma_so_thue'];
 		if(preg_match('/^\d{4}$/',$p['nam'])) $to['foundingDate']=$p['nam'];
