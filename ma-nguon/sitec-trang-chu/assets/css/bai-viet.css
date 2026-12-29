@@ -1,0 +1,107 @@
+/* Riêng danh sách bài và trang đọc bài */
+.tt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 18px 0 0;
+  font-size: 1rem;
+}
+.tt span:first-child {
+  font-weight: 700;
+}
+.bai>.bg {
+  display: grid;
+  grid-template-columns: minmax(0,270px) minmax(0,760px);
+  gap: 30px 64px;
+  padding: 0 max(5vw,16px) clamp(56px,6vw,84px);
+  align-items: start;
+  max-width: calc(1240px + 10vw);
+}
+.bn .bh {
+  margin: 0 0 30px;
+}
+.bh img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  border-radius: 28px;
+  box-shadow: 0 18px 44px #07323b33;
+}
+nav.ml {
+  position: sticky;
+  top: 92px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 28px #07323b1f;
+  z-index: 1;
+}
+.ml b {
+  display: block;
+  font: 700 1.25rem/1.2 Phudu,phudu-du,sans-serif;
+  color: var(--deep);
+  margin: 0 0 8px;
+}
+.ml ol {
+  margin: 0;
+  padding-left: 20px;
+}
+nav.ml a {
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 500;
+}
+.tr {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 44px 0 0;
+}
+
+@media (max-width:900px) {
+  .bai>.bg {
+    grid-template-columns: minmax(0,1fr);
+  }
+  nav.ml {
+    position: static;
+  }
+}
+.ml b {
+  font-family: "Be Vietnam Pro",bvp-du,system-ui,sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+.ml b {
+  font-size: 1.1875rem;
+}
+nav.ml a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+nav.ml a {
+  padding: 4px 0;
+}
+.ts-t {
+  display: grid;
+  grid-template-columns: 120px minmax(0,1fr);
+  gap: 22px;
+  align-items: center;
+}
+.tt a {
+  color: inherit;
+  display: inline-block;
+  padding: 4px 0;
+}
+
+@media (max-width:560px) {
+  .ts-t {
+    grid-template-columns: 84px minmax(0,1fr);
+    gap: 16px;
+  }
+}

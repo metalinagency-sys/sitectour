@@ -1,0 +1,461 @@
+/* Khung chung của các trang con (Về Sitec, Lịch, Tuyển dụng, Liên hệ, tác giả, bài viết) */
+.sitec-bai .in {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.bdau {
+  padding: clamp(30px,4vw,60px) max(5vw,16px) clamp(24px,3vw,40px);
+}
+.bdau h1 {
+  max-width: 22ch;
+  font-size: clamp(2rem,4.4vw,3.625rem);
+}
+.dd {
+  font-size: 1rem;
+}
+.dd a {
+  color: var(--deep);
+  font-weight: 600;
+  padding: 8px 0;
+}
+.bds {
+  padding: 0 max(5vw,16px) clamp(56px,7vw,96px);
+}
+.bn {
+  grid-column: 2;
+  font-size: 1.125rem;
+  line-height: 1.72;
+}
+.bn>* {
+  max-width: 100%;
+}
+.bn p,
+.bn ul,
+.bn ol {
+  margin: 0 0 20px;
+}
+.bn h2 {
+  font-size: clamp(1.625rem,3vw,2.25rem);
+  margin: 44px 0 16px;
+}
+.bn h3 {
+  margin: 28px 0 10px;
+}
+.bn li {
+  margin-bottom: 8px;
+}
+.bn a {
+  color: var(--brand);
+  font-weight: 600;
+}
+.bn img {
+  height: auto;
+  border-radius: 20px;
+}
+.bn table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 24px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.bn th,
+.bn td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.bn blockquote {
+  margin: 0 0 22px;
+  padding: 20px 24px;
+  background: #fff3c4;
+  border-radius: 20px;
+}
+.bn blockquote p {
+  margin: 0;
+}
+.tg {
+  margin-top: 36px;
+  padding: 22px 26px;
+  background: var(--pale);
+  border-radius: 22px;
+}
+.tg p {
+  margin: 6px 0 0;
+}
+.moi {
+  padding: 0 max(5vw,16px);
+}
+.moi .in {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,300px);
+  gap: 30px;
+  align-items: end;
+  border-radius: 32px 32px 0 0;
+  padding: 44px 48px 0;
+}
+.moi .in>div {
+  padding-bottom: 44px;
+}
+.moi p {
+  font-size: 1.125rem;
+  max-width: 52ch;
+  margin: 14px 0 22px;
+}
+.moi img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width:900px) {
+  .bn {
+    grid-column: 1;
+    font-size: 1.0625rem;
+  }
+  .moi .in {
+    grid-template-columns: minmax(0,1fr);
+    padding: 30px 24px 0;
+  }
+  .moi .in>div {
+    padding-bottom: 0;
+  }
+  .moi img {
+    width: 220px;
+    justify-self: end;
+  }
+  .bn table,
+  .bn tbody,
+  .bn tr,
+  .bn td {
+    display: block;
+  }
+  .bn thead {
+    display: none;
+  }
+  .bn tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .bn td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .bn td:first-child {
+    font-weight: 700;
+  }
+}
+.vs {
+  padding: 0 max(5vw,16px) clamp(56px,7vw,100px);
+  scroll-margin-top: 90px;
+}
+.vs h2 {
+  margin-bottom: 26px;
+}
+.v1 {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);
+  gap: 30px 64px;
+  align-items: center;
+}
+.v1 img,
+.lh>img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: cover;
+  border-radius: 32px;
+  box-shadow: 0 18px 44px #07323b33;
+}
+.v1 p {
+  font-size: clamp(1.25rem,2vw,1.5625rem);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 32ch;
+}
+.ls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ls li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 116px minmax(0,1fr);
+  gap: 34px;
+  padding-bottom: 40px;
+}
+.ls li::before {
+  content: "";
+  position: absolute;
+  left: 52px;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  border-radius: 6px;
+  background: repeating-linear-gradient(#fff 0 26px,#0000 26px 42px)50%0/4px 100% no-repeat #43575c;
+}
+.ls li:last-child {
+  padding-bottom: 0;
+}
+.ls .cm {
+  width: 116px;
+  height: 108px;
+  margin: 0;
+}
+.ls .cm b {
+  font-size: 2.125rem;
+  padding-top: 6px;
+}
+.ls h3 {
+  font-size: 1.6875rem;
+  padding-top: 12px;
+}
+.ls div p {
+  margin: 8px 0 0;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+}
+.tl {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 34px 64px;
+}
+.tl p {
+  margin: 10px 0 0;
+  font-size: 1.0625rem;
+  max-width: 46ch;
+}
+.sitec-bai #doi-tac {
+  padding: clamp(48px,6vw,80px) max(5vw,16px);
+  background: var(--pale) !important;
+  margin-bottom: clamp(56px,7vw,100px);
+}
+.vs .tg {
+  margin: 0;
+  padding: 34px 38px;
+  background: #fff;
+}
+.vs .tg b {
+  font: 700 1.625rem/1.25 Phudu,phudu-du,sans-serif;
+  display: block;
+  max-width: 34ch;
+}
+.vs .tg p {
+  margin-top: 20px;
+}
+.td details {
+  background: #fff;
+  border-radius: 26px;
+  margin-bottom: 16px;
+  box-shadow: 0 12px 28px #07323b1f;
+}
+.td summary {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 24px 30px;
+  cursor: pointer;
+  list-style: none;
+}
+.td summary::-webkit-details-marker {
+  display: none;
+}
+.td summary h2 {
+  margin: 0;
+}
+.td summary span {
+  grid-row: 2;
+  font: 500 1rem/1.4 "Be Vietnam Pro",bvp-du,sans-serif;
+}
+.td summary::after {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.td details>div {
+  padding: 0 30px 28px;
+  font-size: 1.0625rem;
+  max-width: 72ch;
+}
+.td h3 {
+  font-size: 1.3125rem;
+  margin: 18px 0 8px;
+}
+.td li {
+  margin-bottom: 6px;
+}
+.lh {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
+  gap: 36px 64px;
+  align-items: center;
+}
+.lh dl {
+  margin: 0 0 28px;
+}
+.lh dl div {
+  display: grid;
+  grid-template-columns: 130px minmax(0,1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.lh dd {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.lh dd a {
+  color: var(--deep);
+  display: inline-block;
+  padding: 6px 0;
+}
+.vs .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width:900px) {
+  .v1,
+  .lh {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .tl {
+    grid-template-columns: minmax(0,1fr);
+    gap: 26px;
+  }
+  .ls li {
+    grid-template-columns: 92px minmax(0,1fr);
+    gap: 20px;
+  }
+  .ls li::before {
+    left: 40px;
+  }
+  .ls .cm {
+    width: 92px;
+    height: 96px;
+  }
+  .ls .cm b {
+    font-size: 1.6875rem;
+  }
+  .ls h3 {
+    font-size: 1.4375rem;
+    padding-top: 4px;
+  }
+  .lh dl div {
+    grid-template-columns: 96px minmax(0,1fr);
+  }
+  .lh dd {
+    font-size: 1.0625rem;
+  }
+  .td summary,
+  .td details>div {
+    padding-inline: 22px;
+  }
+}
+.vs .tg b,
+.tl h3,
+.ls h3,
+.td summary h2,
+.bn h3,
+.lh h3 {
+  font-family: "Be Vietnam Pro",bvp-du,system-ui,sans-serif;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+}
+.tl h3,
+.bn h3,
+.td summary h2 {
+  font-size: 1.25rem;
+}
+.bn p,
+.bn li {
+  max-width: 58ch;
+}
+.dd a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+.dd {
+  margin: 0;
+}
+
+@media (max-width:900px) {
+  .tl h3 {
+    font-size: 1.125rem;
+  }
+}
+#them .bn {
+  max-width: 760px;
+}
+.sitec-bai main {
+  background: linear-gradient(var(--nen),#f7fbfc 700px);
+}
+.moi .hl {
+  background: none;
+  color: var(--deep);
+}
+.vs .tg {
+  box-shadow: none !important;
+}
+.vs .tg {
+  border: 1px solid var(--vien);
+}
+.moi .btn:not(.b2),
+.moi .btn:not(.b2):hover {
+  background: var(--xanh);
+  color: #fff;
+  box-shadow: none;
+}
+.moi .in {
+  background: linear-gradient(112deg,#f6c23b,#ffd449 30%,#ffe38a 52%,#ffd44b 74%,#f4bd36);
+}
+
+@media (min-width:901px) {
+
+  /* năm chặng nằm ngang trên một con đường */
+  .ls {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 0 26px;
+  }
+  .ls li,
+  .ls li:last-child {
+    display: block;
+    padding: 0;
+  }
+  .ls li::before {
+    left: 0;
+    right: -26px;
+    top: 105px;
+    bottom: auto;
+    width: auto;
+    height: 12px;
+    background: repeating-linear-gradient(90deg,#fff 0 26px,#0000 26px 42px)0 50%/100% 4px no-repeat #43575c;
+  }
+  .ls li:last-child::before {
+    right: 0;
+  }
+  .ls .cm {
+    width: 96px;
+    height: 108px;
+    margin-bottom: 26px;
+    box-shadow: none;
+    border: 1px solid var(--vien);
+  }
+  .ls h3 {
+    font-size: 1.3125rem !important;
+    line-height: 1.35;
+    padding: 0;
+  }
+  .ls div p {
+    font-size: 1rem;
+  }
+}

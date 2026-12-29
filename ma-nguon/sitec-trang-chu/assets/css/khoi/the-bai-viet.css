@@ -1,0 +1,93 @@
+/* Thẻ bài viết */
+.bv {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 26px 30px;
+  margin-top: 34px;
+}
+.bx a {
+  display: grid;
+  grid-template-columns: minmax(0,190px) minmax(0,1fr);
+  gap: 20px;
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.bx .ba {
+  display: block;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px #07323b2b;
+}
+.bx img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: scale .4s;
+}
+.bx a:hover img {
+  scale: 1.05;
+}
+.bx a:hover .bt {
+  color: var(--brand);
+}
+.bc {
+  display: grid;
+  gap: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bx small {
+  font-size: 0.9375rem;
+  color: #2c5560;
+}
+
+@media (min-width:901px) {
+  .bx.to {
+    grid-row: span 2;
+  }
+  .bx.to a {
+    grid-template-columns: minmax(0,1fr);
+    align-content: start;
+  }
+  .bx.to img {
+    aspect-ratio: 16/10;
+  }
+  .lq2 {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .lq2 .bx a {
+    grid-template-columns: minmax(0,1fr);
+    align-content: start;
+  }
+  .lq2 .bx img {
+    aspect-ratio: 16/10;
+  }
+}
+
+@media (max-width:900px) {
+  .bv {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .bx a {
+    grid-template-columns: minmax(0,116px) minmax(0,1fr);
+    gap: 16px;
+  }
+  .bx.to a {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .bx.to img {
+    aspect-ratio: 16/10;
+  }
+  .bx:not(.to) .bc>span {
+    display: none;
+  }
+}
+.bdau+.bds .bv {
+  margin-top: 0;
+}
+.bx.to .bt {
+  font-size: 1.5rem;
+}

@@ -74,7 +74,7 @@ class STC_Hien_Thi {
 			return !in_array($k,['nguoi_day','doi_tac'],true)||$d[$k]['ds'];
 		};
 	}
-	/** Dữ liệu cho trang.js */
+	/** Dữ liệu cho js/trang-chu.js */
 	public function cho_js(){
 		$d=$this->d; $dt=$d['chung']['dien_thoai'];
 		return ['goc'=>self::goc_anh(),'diem'=>$d['mo_dau']['diem'],'khoa'=>array_column($d['khoa']['ds'],'ten_ngan'),
@@ -123,9 +123,23 @@ class STC_Hien_Thi {
 	}
 
 	public static function tao($d){ $d['chung']['zalo_link']='https://zalo.me/'.preg_replace('/\D/','',$d['chung']['zalo']); return new self($d); }
+	/** Trang nào nạp tệp CSS nào trong assets/css, theo thứ tự. Thêm trang mới thì thêm một dòng ở đây. */
+	const CSS=[
+		'trang-chu'=>['chung','khoi/the-bai-viet','khoi/doi-tac','trang-chu','khoi/doi-ngu'],
+		'lich-khai-giang'=>['chung','trang-con','lich-khai-giang'],
+		'trang-con'=>['chung','trang-con','khoi/doi-tac'],
+		'tac-gia'=>['chung','trang-con','khoi/the-bai-viet','tac-gia','khoi/doi-ngu'],
+		'bai-viet'=>['chung','trang-con','khoi/the-bai-viet','bai-viet','khoi/doi-ngu'],
+	];
+	/** Khách đang ở nhóm trang nào. */
+	public static function nhom(){ return self::la_trang()?'trang-chu':(STC_Ho_So::dang()?'tac-gia':(($c=STC_Con::dang())===''?'bai-viet':($c==='lich-khai-giang'?$c:'trang-con'))); }
+	/** CSS của riêng trang đang mở, nằm thẳng trong trang để chữ và màu hiện ngay. */
 	public static function css(){
-		return '<style id="stc-trang">'.str_replace(['url(anh/','url(chu/'],['url('.esc_url(self::goc_anh()),'url('.esc_url(STC_URL.'assets/chu/')],file_get_contents(STC_THU_MUC.'assets/trang.css'))."</style>\n";
+		$o=''; foreach(self::CSS[self::nhom()] as $x) $o.=file_get_contents(STC_THU_MUC.'assets/css/'.$x.'.css');
+		return '<style id="stc-trang">'.preg_replace('~url\((["\']?)(?:\.\./)+(anh|chu)/~','url($1'.esc_url(STC_URL.'assets/').'$2/',$o)."</style>\n";
 	}
+	/** Đoạn JS ngắn trong assets/js, in thẳng vào trang khỏi tốn thêm lượt tải. */
+	public static function js($x){ return '<script>'.trim(file_get_contents(STC_THU_MUC.'assets/js/'.$x.'.js'))."</script>\n"; }
 	public static function in(){
 		$d=self::doc();
 		$f=self::tao($d); $d=$f->d; $g=esc_url(self::goc_anh());
@@ -144,7 +158,6 @@ class STC_Hien_Thi {
 	}
 	public function dau_trang(){
 		$s=$this->d['seo'];
-		// CSS nằm thẳng trong trang để chữ và màu hiện ngay, khỏi chờ thêm một lượt tải.
 		echo self::css();
 		if(!self::co_plugin_seo()){
 			echo '<title>'.esc_html($s['tieu_de'])."</title>\n".'<meta name="description" content="'.esc_attr($s['mo_ta']).'">'."\n";
@@ -188,9 +201,9 @@ add_action('wp_enqueue_scripts',function(){
 	if(!is_user_logged_in()) wp_dequeue_style('dashicons');
 	if(!STC_Hien_Thi::la_trang()) return;
 	$sau=['strategy'=>'defer','in_footer'=>true];
-	wp_enqueue_script('stc-gsap',STC_URL.'assets/gsap.min.js',[],'3.13.0',$sau);
-	wp_enqueue_script('stc-cuon',STC_URL.'assets/ScrollTrigger.min.js',['stc-gsap'],'3.13.0',$sau);
-	wp_enqueue_script('stc-trang',STC_URL.'assets/trang.js',['stc-cuon'],$v('trang.js'),$sau);
+	wp_enqueue_script('stc-gsap',STC_URL.'assets/js/thu-vien/gsap.min.js',[],'3.13.0',$sau);
+	wp_enqueue_script('stc-cuon',STC_URL.'assets/js/thu-vien/ScrollTrigger.min.js',['stc-gsap'],'3.13.0',$sau);
+	wp_enqueue_script('stc-trang',STC_URL.'assets/js/trang-chu.js',['stc-cuon'],$v('js/trang-chu.js'),$sau);
 },999);
 add_action('wp',function(){ if(STC_Hien_Thi::cua_minh()){ remove_action('wp_enqueue_scripts','wp_enqueue_global_styles'); remove_action('wp_footer','wp_enqueue_global_styles',1); remove_action('wp_head','wp_print_font_faces',50); remove_action('wp_enqueue_scripts','wp_enqueue_global_styles_custom_css'); remove_action('wp_head','print_emoji_detection_script',7); remove_action('wp_print_styles','print_emoji_styles'); } });
 add_action('wp_footer',function(){

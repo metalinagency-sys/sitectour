@@ -11,6 +11,6 @@ with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as o:
             # JS, CSS của mình được nén gọn khi đóng gói: khách mở nguồn chỉ thấy bản rút gọn, không còn ghi chú.
             if x.endswith(('.js','.css')) and not x.endswith('.min.js'):
                 kq=subprocess.run(['npx','--yes','esbuild@0.28.2','--minify','--charset=utf8','--log-level=error','--loader='+x.rsplit('.',1)[1]],input=open(f,'rb').read(),capture_output=True,check=True).stdout
-                assert len(kq)>500;o.writestr(f,kq)
+                assert len(kq)>150;o.writestr(f,kq)
             else:o.write(f)
 h=hashlib.sha256(open(z,'rb').read()).hexdigest();json.dump({'version':v,'sha256':h,'tested':'7.2'},open(K+'/ban-moi.json','w'),indent=1);print(v,h[:12],os.path.getsize(z))
